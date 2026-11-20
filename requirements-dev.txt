@@ -1,0 +1,5 @@
+# 개발용: 서비스 실행 + 공고문 변환 도구 + 테스트 + 배포 도구
+-r requirements.txt
+pdfplumber
+beautifulsoup4
+pytest

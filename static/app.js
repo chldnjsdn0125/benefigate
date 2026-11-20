@@ -1,0 +1,657 @@
+// benefigate — 릴스형 혜택 피드 + 오른쪽 아래 챗봇(대화 진단 · SNS 캡처 검증)
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const VERDICT_ICON = { PASS: "✅", FAIL: "❌", CHECK_REQUIRED: "🟡", MISSING: "…" };
+const TAG_TONE = { 주거: "home", 자산형성: "save", 취업: "job" };
+const TAG_EMOJI = { 주거: "🏠", 자산형성: "💰", 취업: "💼" };
+const CATEGORIES = ["전체", "주거", "자산형성", "취업", "♥ 저장"];
+
+let sessionId = null;
+let benefits = [];       // 최근 판정 결과 (상세 시트용)
+let stories = [];        // 피드 카드
+let hiddenCount = 0;
+let category = "전체";
+let profileDirty = false; // 챗봇에서 정보가 바뀌면 닫을 때 피드를 다시 고른다
+let lastProfileSig = "[]";
+let sheetId = null;
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.detail || "서버와 연결하지 못했어요.");
+  if (data.session_id) sessionId = data.session_id;
+  return data;
+}
+const badge = (code, text) => `<span class="badge ${code}">${VERDICT_ICON[code] || ""} ${esc(text)}</span>`;
+function toast(text) {
+  const t = $("#toast"); t.textContent = text; t.hidden = false;
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => (t.hidden = true), 2200);
+}
+function loadSaved() { try { return JSON.parse(localStorage.getItem("savedStories") || "[]"); } catch { return []; } }
+function storeSaved(list) { try { localStorage.setItem("savedStories", JSON.stringify(list)); } catch { /* 저장 불가 환경 */ } }
+function ddayText(p) {
+  if (p.type === "always") return "연중 상시 신청";
+  if (p.type === "monthly") return "매월 신청";
+  const d = Math.ceil((new Date(p.end + "T23:59:59") - new Date()) / 86400000);
+  return d >= 0 ? `마감 D-${d}` : "마감됨";
+}
+function setMode(mode) { if (mode) $("#mode").textContent = mode === "llm" ? "AI 모드" : "규칙 모드 · API 키 없음"; }
+
+// ================= 스토리 (메인) =================
+// 혜택 1개 = 슬라이드 3장: ① 표지(금액·마감) ② 추천 이유·주요 조건 ③ 판정·다음 행동
+const SLIDES = 3;
+const DURATION = 6000; // 슬라이드당 자동 넘김(ms)
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let gIdx = 0, sIdx = 0, elapsed = 0, lastTick = 0, holding = false, userPaused = false, ended = false;
+
+function loadSeen() { try { return JSON.parse(localStorage.getItem("seenStories") || "[]"); } catch { return []; } }
+function markSeen(id) { const s = loadSeen(); if (!s.includes(id)) { s.push(id); try { localStorage.setItem("seenStories", JSON.stringify(s)); } catch { /* 저장 불가 */ } } }
+const inCat = (s, c) => c === "전체" || (c === "♥ 저장" ? loadSaved().includes(s.id) : s.tags.includes(c));
+const visible = () => stories.filter((s) => inCat(s, category));
+
+async function loadFeed() {
+  const data = await api("/api/feed", { session_id: sessionId, profile: {}, interests: [] });
+  stories = data.stories; hiddenCount = data.hidden_count;
+  setMode(data.mode);
+  lastProfileSig = JSON.stringify(data.profile);
+  renderCats(); go(0, 0);
+}
+
+function renderCats() {
+  $("#cats").innerHTML = CATEGORIES.map((c) => {
+    const n = stories.filter((s) => inCat(s, c)).length;
+    return `<button class="cat${c === category ? " on" : ""}" data-cat="${c}">${c} ${n}</button>`;
+  }).join("");
+  $("#cats").querySelectorAll(".cat").forEach((b) => (b.onclick = () => { category = b.dataset.cat; renderCats(); go(0, 0); }));
+}
+
+
+// ---- 가독성 헬퍼: 긴 문장을 줄 단위로 나눈다 ----
+const sentences = (t) => esc(t).replace(/\.\s+/g, ".\n");                      // 문장마다 줄바꿈
+const commaLines = (t) => esc(t).split(/,\s+/).join("\n");                     // "A, B" → 줄마다
+function amountHtml(a) {  // "월 최대 20만원, 최대 12개월분 (회차별 상이)" → 줄마다, 괄호 설명은 작게
+  const parts = [];
+  for (const p of String(a || "").split(/,\s+|\s+(?=\+\s)/)) {
+    if (parts.length && p.replace(/[+\s]/g, "").length < 5) parts[parts.length - 1] += " " + p;  // "+ 이자"처럼 짧은 건 앞 줄에 붙임
+    else parts.push(p);
+  }
+  return parts.map((part) => {
+    const m = part.match(/^(.*?)\s*(\([^()]*\))$/);
+    return m && m[1] ? `<span class="a-line">${esc(m[1])}</span><span class="a-note">${esc(m[2])}</span>`
+                     : `<span class="a-line">${esc(part)}</span>`;
+  }).join("");
+}
+
+function slideHtml(s) {
+  const tag = s.tags[0];
+  if (sIdx === 0) return `
+    <div class="slide cover">
+      <div class="big-emoji" aria-hidden="true">${TAG_EMOJI[tag] || "📌"}</div>
+      <span class="chip">#${esc(tag)}</span>
+      <h2>${esc(s.name)}</h2>
+      <div class="amount">${amountHtml(s.amount)}</div>
+      <p class="summary pre">${sentences(s.summary)}</p>
+      <span class="pill">신청 기간 · ${esc(ddayText(s.period))}</span>
+    </div>`;
+  if (sIdx === 1) return `
+    <div class="slide why-slide">
+      <p class="eyebrow">이 혜택을 보여드린 이유</p>
+      <div class="why pre"><b>추천 이유</b>${esc(s.reason)}</div>
+      <p class="eyebrow">공고문 주요 조건</p>
+      <ul class="checks-list">${s.key_checks.map((c) => `<li><span>${esc(c.label)}</span>${badge(c.verdict, c.verdict_text)}</li>`).join("")}</ul>
+      <p class="who-line pre"><b>실제 받는 사람</b>\n${commaLines(s.who)}</p>
+    </div>`;
+  return `
+    <div class="slide verdict-slide">
+      <p class="eyebrow">지금까지 알려주신 정보로 보면</p>
+      <div class="verdict-big ${s.overall}">${VERDICT_ICON[s.overall] || ""} ${esc(s.overall_text)}</div>
+      <p class="reason pre">${esc(s.overall_reason)}</p>
+      <div class="slide-actions">
+        <button class="primary" data-act="diagnose">정말 받을 수 있는지 진단하기</button>
+        <button class="ghost" data-act="detail">조건별 판정 · 신청 방법 보기</button>
+      </div>
+      <p class="notice">최종 수급 자격은 해당 기관의 심사로 결정돼요.</p>
+    </div>`;
+}
+
+function render() {
+  const list = visible();
+  const v = $("#viewer");
+  if (ended || !list.length) {
+    v.className = "viewer tone-intro";
+    v.innerHTML = `<div class="slide end">
+      <div class="big-emoji">✨</div>
+      <h2>${list.length ? "모든 혜택 스토리를 봤어요" : "이 분야에 맞는 혜택이 없어요"}</h2>
+      <p>${hiddenCount ? `조건이 맞지 않는 ${hiddenCount}개는 뺐어요.` : ""} SNS에서 본 지원금이 있다면 캡처를 올려 검증해보세요.</p>
+      <div class="slide-actions"><button class="primary" data-act="verify-sample">📷 예시 캡처로 SNS 검증해보기</button>
+      ${list.length ? '<button class="ghost" data-act="restart">처음부터 다시 보기</button>' : ""}</div></div>`;
+    bindActions(); return;
+  }
+  const s = list[gIdx];
+  const saved = loadSaved().includes(s.id);
+  v.className = `viewer tone-${TAG_TONE[s.tags[0]] || "home"}`;
+  v.dataset.id = s.id;
+  v.innerHTML = `
+    <div class="bars">${Array.from({ length: SLIDES }, (_, i) => `<span><i style="width:${i < sIdx ? 100 : 0}%"></i></span>`).join("")}</div>
+    <div class="story-head">
+      <span class="avatar sm tone-${TAG_TONE[s.tags[0]] || "home"}">${TAG_EMOJI[s.tags[0]] || "📌"}</span>
+      <div class="sh-text"><b>${esc(s.agency)}</b><small>${gIdx + 1} / ${list.length}${s.data_status === "sample" ? " · 샘플 데이터" : ""}</small></div>
+      <button class="icon-btn pause" data-act="pause" aria-label="${userPaused ? "재생" : "일시정지"}">${userPaused
+        ? '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>'
+        : '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg>'}</button>
+    </div>
+    <div class="tap-zones" aria-hidden="true"><span class="tz prev"></span><span class="tz next"></span></div>
+    ${slideHtml(s)}
+    <div class="story-foot">
+      <button class="ask" data-act="diagnose">💬 AI에게 이 혜택 물어보기</button>
+      <button class="icon-btn foot-btn ${saved ? "saved" : ""}" data-act="save" aria-label="저장">${saved ? "♥" : "♡"}</button>
+      <button class="icon-btn foot-btn" data-act="share" aria-label="공유">↗</button>
+    </div>
+    <span class="sr" aria-live="polite">${esc(s.name)} ${sIdx + 1}번째 장</span>`;
+  bindActions();
+  if (sIdx === SLIDES - 1) markSeen(s.id);
+}
+
+function bindActions() { $("#viewer").querySelectorAll("[data-act]").forEach((b) => (b.onclick = (e) => { e.stopPropagation(); storyAction(b); })); }
+
+function go(g, s) {
+  const n = visible().length;
+  ended = false;
+  if (g >= n) { ended = true; g = Math.max(0, n - 1); }
+  gIdx = Math.max(0, g); sIdx = s; elapsed = 0;
+  render();
+}
+const nextSlide = () => (sIdx < SLIDES - 1 ? go(gIdx, sIdx + 1) : go(gIdx + 1, 0));
+const prevSlide = () => (sIdx > 0 ? go(gIdx, sIdx - 1) : gIdx > 0 ? go(gIdx - 1, 0) : go(0, 0));
+
+// 자동 넘김: 길게 누름·일시정지·챗봇/상세 열림·탭 숨김·모션 줄이기 설정이면 멈춘다
+function isPaused() { return holding || userPaused || reduceMotion || ended || document.hidden || !$("#sheet").hidden || $("#chatPanel").classList.contains("open"); }
+function tick(t) {
+  const dt = lastTick ? t - lastTick : 0; lastTick = t;
+  if (!isPaused() && visible().length) {
+    elapsed += dt;
+    const bar = $(`#viewer .bars span:nth-child(${sIdx + 1}) i`);
+    if (bar) bar.style.width = `${Math.min(100, (elapsed / DURATION) * 100)}%`;
+    if (elapsed >= DURATION) nextSlide();
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+
+// 탭(좌 1/3 이전 장, 나머지 다음 장) · 길게 눌러 일시정지
+// 드래그: 카드가 손가락/마우스를 따라오고, 충분히 밀거나 빠르게 튕기면 다음·이전 혜택으로 넘어간다
+const viewer = $("#viewer");
+let press = null, holdTimer = null;
+// 화면 자체가 길어져서 위아래 드래그(스크롤)는 브라우저 기본 스크롤로 처리.
+// 여기서는 탭(슬라이드 넘김)과 길게 누르기(일시정지)만 다룬다.
+viewer.addEventListener("pointerdown", (e) => {
+  if (e.target.closest("button")) return;
+  press = { x: e.clientX, y: e.clientY };
+  holdTimer = setTimeout(() => { if (press) { holding = true; viewer.classList.add("held"); } }, 250);
+});
+viewer.addEventListener("pointermove", (e) => {
+  if (press && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 10) { clearTimeout(holdTimer); press.moved = true; }
+});
+function endPress(e, cancelled) {
+  if (!press) return;
+  clearTimeout(holdTimer);
+  const p = press; press = null;
+  const wasHold = holding; holding = false; viewer.classList.remove("held");
+  if (cancelled || p.moved || wasHold || ended) return; // 스크롤·드래그였으면 탭으로 치지 않음
+  const r = viewer.getBoundingClientRect();
+  (e.clientX - r.left < r.width / 3 ? prevSlide : nextSlide)();
+}
+viewer.addEventListener("pointerup", (e) => endPress(e, false));
+viewer.addEventListener("pointercancel", (e) => endPress(e, true));
+
+// PC: 양옆 버튼으로 이전·다음 혜택
+function slideTo(dir) {
+  const target = gIdx + dir;
+  if (target < 0 || target >= visible().length) return;
+  go(target, 0);
+}
+$("#prevB").onclick = () => slideTo(-1);
+$("#nextB").onclick = () => slideTo(1);
+
+async function storyAction(btn) {
+  const id = $("#viewer").dataset.id;
+  const s = stories.find((x) => x.id === id);
+  switch (btn.dataset.act) {
+    case "open-chat": return openChat();
+    case "verify-sample": openChat(); return verifySample();
+    case "restart": return go(0, 0);
+    case "pause": userPaused = !userPaused; return render();
+    case "diagnose": return diagnose(id);
+    case "detail": return openSheet(id);
+    case "save": {
+      const list = loadSaved(); const on = !list.includes(id);
+      storeSaved(on ? [...list, id] : list.filter((x) => x !== id));
+      syncSaved();
+      renderCats(); render();
+      if (!on) return toast("저장을 취소했어요");
+      toast("저장했어요 · 이어서 자격을 진단할게요");
+      return diagnose(id); // 관심 정책 저장 → 상세 자격 진단으로 연결
+    }
+    case "share": {
+      const data = { title: s.name, text: `${s.name} — ${s.summary}`, url: s.apply_url };
+      try {
+        if (navigator.share) await navigator.share(data);
+        else { await navigator.clipboard.writeText(`${data.text}\n${data.url}`); toast("공식 사이트 링크를 복사했어요"); }
+      } catch { /* 공유 취소 */ }
+    }
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  if (!$("#sheet").hidden) { if (e.key === "Escape") closeSheet(); return; }
+  if ($("#chatPanel").classList.contains("open")) { if (e.key === "Escape") closeChat(); return; }
+  if (e.key === "ArrowRight") nextSlide();
+  else if (e.key === "ArrowLeft") prevSlide();
+  else if (e.key === " " && document.activeElement === document.body) { e.preventDefault(); userPaused = !userPaused; render(); }
+});
+
+// ================= 챗봇 =================
+function openChat() {
+  $("#chatPanel").classList.add("open"); $("#chatPanel").setAttribute("aria-hidden", "false");
+  $("#launcher").setAttribute("aria-expanded", "true"); document.body.classList.add("chat-open");
+  $("#launcherDot").hidden = true;
+  setTimeout(() => $("#input").focus(), 250);
+}
+async function closeChat() {
+  $("#chatPanel").classList.remove("open"); $("#chatPanel").setAttribute("aria-hidden", "true");
+  $("#launcher").setAttribute("aria-expanded", "false"); document.body.classList.remove("chat-open");
+  if (profileDirty) {
+    profileDirty = false;
+    await loadFeed();
+    toast("내 정보로 스토리를 다시 골랐어요");
+  }
+}
+$("#launcher").onclick = () => ($("#chatPanel").classList.contains("open") ? closeChat() : openChat());
+$("#closeChat").onclick = closeChat;
+$("#profileBtn").onclick = () => ($("#profile").hidden = !$("#profile").hidden);
+
+function addMsg(text, who) {
+  const el = document.createElement("div");
+  el.className = `msg ${who}`; el.textContent = text;
+  $("#log").appendChild(el); $("#log").scrollTop = $("#log").scrollHeight;
+  return el;
+}
+function addRich(html) {
+  const el = document.createElement("div");
+  el.className = "msg bot rich"; el.innerHTML = html;
+  el.querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => openSheet(b.dataset.open)));
+  $("#log").appendChild(el); $("#log").scrollTop = $("#log").scrollHeight;
+  return el;
+}
+
+function renderChips(questions = [], extra = []) {
+  const box = $("#chips");
+  box.innerHTML = "";
+  const add = (label, fn, cls = "") => {
+    const b = document.createElement("button");
+    b.className = `chip-btn ${cls}`; b.type = "button"; b.textContent = label; b.onclick = fn; box.appendChild(b);
+  };
+  const q = questions[0];
+  if (q) {
+    q.chips.forEach((c) => add(c, () => send(c)));
+    if (/모름/.test(q.question)) add("모름", () => send("모름"));
+    add("지금까지 정보로 판정하기", () => send("", true), "alt");
+  }
+  extra.forEach(([label, fn]) => add(label, fn, "alt"));
+}
+
+let lastProfileItems = [];
+function renderProfile(items = lastProfileItems) {
+  lastProfileItems = items;
+  $("#profileCount").textContent = items.length ? `(${items.length})` : "";
+  const saved = me?.consent === "yes";
+  $("#profile").innerHTML = (items.length ? items.map((i) => `<dt>${esc(i.label)}</dt><dd>${esc(i.value)}</dd>`).join("")
+    : "<dt>아직 없어요</dt><dd>대화로 알려주시면 여기에 정리돼요.</dd>")
+    + (saved ? `<div class="pf-actions"><span>☁️ 내 계정에 저장 중 · 90일 보관</span><button type="button" id="deleteData">저장된 내 정보 삭제</button></div>` : "");
+  const del = $("#deleteData");
+  if (del) del.onclick = deleteAccountData;
+}
+
+function applyData(data) {
+  benefits = data.benefits || benefits;
+  setMode(data.mode);
+  if (data.profile) {
+    renderProfile(data.profile);
+    const sig = JSON.stringify(data.profile);
+    if (sig !== lastProfileSig) { profileDirty = true; lastProfileSig = sig; }
+  }
+  if (sheetId && !$("#sheet").hidden) renderDetail(sheetId);
+}
+
+const SHORT = { PASS: "충족", FAIL: "미충족", CHECK_REQUIRED: "확인 필요", MISSING: "정보 필요" };
+// 결과 카드: '청년미래적금 — 연령 충족 · 소득 신고 여부 확인 필요 · …' 처럼 조건별 상태 + 근거 문장
+const resultList = (list) => `<div class="rlist">${list.map((b) => {
+  const key = b.results.filter((r) => r.verdict !== "PASS").concat(b.results.filter((r) => r.verdict === "PASS")).slice(0, 3)
+    .sort((x, y) => x.no - y.no);
+  const why = b.results.find((r) => r.verdict === "FAIL") || b.results.find((r) => r.verdict === "CHECK_REQUIRED");
+  return `<button class="rcard ${b.overall}" data-open="${b.id}">
+    <span class="rtop"><b>${esc(b.name)}</b>${badge(b.overall, b.overall_text)}</span>
+    <span class="rconds">${key.map((r) => `<span class="rc ${r.verdict}">${esc(r.label)} ${SHORT[r.verdict]}</span>`).join("")}</span>
+    ${why ? `<span class="rsrc">근거: “${esc(why.source_text)}”</span>` : ""}
+  </button>`;
+}).join("")}</div>`;
+
+async function send(message, force = false) {
+  if (message) addMsg(message, "me");
+  $("#chips").innerHTML = "";
+  const typing = addMsg("조건을 확인하고 있어요…", "bot typing");
+  try {
+    const data = await api("/api/chat", { session_id: sessionId, message, force_result: force });
+    typing.remove();
+    addMsg(data.reply, "bot");
+    if (data.final) {
+      const order = { PASS: 0, CHECK_REQUIRED: 1, MISSING: 2, FAIL: 3 };
+      addRich(`<b>조건별 판정 결과</b> · 카드를 누르면 근거 문장과 신청 방법을 볼 수 있어요${resultList([...data.benefits].sort((a, b) => order[a.overall] - order[b.overall]))}<p class="notice">최종 수급 자격은 해당 기관의 심사로 결정돼요.</p>`);
+    }
+    if (data.explanation) addMsg(`🤖 AI 설명\n${data.explanation}`, "bot ai");
+    applyData(data);
+    renderChips(data.questions, data.final ? [["스토리로 돌아가기", closeChat], ["📷 예시 SNS 캡처 검증해보기", verifySample]] : []);
+    if (data.ask_consent) askConsent();
+  } catch (e) {
+    typing.remove();
+    addMsg(e.message, "bot");
+  }
+}
+
+// 피드에서 고른 혜택 → 챗봇에서 자격 진단 이어가기
+async function diagnose(id) {
+  openChat();
+  try {
+    const data = await api(`/api/state${sessionId ? `?session_id=${sessionId}` : ""}`);
+    applyData(data);
+    const b = data.benefits.find((x) => x.id === id);
+    let msg = `'${b.name}' 자격을 진단할게요.\n공고문 조건 ${b.results.length}개를 순서대로 비교했어요.\n\n지금 결과: ${b.overall_text}\n${b.overall_reason}`;
+    if (data.questions.length) msg += `\n\n정확히 판정하려면 몇 가지만 더 여쭤볼게요.\n${data.questions.map((q) => `• ${q.question}`).join("\n")}`;
+    addMsg(msg, "bot");
+    addRich(`<button class="primary" data-open="${b.id}">조건별 판정과 신청 방법 보기</button>`);
+    renderChips(data.questions);
+  } catch (e) { addMsg(e.message, "bot"); }
+}
+
+$("#form").onsubmit = (e) => {
+  e.preventDefault();
+  const v = $("#input").value.trim();
+  if (!v) return;
+  $("#input").value = ""; $("#input").style.height = "";
+  send(v);
+};
+$("#input").addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#form").requestSubmit(); }
+});
+$("#input").addEventListener("input", (e) => { e.target.style.height = ""; e.target.style.height = `${e.target.scrollHeight}px`; });
+
+// ================= 챗봇 안 SNS 캡처 검증 =================
+const STATUS_TEXT = { MATCH: ["PASS", "일치"], MISMATCH: ["FAIL", "다름"], NOT_IN_OFFICIAL: ["CHECK_REQUIRED", "공식 공고에 없음"], UNCLEAR: ["MISSING", "판단 어려움"] };
+const POST_TONE = { MATCH: "PASS", MISMATCH: "FAIL", OUTDATED: "CHECK_REQUIRED", NOT_FOUND: "MISSING", NOT_POLICY: "MISSING" };
+
+// 업로드 전에 이미지를 줄인다 (긴 변 1600px, JPEG) — 서버리스 요청 크기 제한(4.5MB) 안으로
+async function shrinkImage(blob) {
+  if (blob.size < 900 * 1024) return blob;
+  try {
+    const bmp = await createImageBitmap(blob);
+    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+    const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(bmp, 0, 0, c.width, c.height);
+    const out = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.85));
+    return out && out.size < blob.size ? out : blob;
+  } catch { return blob; }
+}
+
+async function verifyImage(blob) {
+  if (!/^image\/(png|jpeg|webp)$/.test(blob.type)) return addMsg("PNG, JPG, WEBP 이미지만 올릴 수 있어요.", "bot");
+  if (blob.size > 15 * 1024 * 1024) return addMsg("이미지는 15MB 이하로 올려주세요.", "bot");
+  blob = await shrinkImage(blob);
+  if (blob.size > 3 * 1024 * 1024) return addMsg("이미지가 너무 커요. 화면 일부만 캡처해서 다시 올려주세요.", "bot");
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const img = document.createElement("div");
+    img.className = "msg me img"; img.innerHTML = `<img src="${reader.result}" alt="올린 SNS 캡처">`;
+    $("#log").appendChild(img);
+    const typing = addMsg("게시글을 읽고 공식 공고와 비교하고 있어요… (10~20초)", "bot typing");
+    try {
+      const data = await api("/api/verify", { session_id: sessionId, image_base64: String(reader.result).split(",")[1], media_type: blob.type });
+      typing.remove();
+      renderVerify(data);
+    } catch (e) {
+      typing.remove();
+      addMsg(`검증하지 못했어요. ${e.message}`, "bot");
+    }
+  };
+  reader.readAsDataURL(blob);
+}
+async function verifySample() { verifyImage(await (await fetch("/static/samples/sns_youth_rent.png")).blob()); }
+$("#file").onchange = (e) => { if (e.target.files[0]) verifyImage(e.target.files[0]); e.target.value = ""; };
+
+function renderVerify(data) {
+  const c = data.check;
+  const d = data.diagnosis;
+  const claims = c.claims.map((x) => {
+    const [code, label] = STATUS_TEXT[x.status];
+    return `<li><div class="vrow"><span>${esc(x.topic)}</span>${badge(code, label)}</div>
+      <div class="vs">게시글: <b>${esc(x.post_says)}</b></div>
+      <div class="vs">공식: <b>${esc(x.official_says || "—")}</b></div>
+      <div class="vs">${esc(x.note)}</div></li>`;
+  }).join("");
+  addRich(`<div class="vcard">
+    <div class="vhead ${POST_TONE[data.verdict]}">${esc(data.verdict_text)}</div>
+    <div>${esc(c.summary)}</div>
+    ${claims ? `<ul class="vclaims">${claims}</ul>` : ""}
+    <div class="vs" style="color:var(--muted);font-size:12px">${esc(c.freshness_note)}</div>
+    ${d ? `<div style="margin-top:10px"><b>나에게 해당될까?</b> ${badge(d.overall, d.overall_text)}<div class="pre" style="font-size:13px;margin-top:4px">${esc(d.overall_reason)}</div>
+      <button class="primary" data-open="${d.id}">공식 기준으로 조건별 진단 보기</button></div>`
+      : `<div style="margin-top:10px;font-size:13px">등록된 공식 공고와 연결되지 않아 자격을 판정하지 않았어요. 정부24 '보조금24'나 해당 기관 누리집에서 공식 공고를 확인해주세요.</div>`}
+  </div>`);
+  if (d) api(`/api/state?session_id=${sessionId}`).then(applyData).catch(() => {});
+}
+
+// ================= 상세 시트 =================
+async function openSheet(id) {
+  if (!benefits.find((b) => b.id === id)) {
+    try { applyData(await api(`/api/state${sessionId ? `?session_id=${sessionId}` : ""}`)); } catch (e) { return toast(e.message); }
+  }
+  sheetId = id;
+  $("#sheet").hidden = false;
+  renderDetail(id);
+  $(".sheet-panel").scrollTop = 0;
+}
+function closeSheet() { $("#sheet").hidden = true; sheetId = null; }
+$("#sheet").querySelectorAll("[data-close]").forEach((b) => (b.onclick = closeSheet));
+
+function periodHtml(p, id) {
+  if (p.type !== "window") return `<p>${esc(ddayText(p))} · ${esc(p.note || "")} ${p.sample ? '<span class="sample">예시 일정</span>' : ""}</p>`;
+  const live = !ddayText(p).includes("마감됨");
+  return `<p><b>${esc(p.start)} ~ ${esc(p.end)}</b> (${esc(ddayText(p))}) ${p.sample ? '<span class="sample">예시 일정</span>' : ""}<br>${esc(p.note || "")}</p>
+    ${live ? `<a class="ghost small" href="/api/ics/${id}" download>🔔 마감 3일 전 알림 받기 (캘린더 추가)</a>` : ""}`;
+}
+
+async function confirmCondition(benefitId, no, confirmed) {
+  try {
+    const data = await api("/api/confirm", { session_id: sessionId, benefit_id: benefitId, no, confirmed });
+    applyData(data);
+    const b = data.benefits.find((x) => x.id === benefitId);
+    if (confirmed && b && b.overall === "PASS") toast("모든 조건이 확인됐어요 ✅ 신청 방법을 확인해보세요");
+  } catch (e) { toast(e.message); }
+}
+
+function renderDetail(id) {
+  const b = benefits.find((x) => x.id === id);
+  if (!b) return;
+  const r = b.recipient;
+  const conds = b.results.map((c, i) => `
+    <li class="cond ${c.verdict}">
+      <div class="cond-top"><strong>${c.no}번 조건 · ${esc(c.label)}</strong>${badge(c.verdict, c.verdict_text)}</div>
+      <p class="pre">${esc(c.reason)}</p>
+      ${c.verdict === "CHECK_REQUIRED" && c.how_to_check ? `<p class="how">확인 방법: ${esc(c.how_to_check)}</p>` : ""}
+      ${c.verdict === "CHECK_REQUIRED" && b.overall !== "FAIL" ? `<button class="confirm-btn" data-no="${c.no}">확인했어요, 조건에 맞아요</button><br>` : ""}
+      <button class="src-btn" data-i="${i}">원문 근거 보기</button>
+      ${c.confirmed ? `<button class="src-btn undo-btn" data-no="${c.no}">확인 취소</button>` : ""}
+      <blockquote class="src" id="src-${i}" hidden>“${esc(c.source_text)}”</blockquote>
+    </li>`).join("");
+
+  const checks = b.check_items.length ? `
+    <div class="block"><p class="section-title">직접 확인해야 할 조건</p><ul class="plain checks">
+      ${b.check_items.map((c) => `<li><b>${c.no}번 · ${esc(c.label)}</b><br>${esc(c.how_to_check || "공식 사이트에서 확인해주세요.")}</li>`).join("")}
+    </ul></div>` : "";
+
+  const altCards = b.alternatives.filter((a) => a.benefit_id && benefits.some((x) => x.id === a.benefit_id));
+  const altTexts = b.alternatives.filter((a) => !altCards.includes(a));
+  const alts = b.alternatives.length ? `
+    <div class="block alt-block"><p class="alt-title">대신 받을 수 있는 혜택${altCards.length ? ` ${altCards.length}개가 있어요` : "도 확인해보세요"}</p>
+      <div class="cards">${altCards.map((a) => {
+        const t = benefits.find((x) => x.id === a.benefit_id);
+        return `<button class="card ${t.overall}" data-open="${t.id}"><div class="meta"><span>${esc(t.agency)}</span>${badge(t.overall, t.overall_text)}</div>
+          <h3>${esc(t.name)}</h3><p class="sum">${esc(a.text)}</p></button>`;
+      }).join("")}</div>
+      ${altTexts.map((a) => `<p class="alt-note">• ${esc(a.text)}</p>`).join("")}
+    </div>` : "";
+
+  const prep = b.overall === "FAIL" ? "" : `
+    <div class="block"><p class="section-title">신청 시 입력할 정보</p>
+      <ul class="plain">${b.input_fields.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>
+    <div class="block"><p class="section-title">제출 서류와 발급처</p>
+      <table><thead><tr><th>서류</th><th>발급처</th></tr></thead><tbody>
+      ${b.documents.map((doc) => `<tr><td>${esc(doc.name)}${doc.note ? `<br><small>${esc(doc.note)}</small>` : ""}</td>
+        <td>${doc.url ? `<a href="${esc(doc.url)}" target="_blank" rel="noopener">${esc(doc.issuer)}</a>` : esc(doc.issuer)}</td></tr>`).join("")}
+      </tbody></table></div>
+    <div class="block"><p class="section-title">단계별 신청 방법 (${esc(b.apply_site)} 기준)</p>
+      <ol class="steps">${b.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>
+    <div class="block"><p class="section-title">신청 기간</p>${periodHtml(b.period, b.id)}</div>
+    <div class="apply">
+      <a class="primary" href="${esc(b.apply_url)}" target="_blank" rel="noopener">신청하러 가기 · ${esc(b.apply_site)} ↗</a>
+      <small>개인정보 보호를 위해 대리 신청은 하지 않아요. 공식 사이트로 이동만 도와드려요.</small>
+    </div>`;
+
+  const d = $("#detail");
+  d.innerHTML = `
+    <div class="d-head">
+      <div><h2>${esc(b.name)}</h2><div class="agency">${esc(b.agency)} ${b.data_status === "sample" ? '<span class="sample">샘플 데이터</span>' : ""}</div></div>
+      ${badge(b.overall, b.overall_text)}
+    </div>
+    <p class="pre">${sentences(b.summary)}</p>
+    <div class="block"><p class="section-title">누가, 어떻게 받나요</p>
+      <dl class="recipient">
+        <div class="wide"><dt>실제로 받는 사람</dt><dd class="pre">${commaLines(r.who)}</dd></div>
+        <div class="wide"><dt>지급 방식</dt><dd class="pre">${esc(r.payment).replace(/\s+—\s+/, "\n")}</dd></div>
+        <div class="wide"><dt>금액</dt><dd class="amount-dd">${amountHtml(r.amount)}</dd></div>
+        <div class="wide"><dt>받는 방법</dt><dd class="pre">${sentences(r.how_received)}</dd></div>
+      </dl></div>
+    <p class="notice">최종 수급 자격은 해당 기관의 심사로 결정돼요. 이 화면은 공고문 조건과 입력하신 정보를 비교한 결과예요.</p>
+    <div class="block"><p class="section-title">조건 순차 판정 (공고문 순서)</p>
+      <ol class="conds">${conds}</ol>
+      <div class="total pre ${b.overall}"><b>종합 결과</b>\n${esc(b.overall_reason)}</div>
+      ${b.overall === "MISSING" ? `<div class="detail-actions"><button class="primary small" id="continueChat">챗봇에서 남은 정보 알려주기</button></div>` : ""}
+    </div>
+    ${checks}${alts}${prep}
+    <p class="fineprint">출처: ${esc(b.source)}</p>`;
+
+  d.querySelectorAll(".src-btn[data-i]").forEach((btn) => (btn.onclick = () => {
+    const q = $(`#src-${btn.dataset.i}`); q.hidden = !q.hidden;
+    btn.textContent = q.hidden ? "원문 근거 보기" : "원문 근거 닫기";
+  }));
+  d.querySelectorAll("[data-open]").forEach((btn) => (btn.onclick = () => { sheetId = btn.dataset.open; renderDetail(sheetId); $(".sheet-panel").scrollTop = 0; }));
+  d.querySelectorAll(".confirm-btn").forEach((btn) => (btn.onclick = () => confirmCondition(b.id, +btn.dataset.no, true)));
+  d.querySelectorAll(".undo-btn").forEach((btn) => (btn.onclick = () => confirmCondition(b.id, +btn.dataset.no, false)));
+  const cont = $("#continueChat");
+  if (cont) cont.onclick = () => { closeSheet(); diagnose(b.id); };
+}
+
+// ================= 시작 / 처음부터 =================
+function greet() {
+  addMsg("안녕하세요! benefigate예요.\n\n아래 내용을 편하게 말씀해주세요.\n• 나이\n• 사는 곳 (월세·전세·부모님 집)\n• 일하는지, 소득은 얼마인지\n\n공고문 조건을 하나씩 비교해서\n정말 받을 수 있는지 알려드릴게요.\n\n📷 SNS에서 본 지원금이 있다면 캡처를 올려주세요.\n공식 공고와 비교해드려요.", "bot");
+  renderChips([], [["예: 26살, 월세, 연봉 2,800만 원", () => send("26살, 월세, 연봉 2,800만 원")], ["📷 예시 SNS 캡처 검증해보기", verifySample]]);
+}
+$("#reset").onclick = async () => {
+  if (sessionId) await api("/api/reset", { session_id: sessionId }).catch(() => {});
+  sessionId = null; benefits = []; profileDirty = false; category = "전체";
+  $("#log").innerHTML = ""; renderProfile([]); greet(); closeSheet();
+  await loadFeed();
+};
+
+// ================= 로그인 상태 (카카오·구글 SSO) =================
+let me = null;  // /api/me 응답 (로그인·저장 상태)
+let consentAsked = false;
+
+async function loadMe() {
+  try {
+    me = await api("/api/me");
+    const box = $("#account");
+    const user = me.user;
+    if (!user) { box.innerHTML = `<a class="login-link" href="/login?next=${encodeURIComponent(location.pathname)}">로그인</a>`; renderProfile(); return; }
+    box.innerHTML = `<span class="me"><i class="prov ${esc(user.provider)}" aria-hidden="true"></i>${esc(user.name)}님</span>
+      <button type="button" class="logout" id="logoutBtn">로그아웃</button>`;
+    $("#logoutBtn").onclick = async () => { await fetch("/auth/logout", { method: "POST" }); toast("로그아웃했어요"); loadMe(); };
+    renderProfile();
+    if (!me.storage) return;
+    // ♥ 저장 목록: 이 기기 + 계정에 있던 것을 합쳐서 양쪽에 반영
+    const merged = [...new Set([...loadSaved(), ...me.saved])];
+    storeSaved(merged);
+    if (merged.length !== me.saved.length) syncSaved();
+    renderCats(); render();
+    if (me.has_saved_profile) offerResume();
+  } catch { /* 로그인 기능 없이도 서비스는 동작 */ }
+}
+
+function syncSaved() {
+  if (me?.user && me.storage) api("/api/account/saved", { ids: loadSaved() }).catch(() => {});
+}
+
+// 지난번 정보로 이어서 진단
+function offerResume() {
+  addMsg(`${me.user.name}님, 지난번에 저장한 내 정보가 있어요.\n이어서 진단할까요?`, "bot");
+  renderChips([], [["📂 지난번 정보로 이어서 진단", resumeProfile], ["처음부터 새로 시작", () => { $("#chips").innerHTML = ""; greet(); }]]);
+  $("#launcherDot").hidden = false;
+}
+async function resumeProfile() {
+  $("#chips").innerHTML = "";
+  try {
+    const data = await api("/api/account/resume", {});
+    applyData(data);
+    const lines = data.profile.map((p) => `• ${p.label}: ${p.value}`).join("\n");
+    let msg = `지난번 정보를 불러왔어요.\n${lines}`;
+    if (data.questions.length) msg += `\n\n정확히 판정하려면 몇 가지만 더 여쭤볼게요.\n${data.questions.map((q) => `• ${q.question}`).join("\n")}`;
+    addMsg(msg, "bot");
+    renderChips(data.questions, data.questions.length ? [] : [["지금까지 정보로 판정하기", () => send("", true)]]);
+  } catch (e) { addMsg(e.message, "bot"); }
+}
+
+// 저장 동의 (로그인 + 첫 정보가 생겼을 때 한 번)
+function askConsent() {
+  if (consentAsked || !me?.user) return;
+  consentAsked = true;
+  const el = addRich(`<b>☁️ 내 정보를 계정에 저장할까요?</b>
+    <p class="pre consent-text">다음에 로그인하면 이어서 진단할 수 있어요.\n• 저장: 대화에서 정리한 정보 칸만 (대화 원문은 저장 안 함)\n• 보관: 90일, 언제든 '내 정보'에서 삭제 가능</p>
+    <div class="consent-actions"><button class="primary small" data-consent="1">저장할게요</button><button class="ghost small" data-consent="0">저장 안 함</button></div>`);
+  el.querySelectorAll("[data-consent]").forEach((b) => (b.onclick = async () => {
+    const agree = b.dataset.consent === "1";
+    try {
+      await api("/api/account/consent", { session_id: sessionId, agree });
+      me.consent = agree ? "yes" : "no";
+      el.querySelector(".consent-actions").innerHTML = `<span class="consent-done">${agree ? "✅ 저장했어요. 다음에 이어서 볼 수 있어요." : "저장하지 않을게요."}</span>`;
+      renderProfile();
+    } catch (e) { toast(e.message); }
+  }));
+}
+
+async function deleteAccountData() {
+  if (!confirm("계정에 저장된 내 정보, 확인 기록, ♥ 저장 목록을 삭제할까요?\n(지금 대화는 그대로 남아요)")) return;
+  try {
+    const r = await fetch("/api/account/data", { method: "DELETE" });
+    if (!r.ok) throw new Error("삭제하지 못했어요. 다시 시도해주세요.");
+    me.consent = "no"; me.has_saved_profile = false; me.saved = [];
+    renderProfile(); toast("계정에 저장된 정보를 삭제했어요");
+  } catch (e) { toast(e.message); }
+}
+
+loadMe();
+renderProfile([]);
+greet();
+loadFeed().catch(() => ($("#viewer").innerHTML = `<div class="loading">서버와 연결하지 못했어요.</div>`));
+setTimeout(() => { if (!$("#chatPanel").classList.contains("open")) $("#launcherDot").hidden = false; }, 2500);

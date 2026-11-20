@@ -1,0 +1,13 @@
+# 비밀 값·개발 파일은 올리지 않음
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+tools/
+docs/
+Dockerfile
+.dockerignore

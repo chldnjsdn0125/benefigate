@@ -1,0 +1,9 @@
+# 서비스 실행에 필요한 패키지 (Vercel·Docker가 이 파일로 설치)
+google-genai>=3.6
+fastapi
+uvicorn[standard]
+pydantic>=2
+python-dotenv
+itsdangerous
+httpx2
+psycopg[binary,pool]>=3.2

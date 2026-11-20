@@ -1,0 +1,19 @@
+# 비밀 값 — 절대 커밋 금지
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / 에디터
+.DS_Store
+.vscode/
+.idea/
+.vercel
+
+# 기타
+node_modules/
