@@ -16,7 +16,7 @@ body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--text);
 .main-card { padding: 56px 44px 40px; display: flex; flex-direction: column; align-items: center; }
 .wordmark { margin: 0; display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; letter-spacing: -0.5px; }
 .logo { display: block; width: 44px; height: 44px; border-radius: 11px; }
-.tagline { margin: 14px 0 28px; text-align: center; font-size: 15px; color: var(--muted); line-height: 1.55; }
+.tagline { margin: 14px 0 36px; text-align: center; font-size: 15px; color: var(--muted); line-height: 1.55; }
 
 .error { width: 100%; margin: -12px 0 16px; padding: 10px 12px; border-radius: 8px; background: var(--fail-bg); color: var(--fail);
   font-size: 13px; line-height: 1.5; white-space: pre-line; text-align: center; word-break: keep-all; }
@@ -65,3 +65,14 @@ body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--text);
   .main-card { padding: 44px 24px 32px; }
   .wordmark { font-size: 27px; }
 }
+
+/* 로그인 직후 동의 화면 */
+.consent-page { padding-top: 44px; }
+.logo.big { width: 56px; height: 56px; border-radius: 14px; }
+.title { margin: 18px 0 0; text-align: center; font-size: 21px; line-height: 1.45; letter-spacing: -0.3px; }
+.consent-page .tagline { margin: 8px 0 24px; }
+.consent-page .agree { margin-bottom: 22px; }
+.start { width: 100%; height: 52px; border: 0; border-radius: 10px; background: var(--brand); color: var(--brand-ink);
+  font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.start:disabled { background: #c9d3e6; cursor: not-allowed; }
+.leave { margin-top: 14px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; text-decoration: underline; }

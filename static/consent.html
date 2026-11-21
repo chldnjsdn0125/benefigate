@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>이용 동의 · benefigate</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/static/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#1d2a44">
+<link rel="stylesheet" href="/static/login.css">
+</head>
+<body>
+<!-- 카카오·구글 로그인 직후 한 번만: [필수] 수집·이용 + [선택] 계정 저장 (기본값은 체크 안 함) -->
+<main class="wrap">
+  <section class="card main-card consent-page">
+    <img class="logo big" src="/static/brand/icon-192.png" alt="" width="56" height="56">
+    <h1 class="title"><span id="who">반가워요</span><br>시작하기 전에 확인해주세요</h1>
+    <p class="tagline">맞춤 혜택을 찾으려면 몇 가지 정보가 필요해요.</p>
+
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <fieldset class="agree" id="agree">
+      <legend class="sr">개인정보 동의</legend>
+      <label class="all"><input type="checkbox" id="agreeAll"><span>전체 동의하기</span></label>
+      <div class="items">
+        <label><input type="checkbox" id="agreeReq" data-item><span><em class="req">필수</em> 맞춤 추천을 위한 개인정보 수집·이용</span></label>
+        <details class="what"><summary>무엇을 받나요?</summary>
+          <dl>
+            <dt>목적</dt><dd>맞춤 혜택 추천 · 신청 자격 분석</dd>
+            <dt>항목</dt><dd>출생연월, 지역(시·도), 함께 사는 사람, 주거 형태, 소득, 현재 활동, 관심 분야 (판정에 필요할 때만 보증금·월세·재산 등)</dd>
+            <dt>보관</dt><dd>마지막 대화 후 2시간 뒤 자동 삭제</dd>
+            <dt>안 받음</dt><dd>주민등록번호, 전화번호, 상세 주소</dd>
+          </dl>
+          <p>분석을 위해 입력 내용이 AI(Google Gemini)로 전송돼요. 동의를 거부할 수 있으며, 거부하면 로그인 없이 혜택 둘러보기만 할 수 있어요.</p>
+        </details>
+        <label><input type="checkbox" id="agreeSave" data-item><span><em class="opt">선택</em> 내 정보를 계정에 저장 (90일 보관, 다음 방문 때 이어서 진단)</span></label>
+      </div>
+      <a class="policy" href="/privacy" target="_blank" rel="noopener">개인정보 처리방침 전문 ↗</a>
+    </fieldset>
+
+    <button type="button" class="start" id="start" disabled>동의하고 시작하기</button>
+    <button type="button" class="leave" id="leave">동의하지 않고 나가기</button>
+  </section>
+</main>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const items = [...document.querySelectorAll("[data-item]")];
+  const next = new URLSearchParams(location.search).get("next") || "/";
+  $("agreeAll").onchange = (e) => { items.forEach((i) => (i.checked = e.target.checked)); sync(); };
+  items.forEach((i) => (i.onchange = sync));
+  function sync() {
+    $("agreeAll").checked = items.every((i) => i.checked);
+    $("start").disabled = !$("agreeReq").checked;
+  }
+  async function submit(agree) {
+    $("start").disabled = $("leave").disabled = true;
+    try {
+      const r = await fetch("/api/login-consent", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ agree, save: agree && $("agreeSave").checked, next }) });
+      if (r.status === 401) return location.replace("/login");
+      if (!r.ok) throw new Error();
+      location.replace((await r.json()).next);
+    } catch {
+      $("error").textContent = "저장하지 못했어요. 잠시 후 다시 시도해주세요.";
+      $("error").hidden = false; $("leave").disabled = false; sync();
+    }
+  }
+  $("start").onclick = () => submit(true);
+  $("leave").onclick = () => submit(false);
+  fetch("/api/me").then((r) => r.json()).then((me) => {
+    if (!me.user) return location.replace("/login");
+    $("who").textContent = `${me.user.name}님, 반가워요!`;
+  }).catch(() => {});
+</script>
+</body>
+</html>

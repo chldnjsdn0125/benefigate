@@ -18,26 +18,6 @@
 
     <p id="error" class="error" role="alert" hidden></p>
 
-    <!-- 동의를 로그인할 때 한 번에: 필수(수집·이용) + 선택(계정 저장). 기본값은 체크 안 함 -->
-    <fieldset class="agree" id="agree">
-      <legend class="sr">개인정보 동의</legend>
-      <label class="all"><input type="checkbox" id="agreeAll"><span>전체 동의하기</span></label>
-      <div class="items">
-        <label><input type="checkbox" id="agreeReq" data-item><span><em class="req">필수</em> 맞춤 추천을 위한 개인정보 수집·이용</span></label>
-        <details class="what"><summary>무엇을 받나요?</summary>
-          <dl>
-            <dt>목적</dt><dd>맞춤 혜택 추천 · 신청 자격 분석</dd>
-            <dt>항목</dt><dd>출생연월, 지역(시·도), 함께 사는 사람, 주거 형태, 소득, 현재 활동, 관심 분야 (판정에 필요할 때만 보증금·월세·재산 등)</dd>
-            <dt>보관</dt><dd>마지막 대화 후 2시간 뒤 자동 삭제</dd>
-            <dt>안 받음</dt><dd>주민등록번호, 전화번호, 상세 주소</dd>
-          </dl>
-          <p>분석을 위해 입력 내용이 AI(Google Gemini)로 전송돼요. 동의하지 않아도 로그인 없이 둘러보기는 할 수 있어요.</p>
-        </details>
-        <label><input type="checkbox" id="agreeSave" data-item><span><em class="opt">선택</em> 내 정보를 계정에 저장 (90일 보관, 다음 방문 때 이어서 진단)</span></label>
-      </div>
-      <a class="policy" href="/privacy" target="_blank" rel="noopener">개인정보 처리방침 전문 ↗</a>
-    </fieldset>
-
     <div class="sso">
       <a id="kakao" class="sso-btn kakao" href="/auth/kakao/login">
         <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6C6.92 3.6 2.8 6.82 2.8 10.8c0 2.56 1.7 4.8 4.27 6.08l-.88 3.22c-.08.3.26.54.52.37l3.85-2.56c.47.05.95.08 1.44.08 5.08 0 9.2-3.22 9.2-7.19S17.08 3.6 12 3.6Z" fill="#000"/></svg>
@@ -60,47 +40,30 @@
 
   <p class="privacy">
     카카오·구글 계정에서는 <b>이름(닉네임)만</b> 받아와요.<br>
-    대화 원문은 저장하지 않아요.
+    개인정보 동의는 로그인 후 한 번만 받아요.
   </p>
 </main>
 
 <script>
-  // 로그인 후 돌아갈 주소(?next=/...)와 동의 선택을 버튼 주소에 붙이고, 실패 사유를 보여준다
+  // 로그인 후 돌아갈 주소(?next=/...)를 버튼에 이어 붙이고, 실패 사유를 보여준다
   const q = new URLSearchParams(location.search);
   const next = q.get("next");
-  const $ = (id) => document.getElementById(id);
-  const items = [...document.querySelectorAll("[data-item]")];
-  $("agreeAll").onchange = (e) => { items.forEach((i) => (i.checked = e.target.checked)); sync(); };
-  items.forEach((i) => (i.onchange = sync));
-  function sync() {
-    $("agreeAll").checked = items.every((i) => i.checked);
-    $("agree").classList.remove("need");
-    if ($("agreeReq").checked && $("error").dataset.kind === "consent") $("error").hidden = true;
-    for (const id of ["kakao", "google"]) {
-      const p = new URLSearchParams({ agree: $("agreeReq").checked ? "1" : "0", save: $("agreeSave").checked ? "1" : "0" });
-      if (next && next.startsWith("/") && !next.startsWith("//")) p.set("next", next);
-      $(id).href = `/auth/${id}/login?${p}`;
-      $(id).setAttribute("aria-disabled", String(!$("agreeReq").checked));
-    }
+  if (next && next.startsWith("/") && !next.startsWith("//")) {
+    for (const id of ["kakao", "google"]) document.getElementById(id).href += `?next=${encodeURIComponent(next)}`;
   }
-  sync();
-  for (const id of ["kakao", "google"]) $(id).addEventListener("click", (e) => {
-    if ($("agreeReq").checked) return;
-    e.preventDefault();
-    $("agree").classList.add("need");
-    showError("필수 항목에 동의해야 로그인할 수 있어요.", "consent");
-  });
-  function showError(text, kind = "") { const el = $("error"); el.textContent = text; el.dataset.kind = kind; el.hidden = false; }
   const NAME = { kakao: "카카오", google: "Google" };
   const MSG = {
     not_configured: (p) => `${NAME[p] || ""} 로그인이 아직 설정되지 않았어요.\n관리자: .env에 ${p === "google" ? "GOOGLE_CLIENT_ID · GOOGLE_CLIENT_SECRET" : "KAKAO_REST_API_KEY"}를 넣어주세요.`,
     cancelled: () => "로그인을 취소했어요.",
-    consent: () => "필수 항목에 동의해야 로그인할 수 있어요.",
     state: () => "로그인 요청이 만료됐어요.\n다시 시도해주세요.",
     failed: (p) => `${NAME[p] || ""} 로그인에 실패했어요.\n잠시 후 다시 시도해주세요.`,
   };
   const err = q.get("error");
-  if (err && MSG[err]) showError(MSG[err](q.get("provider")), err);
+  if (err && MSG[err]) {
+    const el = document.getElementById("error");
+    el.textContent = MSG[err](q.get("provider"));
+    el.hidden = false;
+  }
 </script>
 </body>
 </html>

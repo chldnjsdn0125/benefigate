@@ -31,7 +31,7 @@ def test_not_configured_provider_goes_back_with_message(monkeypatch):
 def test_kakao_full_flow_sets_only_name_and_redirects_to_next(monkeypatch):
     monkeypatch.setenv("KAKAO_REST_API_KEY", "test-key")
     c = _client()
-    r = c.get("/auth/kakao/login?next=/saved&agree=1")
+    r = c.get("/auth/kakao/login?next=/saved")
     url = urlparse(r.headers["location"])
     q = parse_qs(url.query)
     assert url.netloc == "kauth.kakao.com" and q["client_id"] == ["test-key"]
@@ -42,7 +42,7 @@ def test_kakao_full_flow_sets_only_name_and_redirects_to_next(monkeypatch):
         return {"provider": "kakao", "id": "123", "name": "서연"}
     monkeypatch.setattr(auth, "fetch_user", fake_fetch)
     r = c.get(f"/auth/kakao/callback?code=abc&state={q['state'][0]}")
-    assert r.status_code == 303 and r.headers["location"] == "/saved"
+    assert r.status_code == 303 and r.headers["location"] == "/consent?next=%2Fsaved"   # 처음엔 동의 화면
     assert c.get("/api/me").json()["user"] == {"name": "서연", "provider": "kakao"}
 
     c.post("/auth/logout")
@@ -52,7 +52,7 @@ def test_kakao_full_flow_sets_only_name_and_redirects_to_next(monkeypatch):
 def test_wrong_state_is_rejected(monkeypatch):
     monkeypatch.setenv("KAKAO_REST_API_KEY", "test-key")
     c = _client()
-    c.get("/auth/kakao/login?agree=1")
+    c.get("/auth/kakao/login")
     r = c.get("/auth/kakao/callback?code=abc&state=forged")
     assert r.headers["location"] == "/login?error=state"
     assert c.get("/api/me").json()["user"] is None
@@ -68,5 +68,5 @@ def test_next_cannot_point_to_another_site(monkeypatch):
 def test_user_cancel_on_consent_screen(monkeypatch):
     monkeypatch.setenv("KAKAO_REST_API_KEY", "test-key")
     c = _client()
-    c.get("/auth/kakao/login?agree=1")
+    c.get("/auth/kakao/login")
     assert c.get("/auth/kakao/callback?error=access_denied").headers["location"] == "/login?error=cancelled"

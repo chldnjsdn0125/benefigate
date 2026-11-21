@@ -21,7 +21,7 @@ log = logging.getLogger(__name__)
 
 RETENTION_DAYS = int(os.getenv("DATA_RETENTION_DAYS", "90"))
 COLUMNS = ("profile", "confirmed", "saved")
-SCALARS = ("policy_version",)
+SCALARS = ("policy_version", "agreed_at", "agreed_version")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS user_data (
@@ -34,6 +34,8 @@ CREATE TABLE IF NOT EXISTS user_data (
 );
 CREATE INDEX IF NOT EXISTS user_data_updated_at ON user_data (updated_at);
 ALTER TABLE user_data ADD COLUMN IF NOT EXISTS policy_version TEXT;   -- 동의한 개인정보 처리방침 버전
+ALTER TABLE user_data ADD COLUMN IF NOT EXISTS agreed_at TEXT;        -- 로그인 후 [필수] 수집·이용 동의 시각
+ALTER TABLE user_data ADD COLUMN IF NOT EXISTS agreed_version TEXT;   -- 그때의 처리방침 버전 (바뀌면 다시 동의)
 """
 
 
@@ -80,12 +82,13 @@ class PostgresStore:
 
     def get(self, key: str) -> dict | None:
         with self.pool.connection() as c:
-            row = c.execute("SELECT profile, confirmed, saved, consented_at, updated_at FROM user_data WHERE user_key = %s",
-                            (key,)).fetchone()
+            row = c.execute("SELECT profile, confirmed, saved, consented_at, updated_at, agreed_at, agreed_version "
+                            "FROM user_data WHERE user_key = %s", (key,)).fetchone()
         if not row:
             return None
         return {"profile": row[0], "confirmed": row[1], "saved": row[2],
-                "consented_at": row[3].isoformat() if row[3] else None, "updated_at": row[4].isoformat()}
+                "consented_at": row[3].isoformat() if row[3] else None, "updated_at": row[4].isoformat(),
+                "agreed_at": row[5], "agreed_version": row[6]}
 
     def update(self, key: str, consent: bool | None = None, **fields) -> None:
         from psycopg.types.json import Jsonb

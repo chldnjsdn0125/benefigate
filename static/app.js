@@ -749,6 +749,8 @@ async function loadMe() {
     const box = $("#account");
     const user = me.user;
     if (!user) { box.innerHTML = `<a class="login-link" href="/login?next=${encodeURIComponent(location.pathname)}">로그인</a>`; renderProfile(); return; }
+    // 로그인 후 동의 화면을 건너뛰고 나왔으면 다시 동의 화면으로
+    if (!me.agreed) return location.replace(`/consent?next=${encodeURIComponent(location.pathname)}`);
     box.innerHTML = `<span class="me"><i class="prov ${esc(user.provider)}" aria-hidden="true"></i>${esc(user.name)}님</span>
       <button type="button" class="logout" id="logoutBtn">로그아웃</button>`;
     $("#logoutBtn").onclick = async () => { await fetch("/auth/logout", { method: "POST" }); toast("로그아웃했어요"); loadMe(); };
@@ -764,13 +766,13 @@ async function loadMe() {
   } catch { /* 로그인 기능 없이도 서비스는 동작 */ }
 }
 
-// 로그인 화면에서 받은 동의를 이 대화에 적용하고 첫 질문부터 바로 시작
+// 로그인 직후 동의 화면에서 받은 동의를 이 대화에 적용하고 첫 질문부터 바로 시작
 async function useLoginConsent() {
   try {
     const data = await api("/api/consent", { session_id: sessionId, agree: true, from_login: true });
     applyData(data); renderProfile();
     if (me.has_saved_profile || !data.questions?.length) return;  // 저장된 정보가 있으면 아래에서 이어서 진단을 제안
-    addMsg(`${me.user.name}님, 로그인할 때 동의해주셔서 바로 시작할게요.\n버튼을 누르거나 직접 입력해도 돼요.\n\n${data.questions[0].question}`, "bot");
+    addMsg(`${me.user.name}님, 동의해주셔서 바로 시작할게요.\n버튼을 누르거나 직접 입력해도 돼요.\n\n${data.questions[0].question}`, "bot");
     renderChips(data.questions);
   } catch { showConsentCard(); }  // 동의 기록이 만료됐으면 챗봇에서 다시 동의
 }
