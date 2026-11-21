@@ -34,10 +34,7 @@
 
 <!-- 오른쪽 아래 챗봇 런처 -->
 <button id="launcher" class="launcher" type="button" aria-label="AI 챗봇 열기" aria-expanded="false" aria-controls="chatPanel">
-  <svg class="ico-chat" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.2 3.4c-.5.4-1.3 0-1.3-.6V16A2.5 2.5 0 0 1 4 13.5v-8Z" fill="currentColor"/>
-    <circle cx="8.5" cy="9.5" r="1.2" fill="#2456d6"/><circle cx="12" cy="9.5" r="1.2" fill="#2456d6"/><circle cx="15.5" cy="9.5" r="1.2" fill="#2456d6"/>
-  </svg>
+  <img class="ico-chat" src="/static/icons/chat.svg" width="26" height="26" alt="">
   <svg class="ico-close" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
   <span class="launcher-dot" id="launcherDot" hidden></span>
 </button>
@@ -45,25 +42,27 @@
 <!-- 챗봇 패널 (아래에서 위로 슬라이드) -->
 <section id="chatPanel" class="chat-panel" role="dialog" aria-label="benefigate 챗봇" aria-hidden="true">
   <header class="chat-head">
-    <img class="logo sm" src="/static/brand/logo-64.png" alt="" width="30" height="30">
+    <img class="chat-logo" src="/static/brand/logo-64.png" alt="" width="34" height="34">
     <div class="chat-title"><b>benefigate</b><small id="mode"></small></div>
-    <button id="profileBtn" class="icon-btn" type="button" aria-label="내 정보 보기">내 정보 <span id="profileCount"></span></button>
-    <button id="reset" class="icon-btn" type="button" aria-label="대화 처음부터">↺</button>
-    <button id="closeChat" class="icon-btn" type="button" aria-label="챗봇 닫기">✕</button>
+    <button id="profileBtn" class="profile-btn" type="button" aria-label="내 정보 보기"><img src="/static/icons/profile.svg" width="16" height="16" alt="">내 정보<span id="profileCount"></span></button>
+    <button id="reset" class="sq-btn" type="button" aria-label="대화 처음부터"><img src="/static/icons/refresh.svg" width="15" height="15" alt=""></button>
+    <button id="closeChat" class="sq-btn" type="button" aria-label="챗봇 닫기"><img src="/static/icons/close.svg" width="12" height="12" alt=""></button>
   </header>
   <dl id="profile" class="profile-pop" hidden></dl>
   <div id="log" class="log" aria-live="polite"></div>
   <div id="chips" class="chips"></div>
   <form id="form" class="composer">
-    <label class="attach" title="SNS 캡처 올려서 검증하기">
-      <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="m4 17 5-4.5 3.5 3 3-2.5L20 17" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-      <span class="sr">이미지 첨부</span>
-    </label>
-    <textarea id="input" rows="1" placeholder="상황을 말하거나 캡처를 올려보세요"></textarea>
-    <button type="submit" class="send" aria-label="보내기">
-      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-6 16-2.5-6.5L4 12Z" fill="currentColor"/></svg>
-    </button>
+    <div class="composer-pill">
+      <label class="attach" title="SNS 캡처 올려서 검증하기">
+        <input id="file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+        <img src="/static/icons/attach.svg" width="20" height="20" alt="">
+        <span class="sr">이미지 첨부</span>
+      </label>
+      <textarea id="input" rows="1" placeholder="상황을 말하거나 캡처를 올려보세요"></textarea>
+      <button type="submit" class="send" aria-label="보내기">
+        <img src="/static/icons/send.svg" width="20" height="20" alt="">
+      </button>
+    </div>
   </form>
 </section>
 

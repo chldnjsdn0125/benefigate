@@ -30,6 +30,26 @@ async function api(path, body) {
   return data;
 }
 const badge = (code, text) => `<span class="badge ${code}">${VERDICT_ICON[code] || ""} ${esc(text)}</span>`;
+// Figma '충족 · 체크' / '확인 필요 · 안내' 아이콘 + 글자만 있는 상태 표시
+const STATUS_ICON = { PASS: "check-pass", FAIL: "line-fail", CHECK_REQUIRED: "check-info", MISSING: "check-info" };
+const vchip = (code, text) => `<span class="vchip ${code}"><img src="/static/icons/${STATUS_ICON[code] || "check-info"}.svg" width="16" height="16" alt="">${esc(text)}</span>`;
+// 상세 시트의 '상태 라인 아이콘' (Figma: pass · check · fail)
+const LINE_ICON = { PASS: "line-pass", FAIL: "line-fail", CHECK_REQUIRED: "line-check", MISSING: "line-check" };
+const lineIcon = (code) => `<span class="li16"><img src="/static/icons/${LINE_ICON[code] || "line-check"}.svg" width="13" height="13" alt=""></span>`;
+const SHORT_TEXT = { PASS: "충족", FAIL: "미충족", CHECK_REQUIRED: "확인 필요", MISSING: "정보 필요" };
+function amountLines(a) {  // amountHtml과 같은 규칙으로 줄을 나누되 글자만 돌려준다
+  const parts = [];
+  for (const p of String(a || "").split(/,\s+|\s+(?=\+\s)/)) {
+    if (parts.length && p.replace(/[+\s]/g, "").length < 5) parts[parts.length - 1] += " " + p;
+    else parts.push(p);
+  }
+  return parts.flatMap((part) => { const m = part.match(/^(.*?)\s*(\([^()]*\))$/); return m && m[1] ? [m[1], m[2]] : [part]; });
+}
+// 표지 그림: Figma에 있는 일러스트(돈주머니)는 그림으로, 나머지 분야는 이모지
+const ILLUST = { 자산형성: "illust-money", 현금: "illust-money" };
+const illust = (tag, size) => ILLUST[tag]
+  ? `<img class="illust" src="/static/icons/${ILLUST[tag]}.svg" width="${size}" height="${size}" alt="">`
+  : `<span class="illust emoji" style="font-size:${Math.round(size * 0.8)}px">${TAG_EMOJI[tag] || "📌"}</span>`;
 function toast(text) {
   const t = $("#toast"); t.textContent = text; t.hidden = false;
   clearTimeout(toast.timer); toast.timer = setTimeout(() => (t.hidden = true), 2200);
@@ -93,7 +113,7 @@ function slideHtml(s) {
   const tag = s.tags[0];
   if (sIdx === 0) return `
     <div class="slide cover">
-      <div class="big-emoji" aria-hidden="true">${TAG_EMOJI[tag] || "📌"}</div>
+      <div class="cover-illust" aria-hidden="true">${illust(tag, 72)}</div>
       <span class="chip">#${esc(tag)}</span>
       <h2>${esc(s.name)}</h2>
       <div class="amount">${amountHtml(s.amount)}</div>
@@ -104,20 +124,19 @@ function slideHtml(s) {
     <div class="slide why-slide">
       <p class="eyebrow">이 혜택을 보여드린 이유</p>
       <div class="why pre"><b>추천 이유</b>${esc(s.reason)}</div>
-      <p class="eyebrow">공고문 주요 조건</p>
-      <ul class="checks-list">${s.key_checks.map((c) => `<li><span>${esc(c.label)}</span>${badge(c.verdict, c.verdict_text)}</li>`).join("")}</ul>
-      <p class="who-line pre"><b>실제 받는 사람</b>\n${commaLines(s.who)}</p>
+      <p class="eyebrow">공고문 핵심 조건</p>
+      <ul class="checks-list">${s.key_checks.map((c) => `<li><span>${esc(c.label)}</span>${vchip(c.verdict, c.verdict_text)}</li>`).join("")}</ul>
     </div>`;
   return `
     <div class="slide verdict-slide">
       <p class="eyebrow">지금까지 알려주신 정보로 보면</p>
-      <div class="verdict-big ${s.overall}">${VERDICT_ICON[s.overall] || ""} ${esc(s.overall_text)}</div>
+      <div class="verdict-big ${s.overall}">${esc(s.overall_text)}</div>
       <p class="reason pre">${esc(s.overall_reason)}</p>
       <div class="slide-actions">
-        <button class="primary" data-act="diagnose">정말 받을 수 있는지 진단하기</button>
-        <button class="ghost" data-act="detail">조건별 판정 · 신청 방법 보기</button>
+        <button class="primary" data-act="save-diagnose">${loadSaved().includes(s.id) ? "♥" : "♡"} 저장하고 자격 진단하기</button>
+        <button class="ghost" data-act="detail">조건별 근거 · 신청 방법 보기</button>
       </div>
-      <p class="notice">최종 수급 자격은 해당 기관의 심사로 결정돼요.</p>
+      <p class="notice box">ⓘ 최종 수급 자격은 해당 기관의 심사로 결정돼요.</p>
     </div>`;
 }
 
@@ -141,7 +160,7 @@ function render() {
   v.innerHTML = `
     <div class="bars">${Array.from({ length: SLIDES }, (_, i) => `<span><i style="width:${i < sIdx ? 100 : 0}%"></i></span>`).join("")}</div>
     <div class="story-head">
-      <span class="avatar sm tone-${TAG_TONE[s.tags[0]] || "home"}">${TAG_EMOJI[s.tags[0]] || "📌"}</span>
+      <span class="avatar story-av">${illust(s.tags[0], 22)}</span>
       <div class="sh-text"><b>${esc(s.agency)}</b><small>${gIdx + 1} / ${list.length}${s.data_status === "sample" ? " · 샘플 데이터" : ""}</small></div>
       <button class="icon-btn pause" data-act="pause" aria-label="${userPaused ? "재생" : "일시정지"}">${userPaused
         ? '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>'
@@ -150,9 +169,9 @@ function render() {
     <div class="tap-zones" aria-hidden="true"><span class="tz prev"></span><span class="tz next"></span></div>
     ${slideHtml(s)}
     <div class="story-foot">
-      <button class="ask" data-act="diagnose">💬 AI에게 이 혜택 물어보기</button>
-      <button class="icon-btn foot-btn ${saved ? "saved" : ""}" data-act="save" aria-label="저장">${saved ? "♥" : "♡"}</button>
-      <button class="icon-btn foot-btn" data-act="share" aria-label="공유">↗</button>
+      <button class="ask" data-act="diagnose">AI에게 이 혜택 물어보기</button>
+      <button class="icon-btn foot-btn ${saved ? "saved" : ""}" data-act="save" aria-label="${saved ? "저장 취소" : "저장"}" aria-pressed="${saved}"><img src="/static/icons/heart.svg" width="24" height="24" alt=""></button>
+      <button class="icon-btn foot-btn" data-act="share" aria-label="공유"><img src="/static/icons/share.svg" width="24" height="24" alt=""></button>
     </div>
     <span class="sr" aria-live="polite">${esc(s.name)} ${sIdx + 1}번째 장</span>`;
   bindActions();
@@ -229,6 +248,11 @@ async function storyAction(btn) {
     case "restart": return go(0, 0);
     case "pause": userPaused = !userPaused; return render();
     case "diagnose": return diagnose(id);
+    case "save-diagnose": {  // ♡ 저장하고 자격 진단하기
+      const list = loadSaved();
+      if (!list.includes(id)) { storeSaved([...list, id]); syncSaved(); renderCats(); toast("저장했어요 · 이어서 자격을 진단할게요"); }
+      return diagnose(id);
+    }
     case "detail": return openSheet(id);
     case "save": {
       const list = loadSaved(); const on = !list.includes(id);
@@ -310,9 +334,13 @@ function renderChips(questions = [], extra = []) {
       else add(c, () => send(c), isSkip(c) ? "alt" : "");
     });
     if (q.input !== "multi" && q.input !== "ym" && /모름/.test(q.question) && !q.chips.includes("모름")) add("모름", () => send("모름"), "alt");
-    if (!q.basic) add("지금까지 정보로 판정하기", () => send("", true), "alt");
+    if (!q.basic) add("지금까지 정보로 판정하기", () => send("", true), "soft")
+      .insertAdjacentHTML("beforeend", '<img src="/static/icons/arrow-right.svg" width="14" height="14" alt="">');
   }
-  extra.forEach(([label, fn]) => add(label, fn, "alt"));
+  extra.forEach(([label, fn, kind]) => {
+    const b = add(label, fn, "soft");
+    if (kind === "camera") b.insertAdjacentHTML("afterbegin", '<img src="/static/icons/chip-camera.svg" width="15" height="15" alt="">');
+  });
 }
 
 function renderMulti(box, q, add, isSkip) {
@@ -358,8 +386,10 @@ function renderProfile(items = lastProfileItems) {
   lastProfileItems = items;
   $("#profileCount").textContent = items.length ? `(${items.length})` : "";
   const box = $("#profile");
+  const head = `<div class="pf-head"><b>내 정보</b><button type="button" class="pf-fold" aria-label="내 정보 접기"><img src="/static/icons/chevron-up.svg" width="16" height="16" alt=""></button></div>`;
+  setTimeout(() => { const f = box.querySelector(".pf-fold"); if (f) f.onclick = () => (box.hidden = true); });
   if (!consent) {
-    box.innerHTML = `<dt>동의 전</dt><dd>개인정보 수집·이용에 동의하면\n대화로 알려주신 정보가 여기에 정리돼요.</dd>
+    box.innerHTML = head + `<dt>동의 전</dt><dd>개인정보 수집·이용에 동의하면\n대화로 알려주신 정보가 여기에 정리돼요.</dd>
       <div class="pf-actions"><a href="/privacy" target="_blank" rel="noopener">개인정보 처리방침</a></div>`;
     return;
   }
@@ -368,7 +398,7 @@ function renderProfile(items = lastProfileItems) {
         ? `<button type="button" class="pf-edit" data-edit="${esc(i.field)}">수정</button>` : ""}</dd>`).join("")
     : "<dt>아직 없어요</dt><dd>대화로 알려주시면 여기에 정리돼요.</dd>";
   const saved = me?.consent === "yes";
-  box.innerHTML = rows + `
+  box.innerHTML = head + rows + `
     <div class="pf-actions">
       <span>🔒 동의 ${esc(fmtAt(consent.at))} · 처리방침 ${esc(consent.version)}</span>
       <a href="/privacy" target="_blank" rel="noopener">처리방침</a>
@@ -398,16 +428,17 @@ function applyData(data) {
 }
 
 const SHORT = { PASS: "충족", FAIL: "미충족", CHECK_REQUIRED: "확인 필요", MISSING: "정보 필요" };
+const OVERALL_SHORT = { PASS: "신청 가능", FAIL: "받기 어려움", CHECK_REQUIRED: "추가 확인", MISSING: "정보 필요" };
 // 결과 카드: '청년미래적금 — 연령 충족 · 소득 신고 여부 확인 필요 · …' 처럼 조건별 상태 + 근거 문장
 const resultList = (list) => `<div class="rlist">${list.map((b) => {
   const key = b.results.filter((r) => r.verdict !== "PASS").concat(b.results.filter((r) => r.verdict === "PASS")).slice(0, 3)
     .sort((x, y) => x.no - y.no);
   const why = b.results.find((r) => r.verdict === "FAIL") || b.results.find((r) => r.verdict === "CHECK_REQUIRED");
+  const src = why || b.results[0];
   return `<button class="rcard ${b.overall}" data-open="${b.id}">
-    <span class="rtop"><b>${esc(b.name)}</b>${badge(b.overall, b.overall_text)}</span>
-    <span class="rconds">${key.map((r) => `<span class="rc ${r.verdict}">${esc(r.label)} ${SHORT[r.verdict]}</span>`).join("")}</span>
-    ${why ? `<span class="rsrc">근거: “${esc(why.source_text)}”</span>` : ""}
-    <span class="rmeta"><span>💰 ${esc(b.recipient.amount)}</span><span>📅 ${esc(ddayText(b.period))}</span></span>
+    <span class="rtop"><b>${esc(b.name)}</b>${vchip(b.overall, OVERALL_SHORT[b.overall])}</span>
+    <span class="rconds">${key.map((r) => vchip(r.verdict, `${r.label} ${SHORT[r.verdict]}`)).join("")}</span>
+    ${src ? `<span class="rsrc">근거 · “${esc(src.source_text)}”</span>` : ""}
   </button>`;
 }).join("")}</div>`;
 
@@ -429,13 +460,16 @@ async function send(message, force = false) {
       const order = { PASS: 0, CHECK_REQUIRED: 1, MISSING: 2, FAIL: 3 };
       const sorted = [...data.benefits].sort((a, b) => order[a.overall] - order[b.overall]);
       const mine = sorted.filter((b) => b.interested), others = sorted.filter((b) => !b.interested);
-      addRich(`<b>맞춤 혜택 추천 결과</b> · 카드를 누르면 조건별 근거와 신청 방법을 볼 수 있어요${resultList(mine)}
-        ${others.length ? `<details class="others"><summary>관심 분야 밖 혜택 ${others.length}개 보기</summary>${resultList(others)}</details>` : ""}
-        <p class="notice">최종 수급 자격은 해당 기관의 심사로 결정돼요. 이 결과는 공식 기관의 신청 자격 판정을 대체하지 않아요.</p>`);
+      addRich(`<p class="rhead">조건별 판정 결과 · 카드를 누르면 근거 문장과 신청 방법을 볼 수 있어요</p>${resultList(mine)}
+        ${others.length ? `<details class="others"><summary>관심 분야 밖 혜택 ${others.length}개 보기</summary>${resultList(others)}</details>` : ""}`);
+      const note = document.createElement("p");
+      note.className = "chat-notice";
+      note.innerHTML = '<img src="/static/icons/notice-info.svg" width="15" height="15" alt="">최종 수급 자격은 해당 기관의 심사로 결정돼요.';
+      $("#log").appendChild(note);
     }
     if (data.explanation) addMsg(`🤖 AI 설명\n${data.explanation}`, "bot ai");
     applyData(data);
-    renderChips(data.questions, data.final ? [["스토리로 돌아가기", closeChat], ["📷 예시 SNS 캡처 검증해보기", verifySample]] : []);
+    renderChips(data.questions, data.final ? [["스토리로 돌아가기", closeChat], ["예시 SNS 캡처 검증해보기", verifySample, "camera"]] : []);
     if (data.ask_consent) askConsent();
   } catch (e) {
     typing.remove();
@@ -574,69 +608,70 @@ function renderDetail(id) {
   const r = b.recipient;
   const conds = b.results.map((c, i) => `
     <li class="cond ${c.verdict}">
-      <div class="cond-top"><strong>${c.no}번 조건 · ${esc(c.label)}</strong>${badge(c.verdict, c.verdict_text)}</div>
-      <p class="pre">${esc(c.reason)}</p>
+      <span class="lstat ${c.verdict}">${lineIcon(c.verdict)}${esc(SHORT_TEXT[c.verdict] || c.verdict_text)}</span>
+      <strong class="cond-title">${c.no}번 조건 · ${esc(c.label)}</strong>
+      <p class="pre cond-reason">${esc(c.reason)}</p>
       ${c.verdict === "CHECK_REQUIRED" && c.how_to_check ? `<p class="how">확인 방법: ${esc(c.how_to_check)}</p>` : ""}
-      ${c.verdict === "CHECK_REQUIRED" && b.overall !== "FAIL" ? `<button class="confirm-btn" data-no="${c.no}">확인했어요, 조건에 맞아요</button><br>` : ""}
+      ${c.verdict === "CHECK_REQUIRED" && b.overall !== "FAIL" ? `<button class="confirm-btn" data-no="${c.no}">확인했어요, 조건에 맞아요</button>` : ""}
       <button class="src-btn" data-i="${i}">원문 근거 보기</button>
       ${c.confirmed ? `<button class="src-btn undo-btn" data-no="${c.no}">확인 취소</button>` : ""}
       <blockquote class="src" id="src-${i}" hidden>“${esc(c.source_text)}”</blockquote>
     </li>`).join("");
 
-  const checks = b.check_items.length ? `
-    <div class="block"><p class="section-title">직접 확인해야 할 조건</p><ul class="plain checks">
-      ${b.check_items.map((c) => `<li><b>${c.no}번 · ${esc(c.label)}</b><br>${esc(c.how_to_check || "공식 사이트에서 확인해주세요.")}</li>`).join("")}
-    </ul></div>` : "";
-
   const altCards = b.alternatives.filter((a) => a.benefit_id && benefits.some((x) => x.id === a.benefit_id));
   const altTexts = b.alternatives.filter((a) => !altCards.includes(a));
   const alts = b.alternatives.length ? `
-    <div class="block alt-block"><p class="alt-title">대신 받을 수 있는 혜택${altCards.length ? ` ${altCards.length}개가 있어요` : "도 확인해보세요"}</p>
-      <div class="cards">${altCards.map((a) => {
+    <section class="d-sec alt-sec"><h3 class="d-h">대신 받을 수 있는 혜택${altCards.length ? ` ${altCards.length}개가 있어요` : "도 확인해보세요"}</h3>
+      ${altCards.map((a) => {
         const t = benefits.find((x) => x.id === a.benefit_id);
-        return `<button class="card ${t.overall}" data-open="${t.id}"><div class="meta"><span>${esc(t.agency)}</span>${badge(t.overall, t.overall_text)}</div>
-          <h3>${esc(t.name)}</h3><p class="sum">${esc(a.text)}</p></button>`;
-      }).join("")}</div>
+        return `<button class="alt-card" data-open="${t.id}"><span class="alt-agency">${esc(t.agency)}</span>
+          <span class="lstat ${t.overall}">${lineIcon(t.overall)}${esc(t.overall_text)}</span>
+          <strong>${esc(t.name)}</strong><span class="alt-text">${esc(a.text)}</span></button>`;
+      }).join("")}
       ${altTexts.map((a) => `<p class="alt-note">• ${esc(a.text)}</p>`).join("")}
-    </div>` : "";
+    </section>` : "";
 
   const prep = b.overall === "FAIL" ? "" : `
-    <div class="block"><p class="section-title">신청 시 입력할 정보</p>
-      <ul class="plain">${b.input_fields.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></div>
-    <div class="block"><p class="section-title">제출 서류와 발급처</p>
-      <table><thead><tr><th>서류</th><th>발급처</th></tr></thead><tbody>
-      ${b.documents.map((doc) => `<tr><td>${esc(doc.name)}${doc.note ? `<br><small>${esc(doc.note)}</small>` : ""}</td>
-        <td>${doc.url ? `<a href="${esc(doc.url)}" target="_blank" rel="noopener">${esc(doc.issuer)}</a>` : esc(doc.issuer)}</td></tr>`).join("")}
-      </tbody></table></div>
-    <div class="block"><p class="section-title">단계별 신청 방법 (${esc(b.apply_site)} 기준)</p>
-      <ol class="steps">${b.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>
-    <div class="block"><p class="section-title">신청 기간</p>${periodHtml(b.period, b.id)}</div>
+    ${b.input_fields.length ? `<section class="d-sec"><h3 class="d-h">신청 시 입력할 정보</h3>
+      ${b.input_fields.map((f) => `<p class="d-line">• ${esc(f)}</p>`).join("")}</section>` : ""}
+    ${b.documents.length ? `<section class="d-sec"><h3 class="d-h">제출 서류와 발급처</h3>
+      <div class="doc-table"><div class="doc-row head"><span>서류</span><span>발급처</span></div>
+      ${b.documents.map((doc) => `<div class="doc-row"><span>${esc(doc.name)}${doc.note ? `<small>${esc(doc.note)}</small>` : ""}</span>
+        <span>${doc.url ? `<a href="${esc(doc.url)}" target="_blank" rel="noopener">${esc(doc.issuer)}</a>` : esc(doc.issuer)}</span></div>`).join("")}
+      </div></section>` : ""}
+    <section class="d-sec"><h3 class="d-h">단계별 신청 방법</h3>
+      <ol class="steps">${b.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol></section>
+    <section class="d-sec"><h3 class="d-h">신청 기간</h3>${periodHtml(b.period, b.id)}</section>
     <div class="apply">
-      <a class="primary" href="${esc(b.apply_url)}" target="_blank" rel="noopener">신청하러 가기 · ${esc(b.apply_site)} ↗</a>
-      <small>개인정보 보호를 위해 대리 신청은 하지 않아요. 공식 사이트로 이동만 도와드려요.</small>
+      <a class="primary apply-btn" href="${esc(b.apply_url)}" target="_blank" rel="noopener">신청하러 가기 · ${esc(b.apply_site)} ↗</a>
+      <small>개인정보 보호를 위해 대리 신청은 하지 않아요.\n공식 사이트로 이동만 도와드려요.</small>
     </div>`;
 
+  const [amountMain, ...amountRest] = amountLines(r.amount);
   const d = $("#detail");
   d.innerHTML = `
     <div class="d-head">
-      <div><h2>${esc(b.name)}</h2><div class="agency">${esc(b.agency)} ${b.data_status === "sample" ? '<span class="sample">샘플 데이터</span>' : ""}</div></div>
-      ${badge(b.overall, b.overall_text)}
+      <h2>${esc(b.name)}</h2>
+      <div class="agency"><span>${esc(b.agency)}</span>${b.data_status === "sample" ? '<span class="sample">샘플 데이터</span>' : ""}</div>
+      <span class="spill ${b.overall}">${lineIcon(b.overall)}${esc(b.overall_text)}</span>
     </div>
-    <p class="pre">${sentences(b.summary)}</p>
-    <div class="block"><p class="section-title">누가, 어떻게 받나요</p>
-      <dl class="recipient">
-        <div class="wide"><dt>실제로 받는 사람</dt><dd class="pre">${commaLines(r.who)}</dd></div>
-        <div class="wide"><dt>지급 방식</dt><dd class="pre">${esc(r.payment).replace(/\s+—\s+/, "\n")}</dd></div>
-        <div class="wide"><dt>금액</dt><dd class="amount-dd">${amountHtml(r.amount)}</dd></div>
-        <div class="wide"><dt>받는 방법</dt><dd class="pre">${sentences(r.how_received)}</dd></div>
-      </dl></div>
-    <p class="notice">최종 수급 자격은 해당 기관의 심사로 결정돼요. 이 화면은 공고문 조건과 입력하신 정보를 비교한 결과예요.</p>
-    <div class="block"><p class="section-title">조건 순차 판정 (공고문 순서)</p>
+    <div class="d-amount"><span class="d-label">지원 금액</span><strong>${esc(amountMain || "")}</strong>
+      ${amountRest.map((t) => `<span class="d-sub">${esc(t)}</span>`).join("")}</div>
+    <p class="d-summary pre">${sentences(b.summary)}</p>
+    <section class="d-sec"><h3 class="d-h">누가, 어떻게 받나요</h3>
+      <dl class="recv">
+        <div><dt>수령 대상</dt><dd class="pre">${commaLines(r.who)}</dd></div>
+        <div><dt>지급 방식</dt><dd class="pre">${esc(r.payment).replace(/\s+—\s+/, "\n")}</dd></div>
+        <div><dt>수령 방법</dt><dd class="pre">${sentences(r.how_received)}</dd></div>
+      </dl>
+      <p class="d-notice">ⓘ 최종 수급 자격은 해당 기관의 심사로 결정돼요.\n이 화면은 공고문 조건과 입력하신 정보를 비교한 결과예요.</p>
+    </section>
+    <section class="d-sec"><h3 class="d-h">신청 자격 확인</h3>
       <ol class="conds">${conds}</ol>
-      <div class="total pre ${b.overall}"><b>종합 결과</b>\n${esc(b.overall_reason)}</div>
+      <div class="total pre ${b.overall}">종합 결과\n${esc(b.overall_reason)}</div>
       ${b.overall === "MISSING" ? `<div class="detail-actions"><button class="primary small" id="continueChat">챗봇에서 남은 정보 알려주기</button></div>` : ""}
-    </div>
-    ${checks}${alts}${prep}
+    </section>
+    ${alts}${prep}
     <p class="fineprint">출처: ${esc(b.source)}${b.checked_at ? ` · ${esc(b.checked_at)} 공식 자료와 대조` : ""}
       ${(b.source_urls || []).map((u, i) => `<br><a href="${esc(u)}" target="_blank" rel="noopener">공식 출처 ${i + 1} ↗</a>`).join("")}</p>`;
 
@@ -653,7 +688,21 @@ function renderDetail(id) {
 
 // ================= 시작 / 처음부터 =================
 function greet() {
-  addMsg("안녕하세요! benefigate예요.\n공고문 조건을 하나씩 비교해서\n정말 받을 수 있는 혜택을 찾아드려요.\n\n📷 SNS에서 본 지원금 캡처는 동의 없이도\n공식 공고와 비교해드려요.", "bot");
+  const hero = document.createElement("div");
+  hero.className = "welcome";
+  hero.innerHTML = `
+    <img class="welcome-logo" src="/static/brand/icon-192.png" alt="" width="72" height="72">
+    <div class="welcome-text"><h2>안녕하세요!\nbenefigate예요.</h2><p>아래 내용을 편하게 말씀해주세요.</p></div>
+    <ul class="ask-card">
+      <li><span class="ask-ico blue"><img src="/static/icons/q-age.svg" width="18" height="18" alt=""></span><b>나이</b></li>
+      <li><span class="ask-ico violet"><img src="/static/icons/q-home.svg" width="18" height="18" alt=""></span><span><b>사는 곳</b><small>월세·전세·부모님 집</small></span></li>
+      <li><span class="ask-ico green"><img src="/static/icons/q-work.svg" width="18" height="18" alt=""></span><b>일하는지, 소득은 얼마인지</b></li>
+    </ul>
+    <p class="welcome-info"><img src="/static/icons/info-shield.svg" width="18" height="18" alt=""><span>공고문 조건을 하나씩 비교해서\n정말 받을 수 있는지 알려드릴게요.</span></p>
+    <p class="welcome-info"><img src="/static/icons/info-camera.svg" width="20" height="20" alt=""><span><b>SNS에서 본 지원금이 있다면 캡처를 올려주세요.</b>\n공식 공고와 비교해드려요.</span></p>`;
+  $("#log").appendChild(hero);
+  renderChips([], [["예: 26살, 월세, 연봉 2,800만 원", () => send("26살, 월세, 연봉 2,800만 원")],
+                   ["예시 SNS 캡처 검증해보기", verifySample, "camera"]]);
   // 로그인할 때 이미 동의했으면 동의 카드 없이 바로 시작 (로그인 상태를 확인한 뒤에 결정)
   meReady.then(() => { if (!consent && !me?.agreed) showConsentCard(); });
 }
@@ -690,7 +739,7 @@ async function decideConsent(agree, card) {
     if (!agree) {
       sessionId = null; consent = null; afterConsent = null; renderProfile([]);
       addMsg("알겠어요. 개인정보는 받지 않을게요.\n스토리에서 혜택을 자유롭게 둘러보세요.\n\n맞춤 추천이 필요해지면 언제든 다시 동의할 수 있어요.", "bot");
-      return renderChips([], [["스토리 둘러보기", closeChat], ["다시 동의하기", showConsentCard], ["📷 예시 SNS 캡처 검증해보기", verifySample]]);
+      return renderChips([], [["스토리 둘러보기", closeChat], ["다시 동의하기", showConsentCard], ["예시 SNS 캡처 검증해보기", verifySample, "camera"]]);
     }
     applyData(data);
     if (afterConsent) { const next = afterConsent; afterConsent = null; return next(); }
