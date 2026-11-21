@@ -2,45 +2,91 @@
   "id": "youth_tomorrow_savings",
   "name": "청년내일저축계좌",
   "agency": "보건복지부",
-  "summary": "일하는 저소득 청년이 월 10만원을 저축하면 정부가 같은 금액을 3년간 더해줘요.",
-  "tags": ["자산형성", "저축", "근로"],
+  "summary": "기준중위소득 50% 이하 일하는 청년이 월 10만원 이상 저축하면 정부가 월 30만원을 더해줘요.",
+  "tags": [
+    "자산형성",
+    "저축",
+    "근로"
+  ],
   "recipient": {
-    "who": "청년 본인 (계좌 명의자)",
-    "payment": "정부지원금 매칭 적립 — 만기 시 본인 계좌로 지급",
-    "amount": "본인 월 10만원 저축 시 정부 월 10만원 매칭 (수급·차상위 청년은 월 30만원), 3년 만기 시 최대 720만원 + 이자",
-    "how_received": "3년간 근로를 유지하고 교육 이수·자금사용계획서를 제출하면 만기 시 본인 계좌로 받아요."
+    "who": "청년 본인",
+    "payment": "정부지원금 적립",
+    "amount": "정부 월 30만원 매칭, 3년 만기 시 최대 1,440만원 + 이자",
+    "how_received": "만기 시 근로 유지·교육 이수·자금사용계획서 제출 조건을 채우면 받아요."
   },
   "conditions": [
-    {"no": 1, "label": "만 19~34세 청년", "kind": "numeric", "field": "age", "op": "between", "min": 19, "max": 34,
-     "source_text": "신청 당시 만 19세 이상 34세 이하 (수급·차상위 가구는 만 15~39세)", "how_to_check": "주민등록상 생년월일로 계산하세요."},
-    {"no": 2, "label": "근로·사업소득 월 50만원 초과 250만원 이하", "kind": "numeric", "field": "monthly_income", "op": "between", "min": 50.01, "max": 250, "margin_pct": 4,
-     "source_text": "본인 근로·사업소득이 월 50만원 초과 250만원 이하", "how_to_check": "최근 급여명세서 또는 건강보험 자격득실확인서로 확인하세요."},
-    {"no": 3, "label": "가구소득 기준중위소득 100% 이하", "kind": "numeric", "field": "family_income_pct", "op": "<=", "value": 100, "margin_pct": 8,
-     "source_text": "가구 소득인정액이 기준 중위소득 100% 이하", "how_to_check": "복지로 '모의계산'으로 가구 소득인정액을 계산해보세요."},
-    {"no": 4, "label": "가구 재산 3억 5,000만원 이하 (대도시 기준)", "kind": "numeric", "field": "assets", "op": "<=", "value": 35000,
-     "source_text": "가구 재산이 대도시 3.5억원, 중소도시 2억원, 농어촌 1.7억원 이하", "how_to_check": "거주 지역에 따라 기준이 달라요. 중소도시·농어촌이라면 더 낮은 기준을 적용하세요."}
+    {
+      "no": 1,
+      "label": "만 15~39세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 15.0,
+      "max": 39.0,
+      "source_text": "신청 당시 만 15세 이상~만 39세 이하",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "월 근로·사업소득 10만원 이상",
+      "kind": "numeric",
+      "field": "monthly_income",
+      "op": ">=",
+      "value": 10.0,
+      "source_text": "월 10만 원 이상 근로·사업소득 발생",
+      "how_to_check": "최근 급여명세서·통장 입금 내역을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "가구 소득인정액 기준중위소득 50% 이하",
+      "kind": "numeric",
+      "field": "family_income_pct",
+      "op": "<=",
+      "value": 50.0,
+      "margin_pct": 10.0,
+      "source_text": "가구 소득인정액 기준 중위소득 50% 이하 (1인 월 128.2만원)",
+      "how_to_check": "복지로 모의계산으로 확인하세요. 재산도 소득으로 환산해 반영돼요."
+    }
   ],
-  "input_fields": ["인적사항", "근로·사업 정보", "가구원 정보", "적립용 계좌"],
+  "input_fields": [
+    "인적사항",
+    "근로 정보",
+    "가구원 정보"
+  ],
   "documents": [
-    {"name": "근로활동 및 소득신고서", "issuer": "복지로 신청 화면에서 작성"},
-    {"name": "최근 급여명세서 또는 재직증명서", "issuer": "회사 인사팀"},
-    {"name": "금융정보 제공 동의서", "issuer": "복지로 신청 화면 전자서명 (가구원 전원)"},
-    {"name": "통장 사본", "issuer": "은행 앱"}
+    {
+      "name": "근로·사업소득 증빙",
+      "issuer": "회사 · 홈택스"
+    }
   ],
   "steps": [
-    "복지로(bokjiro.go.kr)에 로그인해요.",
-    "'서비스 신청 > 청년내일저축계좌'를 선택해요.",
-    "근로·소득 정보와 가구원 정보를 입력하고 서류를 업로드해요.",
-    "가구원 전원의 금융정보 제공 동의를 받아요.",
-    "소득·재산 조사 후 선정 결과(약 2~3개월)를 기다려요.",
-    "선정되면 안내에 따라 지정 은행에서 계좌를 개설하고 매월 10만원씩 저축해요."
+    "복지로 또는 행정복지센터에서 모집 기간에 신청해요.",
+    "소득·재산 조사 후 선정돼요.",
+    "계좌 개설 후 3년간 저축해요."
   ],
   "apply_url": "https://www.bokjiro.go.kr",
-  "apply_site": "복지로",
-  "period": {"type": "window", "start": "2026-11-16", "end": "2026-12-04", "note": "연 1~2회 모집 공고 기간 내 신청", "sample": true},
+  "apply_site": "복지로 · 자산형성포털",
+  "period": {
+    "type": "window",
+    "start": "2026-05-04",
+    "end": "2026-05-20",
+    "note": "2026년 모집 마감 (연 1회)",
+    "sample": false
+  },
   "alternatives": [
-    {"when_fail": [2, 3], "benefit_id": "youth_leap_account", "text": "소득 기준을 넘는다면 가입 소득 기준이 넓은 청년도약계좌를 검토해보세요."}
+    {
+      "when_fail": [
+        3
+      ],
+      "benefit_id": "youth_future_savings",
+      "text": "가구소득이 중위소득 200% 이하라면 정부가 6~12%를 더해주는 청년미래적금을 확인해보세요."
+    }
   ],
-  "source": "보건복지부 청년내일저축계좌 모집 공고 (프로토타입용 샘플 정리 — 실제 공고문으로 교체 필요)",
+  "source": "보건복지부 보도자료 '청년내일저축계좌 신규 모집'",
+  "source_urls": [
+    "https://blog.bokjiro.go.kr/1829",
+    "https://www.korea.kr/news/policyNewsView.do?newsId=148963836"
+  ],
+  "checked_at": "2026-11-21",
   "data_status": "sample"
 }

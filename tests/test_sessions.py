@@ -10,6 +10,7 @@ os.environ["BENEFIT_MODE"] = "rule"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
+from conftest import start  # noqa: E402
 
 from app import main, store  # noqa: E402
 
@@ -40,7 +41,7 @@ def db(monkeypatch):
 
 def test_conversation_survives_serverless_round_trips(db):
     c = TestClient(main.app)
-    r = c.post("/api/chat", json={"message": "26살이고 서울 월세 살아요. 월 230 벌어요"}).json()
+    r = c.post("/api/chat", json={"session_id": start(c), "message": "26살이고 서울 월세 살아요. 월 230 벌어요"}).json()
     sid = r["session_id"]
     assert r["questions"]  # 다음 질문이 있음
 
@@ -53,8 +54,8 @@ def test_conversation_survives_serverless_round_trips(db):
     future = next(b for b in r["benefits"] if b["id"] == "youth_future_savings")
     assert future["overall"] == "CHECK_REQUIRED"
 
-    r = c.post("/api/confirm", json={"session_id": sid, "benefit_id": "youth_future_savings", "no": 2}).json()
-    r = c.post("/api/confirm", json={"session_id": sid, "benefit_id": "youth_future_savings", "no": 3}).json()
+    for no in [x["no"] for x in future["results"] if x["verdict"] == "CHECK_REQUIRED"]:  # 직접 확인할 조건 모두 '확인했어요'
+        r = c.post("/api/confirm", json={"session_id": sid, "benefit_id": "youth_future_savings", "no": no}).json()
     assert next(b for b in r["benefits"] if b["id"] == "youth_future_savings")["overall"] == "PASS"
 
     st = c.get(f"/api/state?session_id={sid}").json()   # 다른 '서버'가 받아도 최종 판정·확인 기록 유지
@@ -67,20 +68,21 @@ def test_conversation_survives_serverless_round_trips(db):
 
 def test_raw_messages_are_not_stored(db):
     c = TestClient(main.app)
-    sid = c.post("/api/chat", json={"message": "26살이고 월세 살아요"}).json()["session_id"]
+    sid = c.post("/api/chat", json={"session_id": start(c), "message": "26살이고 월세 살아요"}).json()["session_id"]
     saved = json.loads(db.rows[sid])
     assert "user_messages" not in saved and saved["profile"]["age"] == 26
 
 
 def test_unknown_or_expired_session_starts_fresh(db):
     c = TestClient(main.app)
-    r = c.post("/api/chat", json={"session_id": "expired-or-fake", "message": "27살이에요"}).json()
-    assert r["session_id"] != "expired-or-fake"
+    # 만료됐거나 모르는 세션 → 새 세션으로 시작하지만, 동의 전이라 개인정보 질문은 하지 않음
+    r = c.post("/api/chat", json={"session_id": "expired-or-fake", "message": "27살이에요"})
+    assert r.status_code == 403 and "동의" in r.json()["detail"]
     assert c.post("/api/confirm", json={"session_id": "nope", "benefit_id": "x", "no": 1}).status_code == 404
 
 
 def test_reset_deletes_session(db):
     c = TestClient(main.app)
-    sid = c.post("/api/chat", json={"message": "27살이에요"}).json()["session_id"]
+    sid = c.post("/api/chat", json={"session_id": start(c), "message": "27살이에요"}).json()["session_id"]
     c.post("/api/reset", json={"session_id": sid})
     assert sid not in db.rows

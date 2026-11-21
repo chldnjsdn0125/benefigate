@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 
+from .answers import region_from_text
 from .fields import FIELDS
 
 MONEY = r"([0-9][0-9,.]*\s*억(?:\s*[0-9][0-9,.]*\s*천)?(?:\s*[0-9][0-9,.]*\s*백)?(?:\s*[0-9][0-9,.]*)?\s*(?:만\s*원?|만|원)?|[0-9][0-9,.]*\s*천\s*(?:만\s*원?|만)?|[0-9][0-9,.]*\s*(?:만\s*원?|만|원)?)"
@@ -81,14 +82,10 @@ def extract(text: str, pending: list[str]) -> dict:
     if m := re.search(r"월세\s*(?:는|가|은)?\s*" + MONEY, t):
         if re.search(r"\d", m.group(1)):
             u["monthly_rent"] = parse_money(m.group(1))
-    if re.search(r"서울", t):
-        u["region"] = "서울"
-    elif re.search(r"경기|수원|성남|용인|고양|부천|안양|화성", t):
+    if re.search(r"수원|성남|용인|고양|부천|안양|화성", t):
         u["region"] = "경기"
-    elif re.search(r"인천", t):
-        u["region"] = "인천"
-    elif re.search(r"부산|대구|광주|대전|울산|세종|강원|충북|충남|전북|전남|경북|경남|제주|지방", t):
-        u["region"] = "그 외 지역"
+    elif r := region_from_text(t):
+        u["region"] = r
     if re.search(r"연봉|월급", t) and "employment_status" not in u:
         u["employment_status"] = "재직"
     if m := re.search(r"(?:연봉|연\s*소득|1년에)\s*(?:은|이|는)?\s*" + MONEY, t):

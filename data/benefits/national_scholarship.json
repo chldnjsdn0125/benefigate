@@ -1,0 +1,87 @@
+{
+  "id": "national_scholarship",
+  "name": "국가장학금 Ⅰ유형",
+  "agency": "교육부 · 한국장학재단",
+  "summary": "소득 구간에 따라 대학 등록금을 연 최대 600만원(기초·차상위는 전액)까지 지원해요.",
+  "tags": [
+    "교육",
+    "장학금"
+  ],
+  "recipient": {
+    "who": "대학생 본인",
+    "payment": "등록금 감면·지급",
+    "amount": "연 1~3구간 600만원, 4~6구간 440만원, 7~8구간 360만원 (기초·차상위 전액)",
+    "how_received": "등록금에서 차감되거나 본인 계좌로 지급돼요."
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "국내 대학 재학생",
+      "kind": "categorical",
+      "field": "activities",
+      "expected": [
+        "대학생"
+      ],
+      "rule_text": "대학생이면 충족",
+      "source_text": "국내 대학에 재학 중인 대학생",
+      "how_to_check": "학적 상태를 확인하세요."
+    },
+    {
+      "no": 2,
+      "label": "학자금 지원 8구간 이하",
+      "kind": "categorical",
+      "field": "student_aid_bracket",
+      "expected": [
+        "기초생활수급자",
+        "차상위계층",
+        "1~3구간",
+        "4~6구간",
+        "7~8구간"
+      ],
+      "check_values": [
+        "9구간",
+        "모름"
+      ],
+      "rule_text": "8구간 이하면 충족",
+      "source_text": "학자금 지원 8구간 이하 (9구간 100만원 지원 여부는 공고 확인)",
+      "how_to_check": "한국장학재단에서 학자금 지원구간을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "성적 기준",
+      "kind": "manual",
+      "source_text": "직전학기 12학점 이수 후 80점 이상 (기초·차상위 70점, 신입생 첫 학기 면제)",
+      "how_to_check": "직전학기 성적을 확인하세요."
+    }
+  ],
+  "input_fields": [
+    "인적사항",
+    "가구원 정보 동의"
+  ],
+  "documents": [
+    {
+      "name": "가구원 정보제공 동의",
+      "issuer": "한국장학재단"
+    }
+  ],
+  "steps": [
+    "한국장학재단(kosaf.go.kr)에서 학기별 신청 기간에 신청해요.",
+    "가구원 정보제공 동의를 해요.",
+    "소득구간 산정 후 지원액이 확정돼요."
+  ],
+  "apply_url": "https://www.kosaf.go.kr",
+  "apply_site": "한국장학재단",
+  "period": {
+    "type": "always",
+    "note": "학기별 신청 — 한국장학재단 일정 확인",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "한국장학재단 국가장학금 Ⅰ유형 안내, 교육부",
+  "source_urls": [
+    "https://www.kosaf.go.kr/ko/scholar.do?pg=scholarship05_12_01_01",
+    "https://www.korea.kr/news/policyNewsView.do?newsId=148955036"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

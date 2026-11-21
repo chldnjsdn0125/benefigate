@@ -4,6 +4,7 @@ import os
 os.environ["BENEFIT_MODE"] = "rule"
 
 from fastapi.testclient import TestClient  # noqa: E402
+from conftest import start  # noqa: E402
 
 from app.engine import CHECK, FAIL, MISSING, PASS, evaluate_all, load_benefits, next_questions  # noqa: E402
 from app.fields import UNKNOWN  # noqa: E402
@@ -26,9 +27,16 @@ def test_parse_money():
 
 
 def test_missing_fields_trigger_questions():
-    evals = evaluate_all(B, {"age": 27})
-    qs = next_questions(evals)
-    assert qs and "age" not in qs
+    # 공통 기본정보(출생연월 → 지역 → 동거 → 주거 → 소득 → 활동 → 관심)를 한 번에 하나씩, 답한 건 건너뜀
+    p = {"age": 27}
+    evals = evaluate_all(B, p)
+    assert next_questions(evals, p) == ["region"]
+    p = {"age": 27, "region": "서울", "living_with": "혼자 거주", "housing_type": "월세", "monthly_income": 150,
+         "activities": ["직장인"], "interests": ["주거 지원"]}
+    qs = next_questions(evaluate_all(B, p), p)
+    # 기본정보가 끝나면 관심 분야(주거) 혜택이 필요로 하는 것만 — 자산형성 혜택 질문은 하지 않음
+    assert qs and qs[0] in ("deposit", "monthly_rent", "is_homeless", "is_household_head", "parent_monthly_income",
+                            "parent_household_size", "assets")
 
 
 def test_rent_benefit_full_pass():
@@ -44,7 +52,7 @@ def test_living_with_parents_fails_rent_and_suggests_alternative():
     e = by_id(evaluate_all(B, dict(age=25, living_with_parents=True)))["youth_monthly_rent"]
     assert e["overall"] == FAIL
     assert e["results"][1]["verdict"] == FAIL
-    assert any(a["benefit_id"] == "youth_leap_account" for a in e["alternatives"])
+    assert any(a["benefit_id"] == "youth_future_savings" for a in e["alternatives"])
 
 
 def test_income_near_threshold_is_check_required():
@@ -60,23 +68,23 @@ def test_unknown_answer_is_check_not_fail():
 
 
 def test_age_out_of_range_fails_everything_age_based():
+    aged = {b.id for b in B.values() if any(c.field == "age" for c in b.conditions)}
     evals = evaluate_all(B, dict(age=40))
-    assert all(e["overall"] == FAIL for e in evals)
-    assert next_questions(evals) == []
-    # 서울시 청년월세만 만 39세까지
-    alive = [e["id"] for e in evaluate_all(B, dict(age=36)) if e["overall"] != FAIL]
-    assert alive == ["seoul_youth_rent"]
+    assert all(e["overall"] == FAIL for e in evals if e["id"] in aged)
+    # 만 36세: 39세까지인 혜택만 남음 (+ 나이 조건이 없는 혜택)
+    alive = {e["id"] for e in evaluate_all(B, dict(age=36)) if e["overall"] != FAIL and e["id"] in aged}
+    assert alive == {"seoul_youth_rent", "lh_youth_purchase_rental", "jeonse_guarantee_fee", "youth_tomorrow_savings"}
 
 
 def test_manual_condition_always_check():
-    e = by_id(evaluate_all(B, {}))["youth_leap_account"]
-    assert e["results"][3]["verdict"] == CHECK
+    e = by_id(evaluate_all(B, {}))["youth_future_savings"]
+    assert e["results"][3]["verdict"] == CHECK      # '직전년도 소득' — 서비스가 대신 판단 못 함
     assert e["results"][0]["verdict"] == MISSING
 
 
 def test_chat_flow_reaches_final():
     c = TestClient(app)
-    r = c.post("/api/chat", json={"message": "29살 취준생이고 부모님이랑 같이 살아요. 소득은 없어요"}).json()
+    r = c.post("/api/chat", json={"session_id": start(c), "message": "29살 취준생이고 부모님이랑 같이 살아요. 소득은 없어요"}).json()
     sid = r["session_id"]
     assert not r["final"] and r["questions"]
     r = c.post("/api/chat", json={"session_id": sid, "message": "", "force_result": True}).json()
@@ -108,7 +116,8 @@ def test_force_result_marks_blanks_as_check_with_honest_reason():
     assert r["verdict"] == CHECK and "입력하지 않아" in r["reason"]
 
 
-SEOYEON = {"living_with_parents": "혼자 살아요", "region": "서울", "deposit": "1000만원", "monthly_rent": "50만원",
+SEOYEON = {"living_with": "혼자 거주", "activities": "직장인", "interests": "모든 혜택 추천받기",
+           "living_with_parents": "혼자 살아요", "region": "서울", "deposit": "1000만원", "monthly_rent": "50만원",
            "is_homeless": "집 없어요", "is_household_head": "네, 세대주예요", "household_size": "1명",
            "parent_monthly_income": "500만원", "parent_household_size": "3명", "assets": "2000만원"}
 
@@ -116,9 +125,9 @@ SEOYEON = {"living_with_parents": "혼자 살아요", "region": "서울", "depos
 def test_user_scenario_seoyeon():
     """기획 시나리오: 26살·월세·연봉 2,800 → 청년월세는 소득으로 탈락, 소득 기준이 다른 주거 혜택 2개 제안."""
     c = TestClient(app)
-    r = c.post("/api/chat", json={"message": "26살, 월세, 연봉 2,800만 원"}).json()
+    r = c.post("/api/chat", json={"session_id": start(c), "message": "26살, 월세, 연봉 2,800만 원"}).json()
     sid = r["session_id"]
-    assert r["questions"][0]["field"] == "living_with_parents"  # '혼자 사시나요?' 역질문
+    assert r["questions"][0]["field"] == "region"  # 이미 말한 나이·주거·소득은 건너뛰고 다음 기본정보
     while r["questions"]:
         r = c.post("/api/chat", json={"session_id": sid, "message": SEOYEON[r["questions"][0]["field"]]}).json()
     e = by_id(r["benefits"])
@@ -126,13 +135,14 @@ def test_user_scenario_seoyeon():
     assert rent["overall"] == FAIL and "소득" in rent["overall_reason"]
     alt_ids = {a["benefit_id"] for a in rent["alternatives"]}
     assert {"seoul_youth_rent", "youth_rent_loan"} <= alt_ids
-    assert e["seoul_youth_rent"]["overall"] == PASS
-    assert e["youth_rent_loan"]["recipient"]["who"].startswith("돈은 집주인")
+    seoul = e["seoul_youth_rent"]  # 숫자 조건은 모두 충족, '국토부 청년월세 수혜 중 아님'만 직접 확인
+    assert seoul["overall"] == CHECK and not [r for r in seoul["results"] if r["verdict"] in (FAIL, MISSING)]
+    assert "집주인" in e["youth_rent_loan"]["recipient"]["who"]
 
 
 def test_confirm_check_condition_turns_pass():
     c = TestClient(app)
-    r = c.post("/api/chat", json={"message": "26살 서울 월세 연봉 2800, 혼자 살아요"}).json()
+    r = c.post("/api/chat", json={"session_id": start(c), "message": "26살 서울 월세 연봉 2800, 혼자 살아요"}).json()
     sid = r["session_id"]
     r = c.post("/api/chat", json={"session_id": sid, "message": "", "force_result": True}).json()
     seoul = by_id(r["benefits"])["seoul_youth_rent"]
@@ -153,7 +163,7 @@ def test_debug_sessions_only_when_enabled(monkeypatch):
     monkeypatch.delenv("BENEFIT_DEBUG", raising=False)
     assert c.get("/api/debug/sessions").status_code == 404
     monkeypatch.setenv("BENEFIT_DEBUG", "1")
-    sid = c.post("/api/chat", json={"message": "26살 월세 살아요"}).json()["session_id"]
+    sid = c.post("/api/chat", json={"session_id": start(c), "message": "26살 월세 살아요"}).json()["session_id"]
     s = c.get("/api/debug/sessions").json()["sessions"][sid]
     assert s["profile"]["age"] == 26 and s["user_messages"] == ["26살 월세 살아요"]
 
@@ -162,7 +172,7 @@ def test_debug_sessions_only_when_enabled(monkeypatch):
 
 def test_feed_ranks_by_interest_and_excludes_failed():
     c = TestClient(app)
-    r = c.post("/api/feed", json={"profile": {"age": 26, "region": "서울", "housing_type": "월세",
+    r = c.post("/api/feed", json={"session_id": start(c), "profile": {"age": 26, "region": "서울", "housing_type": "월세",
                                                "employment_status": "재직", "monthly_income": 233},
                                    "interests": ["주거"]}).json()
     ids = [s["id"] for s in r["stories"]]
@@ -191,7 +201,7 @@ def test_verify_pipeline_with_mocked_llm(monkeypatch):
                     "status": "MISMATCH", "note": "금액이 달라요"}],
         "freshness": "OUTDATED", "freshness_note": "2025년 회차예요", "summary": "다른 내용이 있어요"})
     c = TestClient(app)
-    sid = c.post("/api/feed", json={"profile": {"age": 26}}).json()["session_id"]
+    sid = c.post("/api/feed", json={"session_id": start(c), "profile": {"age": 26}}).json()["session_id"]
     r = c.post("/api/verify", json={"session_id": sid, "image_base64": "aGVsbG8=", "media_type": "image/png"}).json()
     assert r["verdict"] == "MISMATCH"                               # 다른 내용이 최신성보다 우선
     assert r["diagnosis"]["id"] == "youth_monthly_rent"
@@ -212,21 +222,22 @@ def test_explanation_is_added_only_on_final(monkeypatch):
     import app.main as m
     monkeypatch.setattr(m.llm, "explain", lambda evals, profile: "AI 설명입니다")
     c = TestClient(app)
-    r = c.post("/api/chat", json={"message": "26살 월세"}).json()
+    r = c.post("/api/chat", json={"session_id": start(c), "message": "26살 월세"}).json()
     assert r["explanation"] is None
     r = c.post("/api/chat", json={"session_id": r["session_id"], "message": "", "force_result": True}).json()
     assert r["explanation"] == "AI 설명입니다"
 
 
 def test_feed_prefers_matching_housing_type():
-    r = TestClient(app).post("/api/feed", json={"profile": {"age": 26, "housing_type": "월세"},
+    _c = TestClient(app)
+    r = _c.post("/api/feed", json={"session_id": start(_c), "profile": {"age": 26, "housing_type": "월세"},
                                                  "interests": ["주거"]}).json()
     assert "월세" in r["stories"][0]["tags"]
 
 
 def test_feed_uses_final_verdict_after_chat_judgement():
     c = TestClient(app)
-    sid = c.post("/api/chat", json={"message": "26살 월세"}).json()["session_id"]
+    sid = c.post("/api/chat", json={"session_id": start(c), "message": "26살 월세"}).json()["session_id"]
     chat = c.post("/api/chat", json={"session_id": sid, "message": "", "force_result": True}).json()
     feed = c.post("/api/feed", json={"session_id": sid}).json()
     want = {e["id"]: e["overall"] for e in chat["benefits"]}

@@ -1,0 +1,70 @@
+{
+  "id": "gov24_B55252900219",
+  "name": "학자금대출 체크카드 포인트 상환",
+  "agency": "한국장학재단",
+  "summary": "체크카드 사용실적에 따라 적립된 포인트로 학자금대출 원리금을 상환 하는 서비스",
+  "tags": [
+    "교육"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "기타",
+    "amount": "정의) 학자금대출 상환전용 카드 출시를 통해 '카드 사용실적에 따라 적립된 포인트* 로 학자금대출 원리금을 상환'하는 방식 / 전 월 카드 사용실적에 따른 포인트가 1,000P 이상 시 매 월 해당되는 금액 중도 상환 / 목적) 학자금대출 이용자의 상환부담 경감 상환방식 다양화 및 편의성 제고로 학자금대출 건전성 강화",
+    "how_received": "우리은행 및 우리카드 지점: 1588-9955"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 20~30세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 20.0,
+      "max": 30.0,
+      "source_text": "정부24 지원조건: 대상 연령 20~30",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "일반상환학자금대출(등록금, 생활비, WEST, 전환대출), 특별상환유예대출, 취업후상환학자금대출(등록금, …",
+      "kind": "manual",
+      "source_text": "일반상환학자금대출(등록금, 생활비, WEST, 전환대출), 특별상환유예대출, 취업후상환학자금대출(등록금, 생활비)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "정부보증학자금대출 및 농어촌학자금융자를 제외한 재단 내 대출 상품",
+      "kind": "manual",
+      "source_text": "정부보증학자금대출 및 농어촌학자금융자를 제외한 재단 내 대출 상품",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "연체계좌보유자, 의무상환체납자 등 상환대상 제외",
+      "kind": "manual",
+      "source_text": "연체계좌보유자, 의무상환체납자 등 상환대상 제외",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [],
+  "steps": [
+    "우리은행 및 우리카드 지점: 1588-9955",
+    "하나은행 및 하나카드 지점: 1800-1111",
+    "신한카드의 경우 신규발급이 중단되었습니다(기존 발급된 카드는 유효기간까지 약정 서비스 제공)"
+  ],
+  "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2101630&bnefType=all&svcId=B55252900219",
+  "apply_site": "정부24",
+  "period": {
+    "type": "always",
+    "note": "상시신청",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID B55252900219)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2101630&bnefType=all&svcId=B55252900219"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

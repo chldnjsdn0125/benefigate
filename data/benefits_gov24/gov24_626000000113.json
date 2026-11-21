@@ -1,0 +1,99 @@
+{
+  "id": "gov24_626000000113",
+  "name": "청년 임차보증금 대출 및 대출이자 지원(머물자리론)",
+  "agency": "부산광역시",
+  "summary": "청년에게 임차보증금 대출이자 지원",
+  "tags": [
+    "주거",
+    "지자체"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "현금",
+    "amount": "임차보증금 최대 1억원 대출 및 소득별 이자 차등 지원 / 연소득 4천5백만원 이하 2.5% 지원 (본인부담 1.0%) / 연소득 4천5백만원 초과 2% 지원 (본인부담 1.5%)",
+    "how_received": "온라인 신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 19~39세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 19.0,
+      "max": 39.0,
+      "source_text": "정부24 지원조건: 대상 연령 19~39",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "부산 거주",
+      "kind": "categorical",
+      "field": "region",
+      "expected": [
+        "부산"
+      ],
+      "rule_text": "주민등록상 주소가 부산이면 충족",
+      "source_text": "소관기관: 부산광역시",
+      "how_to_check": "주민등록초본 주소를 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "(신청대상자) 신청일 기준 부산광역시에 주민등록이 되어 있는 자(배우자 포함)",
+      "kind": "manual",
+      "source_text": "(신청대상자) 신청일 기준 부산광역시에 주민등록이 되어 있는 자(배우자 포함)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "(신청대상자) 신청일 기준 만19세~39세 무주택(배우자 포함) 세대주",
+      "kind": "manual",
+      "source_text": "(신청대상자) 신청일 기준 만19세~39세 무주택(배우자 포함) 세대주",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 5,
+      "label": "(신청대상자) 연소득 본인 6천만원 이하, 부부합산 1억원 이하(신혼부부 제외)",
+      "kind": "manual",
+      "source_text": "(신청대상자) 연소득 본인 6천만원 이하, 부부합산 1억원 이하(신혼부부 제외)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "제출 서류는 신청일 기준 1개월 이내 발급분이어야 함",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "본인 : 주민등록등본, 가족관계증명서(본인 외 주민번호 뒷자리 미포함), 임대차계약서(보증금, 잔금일 등이 들어간 페이지)",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "단, 온라인 신청 단계에서 '행정정보공동이용센터를 통한 비대면 자격확인 서비스' 이용을 동의하는 경우 본인 주민등록등본 제출 생략 가능",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "배우자 : 개인정보 수집·이용 및 제3자 제공동의서, 주민등록등본, 가족관계증명서",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "온라인 신청",
+    "부산청년플랫폼 : https://young.busan.go.kr (신청서류 파일업로드)"
+  ],
+  "apply_url": "https://young.busan.go.kr",
+  "apply_site": "정부24",
+  "period": {
+    "type": "always",
+    "note": "상시신청",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 626000000113)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001801&bnefType=all&svcId=626000000113"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

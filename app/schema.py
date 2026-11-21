@@ -77,4 +77,6 @@ class Benefit(BaseModel):
     period: Period
     alternatives: list[Alternative] = []
     source: str = Field(description="공고문 출처 (문서명·연도)")
+    source_urls: list[str] = Field(default_factory=list, description="조건을 대조한 공식 출처 링크")
+    checked_at: Optional[str] = Field(None, description="공식 출처와 대조한 날짜 (YYYY-MM-DD)")
     data_status: Literal["sample", "verified"] = "sample"

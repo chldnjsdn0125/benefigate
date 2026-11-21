@@ -1,0 +1,103 @@
+{
+  "id": "gov24_648000001103",
+  "name": "(경남) 모다드림 청년통장 지원",
+  "agency": "경상남도",
+  "summary": "▪ 청년 적립금 : 월 20만원 × 2년 = 480만원",
+  "tags": [
+    "자산형성",
+    "취업",
+    "지자체"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "현금",
+    "amount": "▪ 청년이 월 20만원씩 2년간 적립하면 청년 적립금과 동일한 금액으로 도와 시군 지원금 지원",
+    "how_received": "온라인 신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18~39세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 18.0,
+      "max": 39.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~39",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "경남 거주",
+      "kind": "categorical",
+      "field": "region",
+      "expected": [
+        "경남"
+      ],
+      "rule_text": "주민등록상 주소가 경남이면 충족",
+      "source_text": "소관기관: 경상남도",
+      "how_to_check": "주민등록초본 주소를 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "▪(거주지) 주민등록상 공고일 현재 경남 거주자",
+      "kind": "manual",
+      "source_text": "▪(거주지) 주민등록상 공고일 현재 경남 거주자",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "▪(나이) 공고일 기준 18세 이상 ~ 39세 이하 ※ 군복무, 대체근무(산업기능요원 등) 복무에 따른 기…",
+      "kind": "manual",
+      "source_text": "▪(나이) 공고일 기준 18세 이상 ~ 39세 이하 ※ 군복무, 대체근무(산업기능요원 등) 복무에 따른 기간 포함",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 5,
+      "label": "▪(가구소득) 가구 기준중위소득 50% 초과 ~130% 이하",
+      "kind": "manual",
+      "source_text": "▪(가구소득) 가구 기준중위소득 50% 초과 ~130% 이하",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "온라인 신청서[자가진단표, 모다드림 청년통장 참가신청서, 개인정보 수집·이용·제공동의서(본인, 가족 등)]",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "주민등록초본(최근 5년 주소 포함)",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "주민등록등본(세대원 주민등록번호, 이름, 관계, 전입일 포함, 동거인 제외)",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "가족관계증명서[본인기준 가족관계증명서(주민등록번호 포함)]",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "건강보험료 납부확인서, 건강보험 자격확인서(피부양자)",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "온라인 신청"
+  ],
+  "apply_url": "https://www.modadream.kr/",
+  "apply_site": "정부24",
+  "period": {
+    "type": "always",
+    "note": "2026년 1월(상반기), 7월(하반기)",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 648000001103)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2120502&bnefType=all&svcId=648000001103"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

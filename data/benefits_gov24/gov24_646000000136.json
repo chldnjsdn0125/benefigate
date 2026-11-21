@@ -1,0 +1,89 @@
+{
+  "id": "gov24_646000000136",
+  "name": "청년 취업자 주거비 지원",
+  "agency": "전남광주통합특별시",
+  "summary": "중위소득 150% 이하의 청년 취업자에게 주거비 지원",
+  "tags": [
+    "주거",
+    "지자체"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "현금",
+    "amount": "청년 노동자 및 사업자에게 월 20만원 지원(최대 12개월)",
+    "how_received": "방문 신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18~45세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 18.0,
+      "max": 45.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~45",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "전남 거주",
+      "kind": "categorical",
+      "field": "region",
+      "expected": [
+        "전남"
+      ],
+      "rule_text": "주민등록상 주소가 전남이면 충족",
+      "source_text": "소관기관: 전남광주통합특별시",
+      "how_to_check": "주민등록초본 주소를 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "도내 거주 18세~45세 청년 노동자 및 사업자",
+      "kind": "manual",
+      "source_text": "도내 거주 18세~45세 청년 노동자 및 사업자",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "1. 청년 취업자 주거비 지원 사업신청서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "2. 개인정보 수집 및 이용 동의서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "3. 사회보장급여 제공(변경) 신청서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "4. 소득재산 신고서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "5. 가족관계증명서(상세)",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "방문 신청",
+    "주민센터 : 주민등록 소재지 읍면동 주민센터 방문 신청"
+  ],
+  "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002968&bnefType=all&svcId=646000000136",
+  "apply_site": "정부24",
+  "period": {
+    "type": "always",
+    "note": "사업공고에 따른 신청",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 646000000136)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002968&bnefType=all&svcId=646000000136"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

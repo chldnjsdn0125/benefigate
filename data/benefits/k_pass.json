@@ -1,0 +1,58 @@
+{
+  "id": "k_pass",
+  "name": "K-패스 (모두의 카드)",
+  "agency": "국토교통부",
+  "summary": "대중교통을 월 15회 이상 타면 청년은 교통비의 30%를 돌려받아요. 많이 타면 기준액 초과분을 전액 환급해요.",
+  "tags": [
+    "교통",
+    "현금"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "교통비 환급",
+    "amount": "청년 30% 환급 (모두의 카드: 수도권 월 5.5만원·플러스 9만원 초과분 환급)",
+    "how_received": "다음 달 카드 결제 계좌·포인트로 환급돼요. 유리한 방식이 자동 적용돼요."
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 19~34세 (청년 환급률)",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 19.0,
+      "max": 34.0,
+      "source_text": "만 19세에서 34세 청년은 30% 환급",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "월 15회 이상 대중교통 이용",
+      "kind": "manual",
+      "source_text": "매달 15회 이상 정기적으로 이용 (가입 첫 달 예외)",
+      "how_to_check": "월 이용 횟수를 확인하세요."
+    }
+  ],
+  "input_fields": [
+    "K-패스 카드 등록"
+  ],
+  "documents": [],
+  "steps": [
+    "K-패스 카드를 발급받아요.",
+    "K-패스 앱·누리집에서 회원가입하고 카드를 등록해요."
+  ],
+  "apply_url": "https://korea-pass.kr",
+  "apply_site": "K-패스",
+  "period": {
+    "type": "always",
+    "note": "상시",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정책브리핑 '청년을 위한 모두의 카드', 국토교통부",
+  "source_urls": [
+    "https://www.korea.kr/news/policyNewsView.do?newsId=148958934"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

@@ -1,0 +1,81 @@
+{
+  "id": "gov24_161300000101",
+  "name": "통합공공임대주택 공급",
+  "agency": "국토교통부",
+  "summary": "입주자격·임대료 체계 등 제도전반을 수요자 관점에서 개선한 공공임대주택",
+  "tags": [
+    "주거"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "기타",
+    "amount": "ㅇ(입주자격) 월평균소득이 기준 중위소득 150% 이하이고, 총자산이 소득 3분위(5분위 기준) 순자산 평균값 이하인 가구 / ㅇ(공급기준) 공급물량 60%는 중위소득 100% 이하 가구에게 우선공급하고, 비주택 거주자, 보호종료아동 등은 우선공급 대상으로 신설 / ㅇ(소득연계형 임대료) 입주민 부담 능력(소득수준)에 따라 임대료를 차등 부과하고, 소득이 낮은 구간에서는 임대료율 증가폭을 낮게 설정",
+    "how_received": "방문, 인터넷"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18세 이상",
+      "kind": "numeric",
+      "field": "age",
+      "op": ">=",
+      "value": 18.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~제한 없음",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "ㅇ (일반공급, 40%, 중위소득 150% 이하) 청년, 신혼부부ㆍ한부모가족, 고령자, 일반",
+      "kind": "manual",
+      "source_text": "ㅇ (일반공급, 40%, 중위소득 150% 이하) 청년, 신혼부부ㆍ한부모가족, 고령자, 일반",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "ㅇ (우선공급, 60%, 중위소득 100% 이하) 철거민등, 국가유공자등, 장기복무 제대군인, 북한이탈주민…",
+      "kind": "manual",
+      "source_text": "ㅇ (우선공급, 60%, 중위소득 100% 이하) 철거민등, 국가유공자등, 장기복무 제대군인, 북한이탈주민 등, 다자녀가구 등, 장애인, 비주택 거주자 등, 기초생활보장제도 급여 수급자 등, 청년, 신혼부부ㆍ한부모가족, 고령자, 신생아",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "개인정보 수집 제공 활용 동의서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "금융정보 등 제공동의서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "자산보유 사실확인서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "주민등록등본",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "기타 입주자격 증명서류",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "방문, 인터넷"
+  ],
+  "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2103502&bnefType=all&svcId=161300000101",
+  "apply_site": "정부24",
+  "period": {
+    "type": "always",
+    "note": "접수기관 별 상이",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 161300000101)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2103502&bnefType=all&svcId=161300000101"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

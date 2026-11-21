@@ -1,0 +1,71 @@
+{
+  "id": "gov24_B55370100009",
+  "name": "햇살론유스",
+  "agency": "서민금융진흥원",
+  "summary": "제도권 금융 이용이 어려운 대학생·청년 대상으로 대출 지원",
+  "tags": [
+    "현금"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "현금(융자)",
+    "amount": "제도권 금융 이용이 어려운 청년층 지원 / 대출한도 : 1인당 총 1,200만원 내에서 용도에 따라 보증 / 대출금리 : 4.0% 고정(단, 사회적배려대상자의 경우 1.9%)",
+    "how_received": "직접보증"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 19~34세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 19.0,
+      "max": 34.0,
+      "source_text": "정부24 지원조건: 대상 연령 19~34",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "보증신청일 현재 연령이 만 19세 이상~ 만 34세 이하이면서 연소득이 35백만원 이하인 청년",
+      "kind": "manual",
+      "source_text": "보증신청일 현재 연령이 만 19세 이상~ 만 34세 이하이면서 연소득이 35백만원 이하인 청년",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "취업준비생(대학생, 미취업청년 등)",
+      "kind": "manual",
+      "source_text": "취업준비생(대학생, 미취업청년 등)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "사회초년생(중소기업에 재직한 지 1년 이하인 자)",
+      "kind": "manual",
+      "source_text": "사회초년생(중소기업에 재직한 지 1년 이하인 자)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [],
+  "steps": [
+    "직접보증",
+    "(보증신청 및 약정) : 서민금융진흥원 앱을 통해 자격 요건 확인 및 서류 제출, 약정체결까지 진행",
+    "(보증실행) : 협약은행(광주, 기업, 신한, 전북, 제주, 하나은행, 토스뱅크) 앱을 통한 대출신청",
+    "위탁보증"
+  ],
+  "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000802&bnefType=all&svcId=B55370100009",
+  "apply_site": "정부24",
+  "period": {
+    "type": "always",
+    "note": "상시신청",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID B55370100009)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000802&bnefType=all&svcId=B55370100009"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

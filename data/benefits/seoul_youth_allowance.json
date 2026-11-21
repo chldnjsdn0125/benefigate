@@ -1,0 +1,110 @@
+{
+  "id": "seoul_youth_allowance",
+  "name": "서울 청년수당",
+  "agency": "서울특별시",
+  "summary": "서울에 사는 미취업 청년에게 활동지원금 월 50만원을 최대 6개월(생애 1회) 줘요.",
+  "tags": [
+    "취업",
+    "현금",
+    "구직",
+    "지자체"
+  ],
+  "recipient": {
+    "who": "청년 본인",
+    "payment": "체크카드 지급",
+    "amount": "월 50만원 × 최대 6개월 (최대 300만원)",
+    "how_received": "체크카드로 받아요 (일부 업종 사용 제한). 중간에 취업하면 잔여액 절반을 취업성공금으로 받아요."
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "서울 거주",
+      "kind": "categorical",
+      "field": "region",
+      "expected": [
+        "서울"
+      ],
+      "rule_text": "서울 거주여야 충족",
+      "source_text": "서울 거주",
+      "how_to_check": "주민등록상 주소를 확인하세요."
+    },
+    {
+      "no": 2,
+      "label": "만 19~34세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 19.0,
+      "max": 34.0,
+      "source_text": "만 19~34세 (제대군인 최대 3년 연장)",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 3,
+      "label": "미취업 (주 30시간 이하 단기근로 가능)",
+      "kind": "categorical",
+      "field": "employment_status",
+      "expected": [
+        "구직"
+      ],
+      "check_values": [
+        "학생",
+        "기타",
+        "재직"
+      ],
+      "rule_text": "미취업이면 충족",
+      "source_text": "미취업 청년 (주 30시간 또는 3개월 이하 단기 근로자 신청 가능)",
+      "how_to_check": "재학·휴학 중이면 대상이 아니에요."
+    },
+    {
+      "no": 4,
+      "label": "가구 소득 기준중위소득 150% 이하",
+      "kind": "numeric",
+      "field": "family_income_pct",
+      "op": "<=",
+      "value": 150.0,
+      "margin_pct": 5.0,
+      "source_text": "중위소득 150% 이하 (건강보험료 부과액 기준)",
+      "how_to_check": "건강보험료로 확인하세요."
+    },
+    {
+      "no": 5,
+      "label": "기초생활수급·차상위 아닐 것",
+      "kind": "manual",
+      "source_text": "중위소득 50% 이하 기초생활수급자·차상위 수급자는 제외",
+      "how_to_check": "수급 여부를 확인하세요."
+    }
+  ],
+  "input_fields": [
+    "인적사항",
+    "활동계획서"
+  ],
+  "documents": [
+    {
+      "name": "건강보험료 납부확인서",
+      "issuer": "국민건강보험공단"
+    }
+  ],
+  "steps": [
+    "청년몽땅정보통에서 모집 공고를 확인해요.",
+    "기간 내 신청해요.",
+    "선정 후 매달 활동지원금을 받아요."
+  ],
+  "apply_url": "https://youth.seoul.go.kr",
+  "apply_site": "청년몽땅정보통",
+  "period": {
+    "type": "window",
+    "start": "2026-05-27",
+    "end": "2026-05-29",
+    "note": "2026년 추가 모집 마감",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "서울시 '2026년 서울시 청년수당 참여자 모집 공고'",
+  "source_urls": [
+    "https://news.seoul.go.kr/gov/archives/578136",
+    "https://mediahub.seoul.go.kr/archives/2017342"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

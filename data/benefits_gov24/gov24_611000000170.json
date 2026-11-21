@@ -1,0 +1,95 @@
+{
+  "id": "gov24_611000000170",
+  "name": "청년 부동산 중개보수 및 이사비 지원",
+  "agency": "서울특별시",
+  "summary": "청년가구 대상 부동산 중개보수 및 이사비 지원",
+  "tags": [
+    "주거",
+    "지자체"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "현금",
+    "amount": "ㅇ 지원대상 : '24. 1. 1. 이후 서울시로 전입 또는 서울시 내에서 이사한 만 19세~39세 청년 가구 / ㅇ 지원내용 : 부동산 중개보수 및 이사비 최대 40만원 한도 내 실비 지원 ※ 생애 1회 / ㅇ 신청기간 : 2026. 4. 1. ~ 4. 14. (하반기는 8월 모집 예정)",
+    "how_received": "청년몽땅정보통 온라인신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 19~39세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 19.0,
+      "max": 39.0,
+      "source_text": "정부24 지원조건: 대상 연령 19~39",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "서울 거주",
+      "kind": "categorical",
+      "field": "region",
+      "expected": [
+        "서울"
+      ],
+      "rule_text": "주민등록상 주소가 서울이면 충족",
+      "source_text": "소관기관: 서울특별시",
+      "how_to_check": "주민등록초본 주소를 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "(연령) 2026년 기준 만 19~39세 이하인 1986년생~2007년생 청년",
+      "kind": "manual",
+      "source_text": "(연령) 2026년 기준 만 19~39세 이하인 1986년생~2007년생 청년",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "(주소) 2024년 1월 1일 이후 서울시로 전입 또는 서울시 내에서 이사 후 신청 마감일까지 전입신고 완…",
+      "kind": "manual",
+      "source_text": "(주소) 2024년 1월 1일 이후 서울시로 전입 또는 서울시 내에서 이사 후 신청 마감일까지 전입신고 완료한 청년 가구",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 5,
+      "label": "주민등록등본상 ‘함께 거주하는 동거인(부모 등)’이 있는 경우에도 신청 가능",
+      "kind": "manual",
+      "source_text": "주민등록등본상 ‘함께 거주하는 동거인(부모 등)’이 있는 경우에도 신청 가능",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "임대차계약서 사본",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "지출 증빙서류",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "통장사본",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "청년몽땅정보통 온라인신청",
+    "https://youth.seoul.go.kr"
+  ],
+  "apply_url": "https://youth.seoul.go.kr",
+  "apply_site": "정부24",
+  "period": {
+    "type": "always",
+    "note": "2026.4.1.~.4.14. / 하반기 8월중 예정",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 611000000170)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=811700&bnefType=all&svcId=611000000170"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

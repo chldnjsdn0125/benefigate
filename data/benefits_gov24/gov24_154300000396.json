@@ -1,0 +1,74 @@
+{
+  "id": "gov24_154300000396",
+  "name": "청년농업인 영농정착지원",
+  "agency": "농림축산식품부",
+  "summary": "선정된 청년후계농에게 영농정착지원금 지원 (최장3년간 월최대 110~90만원)",
+  "tags": [
+    "창업"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "현금",
+    "amount": "선발인원에 대해 정착지원금(월 최대 110만원), 농신보 우대보증, 농지임대 우선지원 및 영농기술 교육 등 패키지 지원",
+    "how_received": "온라인신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18~39세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 18.0,
+      "max": 39.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~39",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "연령 : 사업 시행연도 기준 만 18세 이상 ~ 만 40세 미만",
+      "kind": "manual",
+      "source_text": "연령 : 사업 시행연도 기준 만 18세 이상 ~ 만 40세 미만",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "영농경력 : 영농 경력이 있을 경우 총 영농기간 3년이하",
+      "kind": "manual",
+      "source_text": "영농경력 : 영농 경력이 있을 경우 총 영농기간 3년이하",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "소득 : 건강보험료 소득판정기준 중위소득 140% 초과 등 일정소득이상자는 제외",
+      "kind": "manual",
+      "source_text": "소득 : 건강보험료 소득판정기준 중위소득 140% 초과 등 일정소득이상자는 제외",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "신청서신청서를 농림사업정보시스템(Agrix)에 작성",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "온라인신청",
+    "농업e지(nongupez.go.kr)"
+  ],
+  "apply_url": "http://nongupez.go.kr",
+  "apply_site": "시·군·구청",
+  "period": {
+    "type": "always",
+    "note": "지자체(시, 군, 구) 공고",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 154300000396)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=699077&bnefType=all&svcId=154300000396"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

@@ -1,0 +1,88 @@
+{
+  "id": "gov24_627000000136",
+  "name": "청년희망적금",
+  "agency": "대구광역시",
+  "summary": "지원금 지급조건을 갖춘 청년에게 최대 120만원 지급",
+  "tags": [
+    "자산형성",
+    "취업",
+    "지자체"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "현금",
+    "amount": "청년 근로유지 및 120만원(적금적립 기간내 8개월 이상 근로, 10만원 x 12개월) 저축 시 120만원 현금 지원",
+    "how_received": "온라인 신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 19~34세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 19.0,
+      "max": 34.0,
+      "source_text": "정부24 지원조건: 대상 연령 19~34",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "대구 거주",
+      "kind": "categorical",
+      "field": "region",
+      "expected": [
+        "대구"
+      ],
+      "rule_text": "주민등록상 주소가 대구이면 충족",
+      "source_text": "소관기관: 대구광역시",
+      "how_to_check": "주민등록초본 주소를 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "2025년 모집내용 (2026년 지원완료 예정)",
+      "kind": "manual",
+      "source_text": "2025년 모집내용 (2026년 지원완료 예정)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "대구시 주소 19세~39세 근로(고용보험 가입) 청년",
+      "kind": "manual",
+      "source_text": "대구시 주소 19세~39세 근로(고용보험 가입) 청년",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 5,
+      "label": "(본인) 기준중위소득 120% 이하",
+      "kind": "manual",
+      "source_text": "(본인) 기준중위소득 120% 이하",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "주민등록등·초본, 고용보험가입서류, 개인정보동의서, 기타 개인별 서류 등",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "온라인 신청",
+    "청년사회진입활동지원시스템 : https://youthdream.daegu.go.kr/ 회원가입 후 신청"
+  ],
+  "apply_url": "https://youthdream.daegu.go.kr",
+  "apply_site": "정부24",
+  "period": {
+    "type": "always",
+    "note": "연1회, 신청시기는 4월~6월 사이",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 627000000136)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1003734&bnefType=all&svcId=627000000136"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

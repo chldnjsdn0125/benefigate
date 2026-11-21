@@ -1,0 +1,72 @@
+{
+  "id": "pre_startup_package",
+  "name": "예비창업패키지",
+  "agency": "중소벤처기업부",
+  "summary": "기술 기반 창업을 준비하는 예비창업자에게 사업화 자금과 교육·멘토링을 지원해요.",
+  "tags": [
+    "창업"
+  ],
+  "recipient": {
+    "who": "예비창업자 본인",
+    "payment": "사업화 자금 (용도 제한)",
+    "amount": "사업화 자금 지원 (2026 공고문 한도 확인)",
+    "how_received": "협약 후 사업비로 집행해요."
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "창업 경험·본인 명의 사업체 없음",
+      "kind": "categorical",
+      "field": "business_registered",
+      "expected": [
+        "false"
+      ],
+      "rule_text": "사업자등록이 없어야 충족",
+      "source_text": "공고일까지 창업경험이 없거나 공고일 기준 신청자 명의 사업체를 보유하지 않은 자",
+      "how_to_check": "사업자등록 이력을 확인하세요."
+    },
+    {
+      "no": 2,
+      "label": "기술 기반 창업 준비",
+      "kind": "manual",
+      "source_text": "기술기반 창업을 준비 중인 예비창업자",
+      "how_to_check": "사업계획서로 평가받아요."
+    },
+    {
+      "no": 3,
+      "label": "제외 업종·신용 요건",
+      "kind": "manual",
+      "source_text": "유흥·사행 업종, 금융채무불이행·세금 체납 등은 제외",
+      "how_to_check": "공고문의 제외 대상을 확인하세요."
+    }
+  ],
+  "input_fields": [
+    "사업계획서",
+    "인적사항"
+  ],
+  "documents": [
+    {
+      "name": "사업계획서",
+      "issuer": "본인 작성"
+    }
+  ],
+  "steps": [
+    "K-Startup(k-startup.go.kr)에서 공고를 확인해요.",
+    "사업계획서를 제출해요.",
+    "서류·발표 평가 후 선정돼요."
+  ],
+  "apply_url": "https://www.k-startup.go.kr",
+  "apply_site": "K-Startup",
+  "period": {
+    "type": "always",
+    "note": "연 1회 공고 (2026년 공고 2월 게시) — 다음 공고 확인",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "중소벤처기업부 '2026년 예비창업패키지 예비창업자 모집공고'",
+  "source_urls": [
+    "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1065953"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

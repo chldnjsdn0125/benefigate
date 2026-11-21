@@ -1,0 +1,110 @@
+{
+  "id": "seoul_hope_double_account",
+  "name": "희망두배 청년통장",
+  "agency": "서울특별시",
+  "summary": "서울에 사는 일하는 청년이 저축한 만큼 서울시가 같은 금액을 더해줘요 (월 15만원 + 15만원).",
+  "tags": [
+    "자산형성",
+    "저축",
+    "근로",
+    "지자체"
+  ],
+  "recipient": {
+    "who": "청년 본인",
+    "payment": "매칭 적립",
+    "amount": "본인 월 15만원 + 매칭 15만원 (3년 만기 1,080만원)",
+    "how_received": "만기 시 적립금과 매칭금을 함께 받아요."
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "서울 거주",
+      "kind": "categorical",
+      "field": "region",
+      "expected": [
+        "서울"
+      ],
+      "rule_text": "서울 거주여야 충족",
+      "source_text": "서울 거주",
+      "how_to_check": "주민등록상 주소를 확인하세요."
+    },
+    {
+      "no": 2,
+      "label": "만 18~34세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 18.0,
+      "max": 34.0,
+      "source_text": "서울 거주 18~34세 근로 청년",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 3,
+      "label": "본인 월소득 255만원 이하 (세전)",
+      "kind": "numeric",
+      "field": "monthly_income",
+      "op": "<=",
+      "value": 255.0,
+      "margin_pct": 5.0,
+      "source_text": "월평균 소득 255만 원(세전) 이하",
+      "how_to_check": "급여명세서로 세전 월평균 소득을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "3개월 이상 근로",
+      "kind": "manual",
+      "source_text": "최근 1년 내 3개월 이상 근로 또는 현재 3개월 이상 근로",
+      "how_to_check": "근로 기간을 확인하세요."
+    },
+    {
+      "no": 5,
+      "label": "부양의무자 소득 1억원 미만",
+      "kind": "manual",
+      "source_text": "부양의무자 소득 연 1억 원 미만",
+      "how_to_check": "부모님 소득을 확인하세요."
+    },
+    {
+      "no": 6,
+      "label": "재산 9억원 미만",
+      "kind": "numeric",
+      "field": "assets",
+      "op": "<",
+      "value": 90000.0,
+      "source_text": "재산 9억 원 미만",
+      "how_to_check": "가구 재산을 확인하세요."
+    }
+  ],
+  "input_fields": [
+    "인적사항",
+    "근로 정보"
+  ],
+  "documents": [
+    {
+      "name": "근로소득 증빙",
+      "issuer": "회사 · 홈택스"
+    }
+  ],
+  "steps": [
+    "서울시 모집 공고를 확인해요.",
+    "기간 내 온라인 신청해요.",
+    "선정 후 통장을 개설해요."
+  ],
+  "apply_url": "https://youth.seoul.go.kr",
+  "apply_site": "청년몽땅정보통",
+  "period": {
+    "type": "window",
+    "start": "2026-06-08",
+    "end": "2026-06-19",
+    "note": "2026년 모집 마감 (1만 명)",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "서울시 '희망두배 청년통장 참가자 모집' 안내",
+  "source_urls": [
+    "https://news.seoul.go.kr/welfare/archives/581505",
+    "https://mediahub.seoul.go.kr/archives/2018375"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

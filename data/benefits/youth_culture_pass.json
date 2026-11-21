@@ -1,0 +1,60 @@
+{
+  "id": "youth_culture_pass",
+  "name": "청년문화예술패스",
+  "agency": "문화체육관광부",
+  "summary": "19~20세 청년에게 공연·전시·영화 관람비를 최대 20만원 지원해요 (2027년 19~34세 '청년문화패스'로 확대 예정).",
+  "tags": [
+    "문화"
+  ],
+  "recipient": {
+    "who": "청년 본인",
+    "payment": "관람비 포인트",
+    "amount": "수도권 15만원, 비수도권 20만원 (생애 1회)",
+    "how_received": "예매처에서 포인트로 결제해요. 12월 31일까지 사용."
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 19~20세 (2006~2007년생)",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 19.0,
+      "max": 20.0,
+      "source_text": "2006~2007년생 (만 19~20세)",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "생애 첫 1회",
+      "kind": "manual",
+      "source_text": "생애 최초 1회만 지원",
+      "how_to_check": "이전 수혜 여부를 확인하세요."
+    }
+  ],
+  "input_fields": [
+    "회원가입"
+  ],
+  "documents": [],
+  "steps": [
+    "청년문화예술패스 누리집(youthculturepass.or.kr)에서 신청해요.",
+    "발급된 포인트로 공연·전시를 예매해요."
+  ],
+  "apply_url": "https://www.youthculturepass.or.kr",
+  "apply_site": "청년문화예술패스",
+  "period": {
+    "type": "window",
+    "start": "2026-02-25",
+    "end": "2026-06-30",
+    "note": "2026년 신청 마감 — 2027년 청년문화패스(19~34세) 공고 확인",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정책브리핑 '2026 청년문화예술패스'",
+  "source_urls": [
+    "https://www.korea.kr/news/policyNewsView.do?newsId=148959314",
+    "https://www.korea.kr/news/policyNewsView.do?newsId=148971276"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

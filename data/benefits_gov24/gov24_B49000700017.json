@@ -1,0 +1,63 @@
+{
+  "id": "gov24_B49000700017",
+  "name": "해외취업정착지원금",
+  "agency": "고용노동부",
+  "summary": "해외취업에 성공 시 해외에서의 초기 정착 및 장기 근속을 유인하기 위한 비용 지원",
+  "tags": [
+    "취업"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "서비스(일자리)",
+    "amount": "지원규모: 3,900명 / 지원금액: 1인당 최대 500만원 / 취업 후 1개월 후 250만원(1차), 6개월 후 100만원(2차), 12개월 후 150만원(3차)",
+    "how_received": "월드잡플러스 회원가입 및 구직등록 – 취업성공 – 1차 지원금 신청(증빙서류 제출) – 2차 지원금 신청(증빙서류 제출) -3차 지원금 신청(증빙서류 제출)"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18~34세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 18.0,
+      "max": 34.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~34",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "사업 취업인정기준 부합 여부 검토 후 승인",
+      "kind": "manual",
+      "source_text": "사업 취업인정기준 부합 여부 검토 후 승인",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "취업비자, 근로계약서, 재직증명서, 본인 통장사본, 가족관계증명서(본인기준), 개인정보이용에 관한 동의서(본인 및 부모/배우자)",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "자세한 구비서류는 월드잡플러스 사이트(www.worldjob.or.kr) 참고",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "월드잡플러스 회원가입 및 구직등록 – 취업성공 – 1차 지원금 신청(증빙서류 제출) – 2차 지원금 신청(증빙서류 제출) -3차 지원금 신청(증빙서류 제출)"
+  ],
+  "apply_url": "http://www.worldjob.or.kr",
+  "apply_site": "한국산업인력공단",
+  "period": {
+    "type": "always",
+    "note": "접수기관 별 상이",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID B49000700017)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999043&bnefType=all&svcId=B49000700017"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

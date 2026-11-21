@@ -1,0 +1,65 @@
+{
+  "id": "tech_exam_fee_support",
+  "name": "청년 국가기술자격 응시료 지원",
+  "agency": "고용노동부 · 한국산업인력공단",
+  "summary": "만 34세 이하 청년은 국가기술자격시험 응시료의 50%를 연 3회까지 지원받아요.",
+  "tags": [
+    "자격증",
+    "교육"
+  ],
+  "recipient": {
+    "who": "청년 본인",
+    "payment": "응시료 감면",
+    "amount": "응시료 50%, 1인 연 3회",
+    "how_received": "큐넷에서 원서 접수 시 지원 대상 시험을 선택해 결제하면 바로 할인돼요."
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 34세 이하",
+      "kind": "numeric",
+      "field": "age",
+      "op": "<=",
+      "value": 34.0,
+      "source_text": "만 34세 이하 청년",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "한국산업인력공단 시행 종목",
+      "kind": "manual",
+      "source_text": "한국산업인력공단이 시행하는 국가기술자격시험",
+      "how_to_check": "큐넷에서 지원 대상 종목인지 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "연 3회 이내",
+      "kind": "manual",
+      "source_text": "1인당 연 3회 한도 (예산 소진 시까지)",
+      "how_to_check": "올해 사용 횟수를 확인하세요."
+    }
+  ],
+  "input_fields": [
+    "원서 접수 정보"
+  ],
+  "documents": [],
+  "steps": [
+    "큐넷(q-net.or.kr)에서 원서를 접수해요.",
+    "결제할 때 응시료 지원을 선택해요."
+  ],
+  "apply_url": "https://www.q-net.or.kr",
+  "apply_site": "큐넷",
+  "period": {
+    "type": "always",
+    "note": "연중 (예산 소진 시까지)",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "큐넷 '2026년 청년 국가기술자격 응시료 지원 안내'",
+  "source_urls": [
+    "https://q-net.or.kr/man004.do?ARTL_SEQ=5251124&BOARD_ID=Q001&gId=&gSite=Q&id=man00402",
+    "https://www.moel.go.kr/policyitrd/policyItrdView.do?policy_itrd_sn=100"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

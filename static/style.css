@@ -54,6 +54,8 @@ a { color: var(--brand); }
 .tone-home { background: linear-gradient(180deg, #cfdcff 0%, #eef2ff 60%, #ffffff 100%); }
 .tone-save { background: linear-gradient(180deg, #c9eed9 0%, #ecf9f1 60%, #ffffff 100%); }
 .tone-job  { background: linear-gradient(180deg, #ffdcb8 0%, #fff3e6 60%, #ffffff 100%); }
+.tone-edu  { background: linear-gradient(180deg, #d8e6ff 0%, #eef4ff 60%, #ffffff 100%); }
+.tone-life { background: linear-gradient(180deg, #ffe0ec 0%, #fff2f6 60%, #ffffff 100%); }
 .tone-intro { background: linear-gradient(180deg, #e2dbff 0%, #f4f1ff 60%, #ffffff 100%); }
 .loading { margin: auto; color: var(--muted); }
 .bars { display: flex; gap: 4px; position: relative; z-index: 2; }
@@ -302,3 +304,31 @@ html, body { height: auto; }
 /* 브랜드 아이콘 이미지 (benefigate) */
 img.logo { background: none; object-fit: cover; border-radius: 9px; display: block; }
 img.logo.sm { width: 30px; height: 30px; border-radius: 8px; }
+
+/* 개인정보 동의 카드 */
+.consent-card { display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; line-height: 1.6; }
+.consent-card > b { font-size: 15px; }
+.consent-card .req { font-size: 11px; color: var(--fail); border: 1px solid var(--fail); border-radius: 6px; padding: 0 5px; margin-left: 4px; vertical-align: 1px; }
+.consent-card p { margin: 0; }
+.consent-dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.consent-dl dt { color: var(--muted); font-weight: 600; white-space: nowrap; } .consent-dl dd { margin: 0; white-space: pre-line; }
+.consent-refuse { color: var(--muted); font-size: 12.5px; }
+.policy-link { font-size: 13px; font-weight: 600; }
+.consent-card .consent-actions .primary, .consent-card .consent-actions .ghost { padding: 9px 14px; font-size: 14px; }
+
+/* 질문 입력: 복수 선택 · 연·월 */
+.chip-btn.toggle.on { background: var(--brand); color: var(--brand-ink); }
+.chip-btn.done { background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 700; }
+.chip-btn.done:disabled { opacity: .35; cursor: default; }
+.ym { display: flex; gap: 6px; align-items: center; }
+.ym select { border: 1px solid var(--line); border-radius: 10px; padding: 5px 8px; font: inherit; font-size: 14px; background: var(--surface); color: var(--text); }
+
+/* 결과 카드: 지원 내용 · 기간 / 관심 분야 밖 */
+.rmeta { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); margin-top: 2px; }
+details.others { margin-top: 8px; } details.others summary { cursor: pointer; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+/* 내 정보: 항목 수정 버튼 */
+.profile-pop dd { display: flex; justify-content: space-between; align-items: center; gap: 8px; white-space: pre-line; }
+.pf-edit { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 7px; padding: 1px 8px; font-size: 12px; flex: none; }
+.pf-actions a { font-size: 12px; }
+.pf-actions #withdraw { border-color: var(--muted); color: var(--muted); }

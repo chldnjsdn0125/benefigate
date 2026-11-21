@@ -1,0 +1,89 @@
+{
+  "id": "youth_dream_account",
+  "name": "청년 주택드림 청약통장",
+  "agency": "국토교통부",
+  "summary": "청약 기능에 최고 연 4.5% 금리와 소득공제·비과세 혜택을 더한 청년 전용 청약통장이에요.",
+  "tags": [
+    "주거",
+    "자산형성",
+    "저축"
+  ],
+  "recipient": {
+    "who": "청년 본인",
+    "payment": "우대금리·세제 혜택",
+    "amount": "최고 연 4.5% 금리, 월 최대 100만원 납입",
+    "how_received": "청약 당첨 시 분양가 최대 80%를 저리로 빌리는 청년주택드림대출과 연계돼요."
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 19~34세 청년",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 19.0,
+      "max": 34.0,
+      "source_text": "만 19세~34세 (병역 기간 최대 6년 제외)",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요. 병역을 마쳤다면 복무기간(최대 6년)을 빼고 계산해요."
+    },
+    {
+      "no": 2,
+      "label": "연소득 5,000만원 이하",
+      "kind": "numeric",
+      "field": "annual_income",
+      "op": "<=",
+      "value": 5000.0,
+      "margin_pct": 5.0,
+      "source_text": "직전년도 신고소득이 있는 연소득 5천만원 이하 근로·사업·기타소득자",
+      "how_to_check": "홈택스 소득금액증명원으로 직전년도 소득을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "직전년도 신고소득이 있을 것",
+      "kind": "manual",
+      "source_text": "직전년도 신고소득이 있는 자",
+      "how_to_check": "홈택스에서 직전년도 소득 신고 내역을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "무주택",
+      "kind": "categorical",
+      "field": "is_homeless",
+      "expected": [
+        "true"
+      ],
+      "rule_text": "본인 명의 주택이 없어야 충족",
+      "source_text": "무주택자",
+      "how_to_check": "본인(및 세대원) 명의 주택·분양권이 없는지 확인하세요. 최종 확인은 행정 조회로 이뤄져요."
+    }
+  ],
+  "input_fields": [
+    "인적사항",
+    "소득 정보"
+  ],
+  "documents": [
+    {
+      "name": "소득확인증명서",
+      "issuer": "홈택스",
+      "url": "https://www.hometax.go.kr"
+    }
+  ],
+  "steps": [
+    "취급 은행 앱·지점에서 가입해요.",
+    "기존 청약통장은 전환 가입할 수 있어요."
+  ],
+  "apply_url": "https://www.molit.go.kr/2024dreamaccount/main.jsp",
+  "apply_site": "국토교통부 청년주택드림청약",
+  "period": {
+    "type": "always",
+    "note": "상시 가입",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "국토교통부 청년주택드림청약 누리집",
+  "source_urls": [
+    "https://www.molit.go.kr/2024dreamaccount/main.jsp"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

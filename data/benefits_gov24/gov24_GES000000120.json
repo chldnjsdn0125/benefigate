@@ -1,0 +1,82 @@
+{
+  "id": "gov24_GES000000120",
+  "name": "국가근로장학금",
+  "agency": "교육부",
+  "summary": "대학생 중 우선선발 기준에 따라 근로 기회 제공 및 시간당 인건비 지급",
+  "tags": [
+    "교육"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "현금(장학금)",
+    "amount": "ㅇ 근로장학금 지원 ('26년도 기준) / (교내근로) 시간 당 10,320원 / (교외근로) 시간 당 12,790원",
+    "how_received": "한국장학재단 홈페이지(www.kosaf.go.kr) 및 모바일 앱을 통하여 온라인 신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18~34세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 18.0,
+      "max": 34.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~34",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "ㅇ 성적(C0 수준 이상) 및 소득기준(학자금 지원 9구간 이하)을 모두 충족하는 학생에 대해 우선선발 기…",
+      "kind": "manual",
+      "source_text": "ㅇ 성적(C0 수준 이상) 및 소득기준(학자금 지원 9구간 이하)을 모두 충족하는 학생에 대해 우선선발 기준을 고려하되, 대학자체 선발기준을 수립하여 장학생 선발",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "우선선발 권장사항 : 장애인, 다자녀가정 학생, 다문화‧탈북가정 학생, 국가보훈대상자(본인 및 유가족), …",
+      "kind": "manual",
+      "source_text": "우선선발 권장사항 : 장애인, 다자녀가정 학생, 다문화‧탈북가정 학생, 국가보훈대상자(본인 및 유가족), 부모 중 한 분이 장애인‧중증환자인 학생, 학업·육아 병행 학생, 자립준비청년(구, 보호종료아동), 청소년쉼터 퇴소 학생, 가족돌봄청년",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "1. 가족관계증명서(제출 대상자에 한함)",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "2. 혼인관계증명서(제출 대상자에 한함)",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "3. 선택서류 : 신청 시 해당사항을 선택한 학생",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "기초생활보장 수급자 증명서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "차상위계층 증명서",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "한국장학재단 홈페이지(www.kosaf.go.kr) 및 모바일 앱을 통하여 온라인 신청"
+  ],
+  "apply_url": "http://www.kosaf.go.kr",
+  "apply_site": "한국장학재단",
+  "period": {
+    "type": "always",
+    "note": "사업별 공고 확인",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID GES000000120)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=726472&bnefType=all&svcId=GES000000120"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

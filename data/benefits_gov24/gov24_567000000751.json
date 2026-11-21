@@ -1,0 +1,112 @@
+{
+  "id": "gov24_567000000751",
+  "name": "창원 새내기 지원금 신청",
+  "agency": "경상남도 창원시",
+  "summary": "창원 새내기 지원금 지급",
+  "tags": [
+    "교육",
+    "지자체"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "현금",
+    "amount": "창원 새내기 지원금 지급 / 1인 연간 100만원 지원(상반기50만원 하반기50만원)",
+    "how_received": "본인신청: 온라인(정부24)"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18~34세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 18.0,
+      "max": 34.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~34",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "경남 거주",
+      "kind": "categorical",
+      "field": "region",
+      "expected": [
+        "경남"
+      ],
+      "rule_text": "주민등록상 주소가 경남이면 충족",
+      "source_text": "소관기관: 경상남도 창원시",
+      "how_to_check": "주민등록초본 주소를 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "경상남도 창원시 거주",
+      "kind": "manual",
+      "source_text": "소관기관: 경상남도 창원시",
+      "how_to_check": "시·군·구까지 일치하는지 주민등록 주소로 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "아래의 조건을 모두 충족하는 대학교 신입생",
+      "kind": "manual",
+      "source_text": "아래의 조건을 모두 충족하는 대학교 신입생",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 5,
+      "label": "창원시 관내 고교를 졸업(검정고시 포함)하고 2026년도에 관내 대학에 1학년으로 재학 중인 자",
+      "kind": "manual",
+      "source_text": "창원시 관내 고교를 졸업(검정고시 포함)하고 2026년도에 관내 대학에 1학년으로 재학 중인 자",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 6,
+      "label": "공고일(2026. 3. 3.) 기준 창원시에 1년 이상 계속하여 주민등록을 둔 34세 이하인 자",
+      "kind": "manual",
+      "source_text": "공고일(2026. 3. 3.) 기준 창원시에 1년 이상 계속하여 주민등록을 둔 34세 이하인 자",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "3월3일 이후 발급한 서류",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "1. 주민등록표 초본",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "2. 고등학교 졸업증명서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "3. 통장사본",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "4. 가족관계증명서(신입생의 부모 또는 배우자가 대신 신청할 경우)",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "본인신청: 온라인(정부24)",
+    "대리신청: 우편 또는 방문신청"
+  ],
+  "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2118007&bnefType=all&svcId=567000000751",
+  "apply_site": "정부24",
+  "period": {
+    "type": "window",
+    "start": "2026-09-01",
+    "end": "2026-10-31",
+    "note": "2026.09.01~2026.10.31",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 567000000751)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2118007&bnefType=all&svcId=567000000751"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

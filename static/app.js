@@ -2,9 +2,14 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const VERDICT_ICON = { PASS: "✅", FAIL: "❌", CHECK_REQUIRED: "🟡", MISSING: "…" };
-const TAG_TONE = { 주거: "home", 자산형성: "save", 취업: "job" };
-const TAG_EMOJI = { 주거: "🏠", 자산형성: "💰", 취업: "💼" };
-const CATEGORIES = ["전체", "주거", "자산형성", "취업", "♥ 저장"];
+const TAG_TONE = { 주거: "home", 자산형성: "save", 취업: "job", 창업: "job", 교육: "edu", 자격증: "edu",
+  교통: "life", 문화: "life", 건강: "life", 현금: "save" };
+const TAG_EMOJI = { 주거: "🏠", 자산형성: "💰", 취업: "💼", 창업: "🚀", 교육: "🎓", 자격증: "📝",
+  교통: "🚌", 문화: "🎭", 건강: "🌿", 현금: "💵" };
+// 분야 탭 → 혜택 태그
+const CAT_TAGS = { 주거: ["주거"], 자산형성: ["자산형성"], "취업·창업": ["취업", "창업"], "교육·자격증": ["교육", "자격증"],
+  "생활·문화": ["교통", "문화", "건강", "현금"] };
+const CATEGORIES = ["전체", ...Object.keys(CAT_TAGS), "♥ 저장"];
 
 let sessionId = null;
 let benefits = [];       // 최근 판정 결과 (상세 시트용)
@@ -32,7 +37,7 @@ function toast(text) {
 function loadSaved() { try { return JSON.parse(localStorage.getItem("savedStories") || "[]"); } catch { return []; } }
 function storeSaved(list) { try { localStorage.setItem("savedStories", JSON.stringify(list)); } catch { /* 저장 불가 환경 */ } }
 function ddayText(p) {
-  if (p.type === "always") return "연중 상시 신청";
+  if (p.type === "always") return p.note || "연중 상시 신청";  // '학기별 신청', '지역별 수시 모집' 등 혜택별 안내 우선
   if (p.type === "monthly") return "매월 신청";
   const d = Math.ceil((new Date(p.end + "T23:59:59") - new Date()) / 86400000);
   return d >= 0 ? `마감 D-${d}` : "마감됨";
@@ -48,7 +53,7 @@ let gIdx = 0, sIdx = 0, elapsed = 0, lastTick = 0, holding = false, userPaused =
 
 function loadSeen() { try { return JSON.parse(localStorage.getItem("seenStories") || "[]"); } catch { return []; } }
 function markSeen(id) { const s = loadSeen(); if (!s.includes(id)) { s.push(id); try { localStorage.setItem("seenStories", JSON.stringify(s)); } catch { /* 저장 불가 */ } } }
-const inCat = (s, c) => c === "전체" || (c === "♥ 저장" ? loadSaved().includes(s.id) : s.tags.includes(c));
+const inCat = (s, c) => c === "전체" || (c === "♥ 저장" ? loadSaved().includes(s.id) : (CAT_TAGS[c] || [c]).some((t) => s.tags.includes(t)));
 const visible = () => stories.filter((s) => inCat(s, category));
 
 async function loadFeed() {
@@ -286,36 +291,103 @@ function addRich(html) {
   return el;
 }
 
+// 질문 하나를 그린다: 버튼(칩) · 복수 선택 · 연·월 선택. 버튼을 누르면 그 글자가 내 메시지로 들어간다.
 function renderChips(questions = [], extra = []) {
   const box = $("#chips");
   box.innerHTML = "";
   const add = (label, fn, cls = "") => {
     const b = document.createElement("button");
     b.className = `chip-btn ${cls}`; b.type = "button"; b.textContent = label; b.onclick = fn; box.appendChild(b);
+    return b;
   };
   const q = questions[0];
   if (q) {
-    q.chips.forEach((c) => add(c, () => send(c)));
-    if (/모름/.test(q.question)) add("모름", () => send("모름"));
-    add("지금까지 정보로 판정하기", () => send("", true), "alt");
+    const isSkip = (c) => /건너뛰기|잘 모르겠어요/.test(c);
+    if (q.input === "multi") renderMulti(box, q, add, isSkip);
+    else if (q.input === "ym") renderYM(box, q, add);
+    else q.chips.forEach((c) => {
+      if (c === "직접 입력") add(c, () => { $("#input").placeholder = "예: 월 150만 원"; $("#input").focus(); }, "alt");
+      else add(c, () => send(c), isSkip(c) ? "alt" : "");
+    });
+    if (q.input !== "multi" && q.input !== "ym" && /모름/.test(q.question) && !q.chips.includes("모름")) add("모름", () => send("모름"), "alt");
+    if (!q.basic) add("지금까지 정보로 판정하기", () => send("", true), "alt");
   }
   extra.forEach(([label, fn]) => add(label, fn, "alt"));
 }
 
+function renderMulti(box, q, add, isSkip) {
+  const picked = new Set();
+  const done = document.createElement("button");
+  q.chips.filter((c) => !isSkip(c)).forEach((c) => {
+    const b = add(c, () => {
+      picked.has(c) ? picked.delete(c) : picked.add(c);
+      b.classList.toggle("on", picked.has(c)); b.setAttribute("aria-pressed", picked.has(c));
+      done.disabled = !picked.size; done.textContent = picked.size ? `선택 완료 (${picked.size})` : "선택 완료";
+    }, "toggle");
+    b.setAttribute("aria-pressed", "false");
+  });
+  done.type = "button"; done.className = "chip-btn done"; done.textContent = "선택 완료"; done.disabled = true;
+  done.onclick = () => send([...picked].join(", "));
+  box.appendChild(done);
+  q.chips.filter(isSkip).forEach((c) => add(c, () => send(c), "alt"));
+}
+
+function renderYM(box, q, add) {
+  const now = new Date().getFullYear();
+  const wrap = document.createElement("div");
+  wrap.className = "ym";
+  const years = Array.from({ length: now - 1959 - 14 }, (_, i) => now - 14 - i);
+  wrap.innerHTML = `<select aria-label="출생 연도"><option value="">연도</option>${years.map((y) => `<option${y === 2000 ? " selected" : ""}>${y}</option>`).join("")}</select>
+    <select aria-label="출생 월"><option value="">월</option>${Array.from({ length: 12 }, (_, i) => `<option>${i + 1}</option>`).join("")}</select>
+    <button type="button" class="chip-btn done" disabled>확인</button>`;
+  const [ys, ms] = wrap.querySelectorAll("select");
+  const ok = wrap.querySelector("button");
+  const upd = () => (ok.disabled = !(ys.value && ms.value));
+  ys.onchange = upd; ms.onchange = upd;
+  ok.onclick = () => send(`${ys.value}년 ${ms.value}월`);
+  box.appendChild(wrap);
+  q.chips.forEach((c) => add(c, () => send(c), "alt"));  // 답변 건너뛰기
+}
+
+// 내 정보 (설정): 조회 · 항목별 수정 · 모두 지우기 · 동의 철회 · (로그인 시) 계정 저장 삭제
+const EDITABLE = new Set(["age", "region", "living_with", "housing_type", "monthly_income", "activities", "interests",
+  "deposit", "monthly_rent", "is_homeless", "is_household_head", "household_size", "parent_monthly_income",
+  "parent_household_size", "assets", "living_with_parents", "employment_status"]);
 let lastProfileItems = [];
 function renderProfile(items = lastProfileItems) {
   lastProfileItems = items;
   $("#profileCount").textContent = items.length ? `(${items.length})` : "";
+  const box = $("#profile");
+  if (!consent) {
+    box.innerHTML = `<dt>동의 전</dt><dd>개인정보 수집·이용에 동의하면\n대화로 알려주신 정보가 여기에 정리돼요.</dd>
+      <div class="pf-actions"><a href="/privacy" target="_blank" rel="noopener">개인정보 처리방침</a></div>`;
+    return;
+  }
+  const rows = items.length
+    ? items.map((i) => `<dt>${esc(i.label)}</dt><dd><span>${esc(i.value)}</span>${EDITABLE.has(i.field)
+        ? `<button type="button" class="pf-edit" data-edit="${esc(i.field)}">수정</button>` : ""}</dd>`).join("")
+    : "<dt>아직 없어요</dt><dd>대화로 알려주시면 여기에 정리돼요.</dd>";
   const saved = me?.consent === "yes";
-  $("#profile").innerHTML = (items.length ? items.map((i) => `<dt>${esc(i.label)}</dt><dd>${esc(i.value)}</dd>`).join("")
-    : "<dt>아직 없어요</dt><dd>대화로 알려주시면 여기에 정리돼요.</dd>")
-    + (saved ? `<div class="pf-actions"><span>☁️ 내 계정에 저장 중 · 90일 보관</span><button type="button" id="deleteData">저장된 내 정보 삭제</button></div>` : "");
+  box.innerHTML = rows + `
+    <div class="pf-actions">
+      <span>🔒 동의 ${esc(fmtAt(consent.at))} · 처리방침 ${esc(consent.version)}</span>
+      <a href="/privacy" target="_blank" rel="noopener">처리방침</a>
+    </div>
+    <div class="pf-actions">
+      <button type="button" id="clearProfile">내 정보 모두 지우기</button>
+      <button type="button" id="withdraw">동의 철회</button>
+    </div>
+    ${saved ? `<div class="pf-actions"><span>☁️ 내 계정에 저장 중 · 90일 보관</span><button type="button" id="deleteData">저장된 내 정보 삭제</button></div>` : ""}`;
+  box.querySelectorAll("[data-edit]").forEach((b) => (b.onclick = () => editField(b.dataset.edit)));
+  $("#clearProfile").onclick = clearProfile;
+  $("#withdraw").onclick = withdrawConsent;
   const del = $("#deleteData");
   if (del) del.onclick = deleteAccountData;
 }
 
 function applyData(data) {
   benefits = data.benefits || benefits;
+  if ("consent" in data) consent = data.consent;
   setMode(data.mode);
   if (data.profile) {
     renderProfile(data.profile);
@@ -335,11 +407,18 @@ const resultList = (list) => `<div class="rlist">${list.map((b) => {
     <span class="rtop"><b>${esc(b.name)}</b>${badge(b.overall, b.overall_text)}</span>
     <span class="rconds">${key.map((r) => `<span class="rc ${r.verdict}">${esc(r.label)} ${SHORT[r.verdict]}</span>`).join("")}</span>
     ${why ? `<span class="rsrc">근거: “${esc(why.source_text)}”</span>` : ""}
+    <span class="rmeta"><span>💰 ${esc(b.recipient.amount)}</span><span>📅 ${esc(ddayText(b.period))}</span></span>
   </button>`;
 }).join("")}</div>`;
 
 async function send(message, force = false) {
+  if (!consent) {  // 동의 전에는 개인정보 질문·분석을 하지 않는다
+    if (message) addMsg(message, "me");
+    addMsg("맞춤 진단을 시작하려면 먼저 개인정보 수집·이용에 동의가 필요해요.", "bot");
+    return showConsentCard();
+  }
   if (message) addMsg(message, "me");
+  $("#input").placeholder = "상황을 말하거나 캡처를 올려보세요";
   $("#chips").innerHTML = "";
   const typing = addMsg("조건을 확인하고 있어요…", "bot typing");
   try {
@@ -348,7 +427,11 @@ async function send(message, force = false) {
     addMsg(data.reply, "bot");
     if (data.final) {
       const order = { PASS: 0, CHECK_REQUIRED: 1, MISSING: 2, FAIL: 3 };
-      addRich(`<b>조건별 판정 결과</b> · 카드를 누르면 근거 문장과 신청 방법을 볼 수 있어요${resultList([...data.benefits].sort((a, b) => order[a.overall] - order[b.overall]))}<p class="notice">최종 수급 자격은 해당 기관의 심사로 결정돼요.</p>`);
+      const sorted = [...data.benefits].sort((a, b) => order[a.overall] - order[b.overall]);
+      const mine = sorted.filter((b) => b.interested), others = sorted.filter((b) => !b.interested);
+      addRich(`<b>맞춤 혜택 추천 결과</b> · 카드를 누르면 조건별 근거와 신청 방법을 볼 수 있어요${resultList(mine)}
+        ${others.length ? `<details class="others"><summary>관심 분야 밖 혜택 ${others.length}개 보기</summary>${resultList(others)}</details>` : ""}
+        <p class="notice">최종 수급 자격은 해당 기관의 심사로 결정돼요. 이 결과는 공식 기관의 신청 자격 판정을 대체하지 않아요.</p>`);
     }
     if (data.explanation) addMsg(`🤖 AI 설명\n${data.explanation}`, "bot ai");
     applyData(data);
@@ -357,12 +440,14 @@ async function send(message, force = false) {
   } catch (e) {
     typing.remove();
     addMsg(e.message, "bot");
+    if (/동의/.test(e.message)) { consent = null; showConsentCard(); }
   }
 }
 
 // 피드에서 고른 혜택 → 챗봇에서 자격 진단 이어가기
 async function diagnose(id) {
   openChat();
+  if (!consent) { afterConsent = () => diagnose(id); return showConsentCard(); }
   try {
     const data = await api(`/api/state${sessionId ? `?session_id=${sessionId}` : ""}`);
     applyData(data);
@@ -447,7 +532,9 @@ function renderVerify(data) {
     <div class="vs" style="color:var(--muted);font-size:12px">${esc(c.freshness_note)}</div>
     ${d ? `<div style="margin-top:10px"><b>나에게 해당될까?</b> ${badge(d.overall, d.overall_text)}<div class="pre" style="font-size:13px;margin-top:4px">${esc(d.overall_reason)}</div>
       <button class="primary" data-open="${d.id}">공식 기준으로 조건별 진단 보기</button></div>`
-      : `<div style="margin-top:10px;font-size:13px">등록된 공식 공고와 연결되지 않아 자격을 판정하지 않았어요. 정부24 '보조금24'나 해당 기관 누리집에서 공식 공고를 확인해주세요.</div>`}
+      : c.matched_benefit_id && !consent
+        ? `<div style="margin-top:10px;font-size:13px">나에게 해당되는지는 개인정보 수집·이용에 동의하고 시작하면 확인할 수 있어요.</div>`
+        : `<div style="margin-top:10px;font-size:13px">등록된 공식 공고와 연결되지 않아 자격을 판정하지 않았어요. 정부24 '보조금24'나 해당 기관 누리집에서 공식 공고를 확인해주세요.</div>`}
   </div>`);
   if (d) api(`/api/state?session_id=${sessionId}`).then(applyData).catch(() => {});
 }
@@ -466,7 +553,7 @@ function closeSheet() { $("#sheet").hidden = true; sheetId = null; }
 $("#sheet").querySelectorAll("[data-close]").forEach((b) => (b.onclick = closeSheet));
 
 function periodHtml(p, id) {
-  if (p.type !== "window") return `<p>${esc(ddayText(p))} · ${esc(p.note || "")} ${p.sample ? '<span class="sample">예시 일정</span>' : ""}</p>`;
+  if (p.type !== "window") return `<p>${esc(ddayText(p))} ${p.sample ? '<span class="sample">예시 일정</span>' : ""}</p>`;
   const live = !ddayText(p).includes("마감됨");
   return `<p><b>${esc(p.start)} ~ ${esc(p.end)}</b> (${esc(ddayText(p))}) ${p.sample ? '<span class="sample">예시 일정</span>' : ""}<br>${esc(p.note || "")}</p>
     ${live ? `<a class="ghost small" href="/api/ics/${id}" download>🔔 마감 3일 전 알림 받기 (캘린더 추가)</a>` : ""}`;
@@ -550,7 +637,8 @@ function renderDetail(id) {
       ${b.overall === "MISSING" ? `<div class="detail-actions"><button class="primary small" id="continueChat">챗봇에서 남은 정보 알려주기</button></div>` : ""}
     </div>
     ${checks}${alts}${prep}
-    <p class="fineprint">출처: ${esc(b.source)}</p>`;
+    <p class="fineprint">출처: ${esc(b.source)}${b.checked_at ? ` · ${esc(b.checked_at)} 공식 자료와 대조` : ""}
+      ${(b.source_urls || []).map((u, i) => `<br><a href="${esc(u)}" target="_blank" rel="noopener">공식 출처 ${i + 1} ↗</a>`).join("")}</p>`;
 
   d.querySelectorAll(".src-btn[data-i]").forEach((btn) => (btn.onclick = () => {
     const q = $(`#src-${btn.dataset.i}`); q.hidden = !q.hidden;
@@ -565,12 +653,87 @@ function renderDetail(id) {
 
 // ================= 시작 / 처음부터 =================
 function greet() {
-  addMsg("안녕하세요! benefigate예요.\n\n아래 내용을 편하게 말씀해주세요.\n• 나이\n• 사는 곳 (월세·전세·부모님 집)\n• 일하는지, 소득은 얼마인지\n\n공고문 조건을 하나씩 비교해서\n정말 받을 수 있는지 알려드릴게요.\n\n📷 SNS에서 본 지원금이 있다면 캡처를 올려주세요.\n공식 공고와 비교해드려요.", "bot");
-  renderChips([], [["예: 26살, 월세, 연봉 2,800만 원", () => send("26살, 월세, 연봉 2,800만 원")], ["📷 예시 SNS 캡처 검증해보기", verifySample]]);
+  addMsg("안녕하세요! benefigate예요.\n공고문 조건을 하나씩 비교해서\n정말 받을 수 있는 혜택을 찾아드려요.\n\n📷 SNS에서 본 지원금 캡처는 동의 없이도\n공식 공고와 비교해드려요.", "bot");
+  if (!consent) showConsentCard();
 }
+
+// ================= 개인정보 수집·이용 동의 (필수) =================
+let consent = null;        // 서버에 기록된 동의 {at, version} — null이면 개인정보 질문·분석 안 함
+let afterConsent = null;   // 동의 후 이어서 할 일 (예: 스토리에서 '진단하기'를 눌렀던 혜택)
+const fmtAt = (iso) => { try { return new Date(iso).toLocaleString("ko-KR", { dateStyle: "medium", timeStyle: "short" }); } catch { return iso; } };
+
+function showConsentCard() {
+  $("#chips").innerHTML = "";
+  const el = addRich(`<div class="consent-card">
+    <b>🔒 개인정보 수집·이용 안내 <span class="req">필수</span></b>
+    <p>맞춤 혜택을 찾으려면 몇 가지 정보가 필요해요. 시작하기 전에 확인해주세요.</p>
+    <dl class="consent-dl">
+      <dt>수집 목적</dt><dd>사용자별 맞춤 혜택 추천 및 신청 자격 분석</dd>
+      <dt>수집 항목</dt><dd>출생연월, 거주 지역(시·도), 함께 사는 사람, 주거 형태, 소득, 현재 활동, 관심 분야\n혜택 판정에 필요할 때만: 보증금·월세·무주택·세대주·재산 등</dd>
+      <dt>이용 범위</dt><dd>개인별 혜택 분석과 맞춤 추천\n분석을 위해 입력 내용이 AI(Google Gemini)로 전송돼요</dd>
+      <dt>보유 기간</dt><dd>마지막 대화 후 2시간 뒤 자동 삭제\n(로그인 후 '계정에 저장'에 따로 동의하면 90일)</dd>
+      <dt>수집 안 함</dt><dd>이름, 주민등록번호, 전화번호, 상세 주소</dd>
+    </dl>
+    <p class="consent-refuse">동의를 거부할 권리가 있어요. 거부하면 맞춤 추천은 이용할 수 없지만, 혜택 둘러보기와 SNS 캡처 검증은 그대로 쓸 수 있어요.</p>
+    <a class="policy-link" href="/privacy" target="_blank" rel="noopener">개인정보 처리방침 전문 보기 ↗</a>
+    <div class="consent-actions"><button type="button" class="primary" data-c="1">동의하고 시작하기</button><button type="button" class="ghost" data-c="0">동의하지 않기</button></div>
+  </div>`);
+  el.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => decideConsent(b.dataset.c === "1", el)));
+}
+
+async function decideConsent(agree, card) {
+  try {
+    const data = await api("/api/consent", { session_id: sessionId, agree });
+    card.querySelector(".consent-actions").innerHTML =
+      `<span class="consent-done">${agree ? `✅ 동의했어요 · ${fmtAt(data.consent.at)} (처리방침 ${esc(data.consent.version)})` : "동의하지 않았어요"}</span>`;
+    if (!agree) {
+      sessionId = null; consent = null; afterConsent = null; renderProfile([]);
+      addMsg("알겠어요. 개인정보는 받지 않을게요.\n스토리에서 혜택을 자유롭게 둘러보세요.\n\n맞춤 추천이 필요해지면 언제든 다시 동의할 수 있어요.", "bot");
+      return renderChips([], [["스토리 둘러보기", closeChat], ["다시 동의하기", showConsentCard], ["📷 예시 SNS 캡처 검증해보기", verifySample]]);
+    }
+    applyData(data);
+    if (afterConsent) { const next = afterConsent; afterConsent = null; return next(); }
+    if (me?.has_saved_profile) return offerResume();
+    addMsg(`좋아요! 한 번에 하나씩 여쭤볼게요.\n버튼을 누르거나 직접 입력해도 돼요.\n\n${data.questions[0].question}`, "bot");
+    renderChips(data.questions);
+  } catch (e) { toast(e.message); }
+}
+
+// 내 정보: 항목 수정 · 모두 지우기 · 동의 철회
+async function editField(field) {
+  $("#profile").hidden = true;
+  try {
+    const data = await api("/api/profile/ask", { session_id: sessionId, field });
+    const q = data.questions[0];
+    addMsg(`'${q.label}'을(를) 다시 알려주세요.\n${q.question}`, "bot");
+    renderChips(data.questions);
+  } catch (e) { toast(e.message); }
+}
+async function clearProfile() {
+  if (!confirm("지금까지 알려주신 정보를 모두 지울까요?\n(동의는 유지되고, 처음 질문부터 다시 시작해요)")) return;
+  try {
+    const r = await fetch(`/api/profile?session_id=${encodeURIComponent(sessionId)}`, { method: "DELETE" });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.detail || "지우지 못했어요.");
+    applyData(data); $("#profile").hidden = true;
+    addMsg(`내 정보를 모두 지웠어요.\n처음부터 다시 여쭤볼게요.\n\n${data.questions[0].question}`, "bot");
+    renderChips(data.questions);
+  } catch (e) { toast(e.message); }
+}
+async function withdrawConsent() {
+  if (!confirm("개인정보 수집·이용 동의를 철회할까요?\n지금까지 알려주신 정보가 모두 삭제되고, 맞춤 추천이 중단돼요.")) return;
+  try {
+    await api("/api/consent", { session_id: sessionId, agree: false });
+    sessionId = null; consent = null; profileDirty = true; renderProfile([]); $("#profile").hidden = true;
+    addMsg("동의를 철회하고 정보를 모두 삭제했어요.\n혜택 둘러보기는 그대로 할 수 있어요.", "bot");
+    renderChips([], [["다시 동의하기", showConsentCard], ["스토리 둘러보기", closeChat]]);
+  } catch (e) { toast(e.message); }
+}
+
 $("#reset").onclick = async () => {
   if (sessionId) await api("/api/reset", { session_id: sessionId }).catch(() => {});
   sessionId = null; benefits = []; profileDirty = false; category = "전체";
+  consent = null; afterConsent = null;
   $("#log").innerHTML = ""; renderProfile([]); greet(); closeSheet();
   await loadFeed();
 };
@@ -595,7 +758,7 @@ async function loadMe() {
     storeSaved(merged);
     if (merged.length !== me.saved.length) syncSaved();
     renderCats(); render();
-    if (me.has_saved_profile) offerResume();
+    if (me.has_saved_profile && consent) offerResume();  // 동의 전이면 동의 직후에 제안
   } catch { /* 로그인 기능 없이도 서비스는 동작 */ }
 }
 
@@ -612,7 +775,7 @@ function offerResume() {
 async function resumeProfile() {
   $("#chips").innerHTML = "";
   try {
-    const data = await api("/api/account/resume", {});
+    const data = await api("/api/account/resume", { session_id: sessionId });
     applyData(data);
     const lines = data.profile.map((p) => `• ${p.label}: ${p.value}`).join("\n");
     let msg = `지난번 정보를 불러왔어요.\n${lines}`;

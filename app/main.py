@@ -9,7 +9,7 @@ import json
 import logging
 import os
 import uuid
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
@@ -18,9 +18,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from starlette.middleware.sessions import SessionMiddleware
 
-from . import auth, llm, store
+from . import answers, auth, llm, store
 from .engine import FAIL, MISSING, PASS, CHECK, evaluate_all, fmt, judgeable_conditions, load_benefits, next_questions
-from .fields import FIELDS, UNKNOWN, normalize
+from .fields import FIELDS, INCOME_BRACKETS, INCOME_SKIP, INTERESTS, UNKNOWN, normalize
+from .engine import is_interested
 
 ROOT = Path(__file__).resolve().parent.parent
 log = logging.getLogger(__name__)
@@ -38,6 +39,10 @@ app.add_middleware(
 )
 app.include_router(auth.router)
 
+# 개인정보 처리방침 버전 — 내용을 바꾸면 날짜를 올리고, 동의 기록에 이 버전이 남는다
+PRIVACY_VERSION = "2026-11-21"
+CONSENT_REQUIRED = "개인정보 수집·이용에 동의해야 맞춤 진단을 할 수 있어요. 동의하지 않아도 혜택 둘러보기는 할 수 있어요."
+
 # 요청당 AI 대기 시간 예산 (Vercel 함수 제한 60초 안). 넘으면 규칙 판정으로 폴백
 REQUEST_BUDGET_S = float(os.getenv("REQUEST_BUDGET_S", "45"))
 
@@ -48,6 +53,16 @@ async def _ai_time_budget(request, call_next):
 
     gemini.set_deadline(REQUEST_BUDGET_S)
     return await call_next(request)
+
+
+class ConsentMainIn(BaseModel):
+    session_id: str | None = None
+    agree: bool
+
+
+class AskIn(BaseModel):
+    session_id: str
+    field: str
 
 
 class ChatIn(BaseModel):
@@ -77,7 +92,8 @@ class ConfirmIn(BaseModel):
 
 def new_session() -> dict:
     return {"profile": {}, "pending": [], "facts": [], "user_messages": [], "judge_cache": {},
-            "confirmed": set(), "final": False, "interests": [], "explanation": None}
+            "confirmed": set(), "final": False, "interests": [], "explanation": None,
+            "consent": None}  # {"at": 동의 일시, "version": 처리방침 버전}
 
 
 def get_session(sid: str | None) -> tuple[str, dict]:
@@ -99,10 +115,11 @@ def compose_reply(updates: dict, questions: list[str], evals: list[dict], final:
     """챗봇 답변 — 묶음마다 빈 줄로 나누고, 항목은 한 줄에 하나씩."""
     blocks = []
     if updates:
-        got = [f"• {FIELDS[k]['label']}: {fmt(k, v)}" for k, v in updates.items() if k in FIELDS]
-        blocks.append("확인했어요\n" + "\n".join(got))
+        got = [f"• {d['label']}: {d['value']}" for d in profile_display(updates)]
+        if got:
+            blocks.append("확인했어요\n" + "\n".join(got))
     if final:
-        groups = [(PASS, "✅ 신청 가능"), (CHECK, "🟡 확인이 필요해요"), (FAIL, "❌ 받기 어려워요")]
+        groups = [(PASS, "✅ 신청 조건 충족"), (CHECK, "🟡 추가 자격 확인 필요"), (FAIL, "❌ 신청 조건 불충족")]
         blocks.append("공고문 조건을 하나씩 비교해 봤어요.")
         for code, title in groups:
             names = [e["name"] for e in evals if e["overall"] == code]
@@ -110,24 +127,32 @@ def compose_reply(updates: dict, questions: list[str], evals: list[dict], final:
                 blocks.append(title + "\n" + "\n".join(f"• {n}" for n in names))
         blocks.append("아래 카드를 누르면\n조건별 판정 이유와 신청 방법을 볼 수 있어요.")
     elif questions:
-        alive = sum(e["overall"] != FAIL for e in evals)
-        if not updates:
-            blocks.append("안녕하세요! 상황을 알려주시면\n받을 수 있는 혜택을 조건별로 확인해드릴게요.")
-        blocks.append(f"지금 가능성이 있는 혜택은 {alive}개예요.\n정확히 판정하려면 몇 가지만 더 여쭤볼게요.")
-        blocks.append("\n".join(f"• {FIELDS[q]['question']}" for q in questions))
+        q = questions[0]
+        if not FIELDS[q].get("basic"):  # 기본정보가 끝난 뒤의 추가 질문엔 이유를 붙인다
+            alive = sum(e["overall"] != FAIL for e in evals)
+            blocks.append(f"지금 가능성이 있는 혜택은 {alive}개예요.\n정확히 판정하려면 몇 가지만 더 여쭤볼게요.")
+        blocks.append(FIELDS[q]["question"])
     return "\n\n".join(blocks)
 
 
 @app.post("/api/chat")
 def chat(body: ChatIn, request: Request):
     sid, s = get_session(body.session_id)
+    if not s.get("consent"):  # 동의 전에는 개인정보 질문·분석을 하지 않는다
+        raise HTTPException(403, CONSENT_REQUIRED)
     msg = body.message.strip()
 
     ext = {"updates": {}, "unknown_fields": [], "wants_result": False, "facts": []}
     if msg:
         s["user_messages"].append(msg)
-        ext = llm.extract(msg, s["pending"], s["profile"])
-    updates = {k: v for k, v in ext["updates"].items() if k in FIELDS}
+        direct = answers.parse_answer(msg, s["pending"][0]) if s["pending"] else None
+        # 버튼(선택지) 답은 AI 없이 바로 반영 — 빠르고 임의 추정이 없음
+        ext = {**ext, "updates": direct} if direct is not None else llm.extract(msg, s["pending"], s["profile"])
+    updates = {k: v for k, v in ext["updates"].items() if k in FIELDS or k in answers.EXTRA_KEYS}
+    if updates.get("monthly_income") is not None:
+        s["profile"].pop("monthly_income_range", None)   # 정확한 금액을 알려주면 구간은 버림
+    if updates.get("age") is not None and "birth_ym" not in updates:
+        s["profile"].pop("birth_ym", None)
     s["profile"].update(updates)
     for f in ext["unknown_fields"]:
         if s["profile"].get(f) is None:
@@ -135,7 +160,7 @@ def chat(body: ChatIn, request: Request):
     s["facts"] += [f for f in ext["facts"] if f not in s["facts"]]
 
     evals = evaluate_all(BENEFITS, s["profile"], confirmed=s["confirmed"])
-    questions = next_questions(evals, limit=2 if llm.mode() == "llm" else 1)
+    questions = next_questions(evals, s["profile"])
     final = not questions or body.force_result or ext["wants_result"]
     if final:  # 남은 빈칸은 엔진이 '확인 필요'로 판정 (final=True)
         questions = []
@@ -158,7 +183,7 @@ def state(session_id: str | None = None):
     """다른 화면(피드·SNS 검증)에서 챗봇으로 넘어올 때 현재 판정 상태와 다음 질문을 가져온다."""
     sid, s = get_session(session_id)
     evals = evaluate_all(BENEFITS, s["profile"], confirmed=s["confirmed"])
-    questions = [] if s["final"] else next_questions(evals, limit=2 if llm.mode() == "llm" else 1)
+    questions = [] if s["final"] or not s.get("consent") else next_questions(evals, s["profile"])
     if s["final"]:
         evals = evaluate_all(BENEFITS, s["profile"], _judgments(s, evals), final=True, confirmed=s["confirmed"])
     s["pending"] = questions
@@ -167,6 +192,13 @@ def state(session_id: str | None = None):
 
 
 # ---------- 스토리 피드 ----------
+
+# 내 정보가 없을 때 피드 순서 (청년들이 많이 찾는 혜택 먼저)
+POPULAR = ["youth_future_savings", "k_pass", "youth_monthly_rent", "national_employment_support", "beotimmok_youth",
+           "youth_dream_account", "national_scholarship", "tech_exam_fee_support", "youth_rent_loan", "seoul_youth_allowance",
+           "seoul_youth_rent", "tomorrow_learning_card", "lh_youth_purchase_rental", "jeonse_guarantee_fee",
+           "youth_tomorrow_savings", "seoul_hope_double_account", "gyeonggi_youth_basic_income", "youth_culture_pass",
+           "pre_startup_package", "mind_investment_voucher"]
 
 def _recommend_reason(e: dict, interests: list[str], has_profile: bool = True) -> str:
     """추천 이유 — 짧은 줄 2개 이내. 조건 목록은 바로 아래 '공고문 주요 조건'에 나오니 개수만 말한다."""
@@ -186,8 +218,13 @@ def _recommend_reason(e: dict, interests: list[str], has_profile: bool = True) -
 def feed(body: FeedIn):
     """개인 맞춤 스토리 피드. 프로필로 판정해 탈락한 정책은 빼고, 관련도 순으로 카드를 만든다."""
     sid, s = get_session(body.session_id)
-    s["profile"].update({k: v for k, v in body.profile.items() if k in FIELDS and v not in (None, "")})
-    if body.interests:
+    if s.get("consent"):  # 동의 전에는 개인정보를 받지 않고 일반 피드만
+        s["profile"].update({k: v for k, v in body.profile.items() if k in FIELDS and v not in (None, "")})
+    # 관심 혜택: 챗봇 Q7 답 → 혜택 태그 (없으면 화면에서 보낸 값)
+    sel = normalize(s["profile"]).get("interests")
+    if isinstance(sel, list) and sel:
+        s["interests"] = sorted({t for i in sel for t in INTERESTS.get(i, [])})
+    elif body.interests:
         s["interests"] = body.interests
     evals = evaluate_all(BENEFITS, s["profile"], confirmed=s["confirmed"])
     if s["final"]:  # 챗봇에서 이미 최종 판정했다면 피드도 같은 결과를 보여준다
@@ -195,8 +232,13 @@ def feed(body: FeedIn):
     rank = {PASS: 0, CHECK: 1, MISSING: 2}
     alive = [e for e in evals if e["overall"] != FAIL]
     housing = s["profile"].get("housing_type")  # 월세 사는 사람에게 '월세' 태그 혜택을 먼저
-    alive.sort(key=lambda e: (-len(set(e["tags"]) & set(s["interests"])), -(housing in e["tags"]),
-                              rank[e["overall"]], -int(e["score"].split("/")[0])))
+    today = date.today().isoformat()
+    closed = lambda e: e["period"]["type"] == "window" and (e["period"].get("end") or "9999") < today  # noqa: E731
+    if not s["profile"]:  # 정보가 없을 땐 인지도 높은 혜택부터 (판정 순위는 의미가 없음)
+        alive.sort(key=lambda e: (closed(e), POPULAR.index(e["id"]) if e["id"] in POPULAR else len(POPULAR)))
+    else:
+        alive.sort(key=lambda e: (closed(e), -len(set(e["tags"]) & set(s["interests"])), -(housing in e["tags"]),
+                                  rank[e["overall"]], -int(e["score"].split("/")[0])))
     stories = []
     for e in alive:
         stories.append({
@@ -257,7 +299,7 @@ def verify(body: VerifyIn):
         verdict = "MATCH"
 
     diagnosis = None
-    if check["matched_benefit_id"]:  # 개인별 자격 진단은 Python 엔진이 공식 데이터로 한다
+    if check["matched_benefit_id"] and s.get("consent"):  # 개인별 자격 진단은 동의한 경우에만 (Python 엔진)
         evals = evaluate_all(BENEFITS, s["profile"], confirmed=s["confirmed"])
         diagnosis = next(e for e in evals if e["id"] == check["matched_benefit_id"])
     SESSIONS.put(sid, s)
@@ -271,6 +313,8 @@ def confirm(body: ConfirmIn, request: Request):
     s = SESSIONS.get(body.session_id)
     if s is None:
         raise HTTPException(404, "대화가 만료됐어요. 처음부터 다시 시작해주세요.")
+    if not s.get("consent"):
+        raise HTTPException(403, CONSENT_REQUIRED)
     key = f"{body.benefit_id}:{body.no}"
     (s["confirmed"].add if body.confirmed else s["confirmed"].discard)(key)
     SESSIONS.put(body.session_id, s)
@@ -281,16 +325,87 @@ def confirm(body: ConfirmIn, request: Request):
     return build_response(body.session_id, s, evals, s["pending"], None)
 
 
+def question_payload(f: str) -> dict:
+    """화면에 그릴 질문: 입력 방식(input)과 선택지. 선택지를 누르면 그 글자가 채팅 메시지로 들어간다."""
+    spec = FIELDS[f]
+    kind = spec.get("input") or ("multi" if spec["type"] == "multi" else "chips")
+    choices = spec.get("chips") or spec.get("options") or []
+    if f == "monthly_income":
+        choices = [*INCOME_BRACKETS, "직접 입력", *INCOME_SKIP]
+    elif spec.get("skip"):
+        choices = [*choices, "답변 건너뛰기"]
+    return {"field": f, "question": spec["question"], "input": kind, "chips": choices, "skip": bool(spec.get("skip")),
+            "basic": bool(spec.get("basic")), "label": spec["label"]}
+
+
+def profile_display(p: dict) -> list[dict]:
+    """내 정보 표시용 [{field, label, value}]. 출생연월·소득 구간 같은 보조 값도 사람이 읽기 좋게."""
+    out = []
+    for k, v in p.items():
+        if k == "monthly_income_range" and p.get("monthly_income") is None and v:
+            label = next((name for name, b in INCOME_BRACKETS.items() if list(b) == list(v)), f"{v[0]}~{v[1]}만원")
+            out.append({"field": "monthly_income", "label": FIELDS["monthly_income"]["label"], "value": label})
+        elif k in FIELDS and v is not None:
+            value = fmt(k, v)
+            if k == "age" and (ym := p.get("birth_ym")):
+                value += f" ({ym[:4]}년 {int(ym[5:])}월생)"
+            out.append({"field": k, "label": FIELDS[k]["label"], "value": value})
+    return out
+
+
 def build_response(sid: str, s: dict, evals: list[dict], questions: list[str], reply: str | None) -> dict:
+    p = normalize(s["profile"])
+    for e in evals:  # 관심 분야 혜택인지 (결과 목록에서 관심 분야를 먼저 보여줌)
+        e["interested"] = is_interested(e, p)
     return {
         "session_id": sid, "mode": llm.mode(), "final": s["final"],
+        "consent": s.get("consent"), "privacy_version": PRIVACY_VERSION,
         "reply": reply,
-        "questions": [{"field": q, "question": FIELDS[q]["question"],
-                       "chips": FIELDS[q].get("chips") or FIELDS[q].get("options") or []} for q in questions],
-        "profile": [{"field": k, "label": FIELDS[k]["label"], "value": fmt(k, v)}
-                    for k, v in normalize(s["profile"]).items() if k in FIELDS and v is not None],
+        "questions": [question_payload(q) for q in questions],
+        "profile": profile_display(p),
         "benefits": evals,
     }
+
+
+# ---------- 개인정보 수집·이용 동의 (필수) · 내 정보 조회·수정·삭제 ----------
+
+@app.post("/api/consent")
+def consent(body: ConsentMainIn):
+    """동의하면 동의 일시·처리방침 버전을 남기고 첫 질문(Q1)을 돌려준다.
+    거부(또는 철회)하면 지금까지 모은 정보를 지우고 둘러보기 모드로."""
+    sid, s = get_session(body.session_id)
+    if body.agree:
+        s["consent"] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "version": PRIVACY_VERSION}
+        SESSIONS.put(sid, s)
+        return state(sid)
+    SESSIONS.delete(sid)
+    return {"session_id": None, "consent": None, "browse_only": True}
+
+
+@app.post("/api/profile/ask")
+def profile_ask(body: AskIn):
+    """내 정보 수정: 그 항목 질문을 다시 띄운다 (답하면 새 값으로 바뀌고 혜택을 다시 판정)."""
+    s = SESSIONS.get(body.session_id)
+    if s is None or not s.get("consent"):
+        raise HTTPException(403, CONSENT_REQUIRED)
+    if body.field not in FIELDS:
+        raise HTTPException(400, "수정할 수 없는 항목이에요.")
+    s["pending"], s["final"] = [body.field], False
+    SESSIONS.put(body.session_id, s)
+    return {"session_id": body.session_id, "questions": [question_payload(body.field)]}
+
+
+@app.delete("/api/profile")
+def profile_delete(session_id: str):
+    """내 정보 모두 지우기 (동의는 유지 — 처음 질문부터 다시)."""
+    s = SESSIONS.get(session_id)
+    if s is None:
+        raise HTTPException(404, "대화가 만료됐어요.")
+    keep = s.get("consent")
+    s.clear()
+    s.update(new_session(), consent=keep)
+    SESSIONS.put(session_id, s)
+    return state(session_id)
 
 
 # ---------- 로그인 사용자 데이터 (동의한 경우만 Neon에 저장) ----------
@@ -321,7 +436,8 @@ def _persist(request: Request, s: dict) -> None:
 
 
 def _should_ask_consent(request: Request, s: dict) -> bool:
-    return (bool(_account_key(request)) and bool(s["profile"])
+    """선택 동의(계정에 저장)는 필수 동의를 한 로그인 사용자에게만 따로 묻는다."""
+    return (bool(_account_key(request)) and bool(s.get("consent")) and bool(s["profile"])
             and not request.session.get("consent") and not request.session.get("consent_declined"))
 
 
@@ -334,21 +450,30 @@ def account_consent(body: ConsentIn, request: Request):
         request.session["consent_declined"] = True
         return {"ok": True, "consent": "no"}
     s = (SESSIONS.get(body.session_id) if body.session_id else None) or new_session()
-    store.STORE.update(key, consent=True, profile=s["profile"], confirmed=sorted(s["confirmed"]))
+    if not s.get("consent"):
+        raise HTTPException(403, CONSENT_REQUIRED)
+    store.STORE.update(key, consent=True, policy_version=PRIVACY_VERSION,
+                       profile=s["profile"], confirmed=sorted(s["confirmed"]))
     request.session["consent"] = True
     request.session.pop("consent_declined", None)
     return {"ok": True, "consent": "yes"}
 
 
+class ResumeIn(BaseModel):
+    session_id: str | None = None
+
+
 @app.post("/api/account/resume")
-def account_resume(request: Request):
-    """저장된 내 정보로 새 대화를 시작한다 (지난번 정보로 이어서 진단)."""
+def account_resume(request: Request, body: ResumeIn | None = None):
+    """저장된 내 정보로 이어서 진단 (이번 대화에서 필수 동의를 한 뒤에만)."""
     key = _account_key(request)
     row = store.STORE.get(key) if key else None
     if not row or not row.get("consented_at") or not row["profile"]:
         raise HTTPException(404, "저장된 내 정보가 없어요.")
-    sid, s = get_session(None)
-    s["profile"] = {k: v for k, v in row["profile"].items() if k in FIELDS}
+    sid, s = get_session(body.session_id if body else None)
+    if not s.get("consent"):
+        raise HTTPException(403, CONSENT_REQUIRED)
+    s["profile"] = {k: v for k, v in row["profile"].items() if k in FIELDS or k in answers.EXTRA_KEYS}
     s["confirmed"] = set(row["confirmed"])
     SESSIONS.put(sid, s)
     request.session["consent"] = True
@@ -428,6 +553,11 @@ def ics(benefit_id: str):
 @app.get("/")
 def index():
     return FileResponse(ROOT / "static" / "index.html")
+
+
+@app.get("/privacy")
+def privacy_page():
+    return FileResponse(ROOT / "static" / "privacy.html")
 
 
 @app.get("/login")

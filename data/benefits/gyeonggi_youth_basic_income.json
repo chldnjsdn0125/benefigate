@@ -1,0 +1,85 @@
+{
+  "id": "gyeonggi_youth_basic_income",
+  "name": "경기도 청년기본소득",
+  "agency": "경기도",
+  "summary": "경기도에 사는 만 24세 청년에게 분기마다 25만원(연 최대 100만원)을 지역화폐로 줘요.",
+  "tags": [
+    "현금",
+    "지자체"
+  ],
+  "recipient": {
+    "who": "청년 본인",
+    "payment": "지역화폐 (카드·모바일)",
+    "amount": "분기 25만원, 연 최대 100만원",
+    "how_received": "주소지 시·군 지역화폐로 지급돼요 (해당 시·군 안에서 사용)."
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "경기도 거주",
+      "kind": "categorical",
+      "field": "region",
+      "expected": [
+        "경기"
+      ],
+      "rule_text": "경기도 거주여야 충족",
+      "source_text": "신청일 기준 경기도에 주민등록",
+      "how_to_check": "주민등록상 주소를 확인하세요."
+    },
+    {
+      "no": 2,
+      "label": "만 24세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 24.0,
+      "max": 24.0,
+      "source_text": "24세 청년",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 3,
+      "label": "경기도 3년 연속 또는 합산 10년 거주",
+      "kind": "manual",
+      "source_text": "최근 3년 이상 계속 거주 또는 거주 기간 합산 10년 이상",
+      "how_to_check": "주민등록초본으로 거주 기간을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "성남·고양 주소지 제외 (2026)",
+      "kind": "manual",
+      "source_text": "성남시·고양시는 2026년 사업 중단",
+      "how_to_check": "주소지 시·군을 확인하세요."
+    }
+  ],
+  "input_fields": [
+    "인적사항"
+  ],
+  "documents": [
+    {
+      "name": "주민등록초본",
+      "issuer": "정부24",
+      "url": "https://www.gov.kr"
+    }
+  ],
+  "steps": [
+    "경기도 일자리플랫폼 잡아바(jobaba.net)에서 분기별 신청해요.",
+    "지역화폐로 받아요."
+  ],
+  "apply_url": "https://apply.jobaba.net",
+  "apply_site": "잡아바",
+  "period": {
+    "type": "window",
+    "start": "2026-11-02",
+    "end": "2026-12-01",
+    "note": "2026년 4분기 신청",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "경기청년포털 '2026년 경기도 청년기본소득 4분기 모집'",
+  "source_urls": [
+    "https://youth.gg.go.kr/gg/intro/notice.do?mode=view&articleNo=10501&article.offset=0&articleLimit=10"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

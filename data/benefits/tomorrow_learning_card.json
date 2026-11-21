@@ -1,0 +1,61 @@
+{
+  "id": "tomorrow_learning_card",
+  "name": "국민내일배움카드",
+  "agency": "고용노동부",
+  "summary": "직업훈련을 받고 싶은 사람에게 5년간 300~500만원의 훈련비를 지원하는 카드예요.",
+  "tags": [
+    "취업",
+    "교육",
+    "자격증"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "훈련비 지원 (카드)",
+    "amount": "5년간 300~500만원 (훈련비의 일부 자부담)",
+    "how_received": "고용24에서 훈련과정을 골라 카드로 결제해요."
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "발급 제외 대상이 아닐 것",
+      "kind": "manual",
+      "source_text": "공무원, 사립학교 교직원, 일정 소득 이상 자영업자 등은 제외",
+      "how_to_check": "고용24 발급 안내에서 제외 대상을 확인하세요."
+    },
+    {
+      "no": 2,
+      "label": "대학 재학생은 졸업까지 2년 이내",
+      "kind": "manual",
+      "source_text": "재학생(휴학생 포함)으로서 졸업까지 남은 수업연한 2년 이내",
+      "how_to_check": "학적 상태를 확인하세요."
+    }
+  ],
+  "input_fields": [
+    "인적사항",
+    "훈련 희망 분야"
+  ],
+  "documents": [
+    {
+      "name": "신분증",
+      "issuer": "본인"
+    }
+  ],
+  "steps": [
+    "고용24에서 카드 발급을 신청해요.",
+    "훈련과정을 검색해 수강 신청해요."
+  ],
+  "apply_url": "https://www.work24.go.kr/hr/h/a/1100/selectIssuGudn.do",
+  "apply_site": "고용24",
+  "period": {
+    "type": "always",
+    "note": "연중 상시",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "고용노동부 국민내일배움카드 정책 안내",
+  "source_urls": [
+    "https://www.moel.go.kr/policyitrd/policyItrdView.do?policy_itrd_sn=216"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

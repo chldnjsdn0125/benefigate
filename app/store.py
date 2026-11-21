@@ -21,6 +21,7 @@ log = logging.getLogger(__name__)
 
 RETENTION_DAYS = int(os.getenv("DATA_RETENTION_DAYS", "90"))
 COLUMNS = ("profile", "confirmed", "saved")
+SCALARS = ("policy_version",)
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS user_data (
@@ -32,6 +33,7 @@ CREATE TABLE IF NOT EXISTS user_data (
     updated_at   TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS user_data_updated_at ON user_data (updated_at);
+ALTER TABLE user_data ADD COLUMN IF NOT EXISTS policy_version TEXT;   -- 동의한 개인정보 처리방침 버전
 """
 
 
@@ -51,7 +53,7 @@ class MemoryStore:
 
     def update(self, key: str, consent: bool | None = None, **fields) -> None:
         row = self.rows.setdefault(key, {"profile": {}, "confirmed": [], "saved": [], "consented_at": None})
-        row.update({k: v for k, v in fields.items() if k in COLUMNS})
+        row.update({k: v for k, v in fields.items() if k in COLUMNS or k in SCALARS})
         if consent is not None:
             row["consented_at"] = datetime.now(timezone.utc).isoformat() if consent else None
         row["updated_at"] = datetime.now(timezone.utc).isoformat()
@@ -89,9 +91,10 @@ class PostgresStore:
         from psycopg.types.json import Jsonb
 
         cols = [k for k in COLUMNS if k in fields]          # 컬럼 이름은 고정 목록에서만 (SQL 주입 방지)
-        names = ["user_key", *cols]
-        values = [key, *[Jsonb(fields[k]) for k in cols]]
-        sets = [f"{k} = EXCLUDED.{k}" for k in cols] + ["updated_at = now()"]
+        scal = [k for k in SCALARS if k in fields]
+        names = ["user_key", *cols, *scal]
+        values = [key, *[Jsonb(fields[k]) for k in cols], *[fields[k] for k in scal]]
+        sets = [f"{k} = EXCLUDED.{k}" for k in [*cols, *scal]] + ["updated_at = now()"]
         if consent is not None:
             names.append("consented_at")
             values.append(datetime.now(timezone.utc) if consent else None)

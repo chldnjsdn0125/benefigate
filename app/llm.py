@@ -14,7 +14,7 @@ from typing import Literal, Optional
 from pydantic import BaseModel, Field
 
 from . import rule_extract
-from .fields import FIELDS
+from .fields import ACTIVITIES, FIELDS, REGIONS
 
 log = logging.getLogger(__name__)
 from . import gemini  # noqa: E402
@@ -31,8 +31,13 @@ def mode() -> str:
 
 class ProfileUpdate(BaseModel):
     age: Optional[int] = Field(None, description="만 나이")
-    housing_type: Optional[Literal["월세", "전세", "자가", "부모님집", "기타"]] = None
-    region: Optional[Literal["서울", "경기", "인천", "그 외 지역"]] = Field(None, description="주민등록상 거주 시·도")
+    housing_type: Optional[Literal["자가", "전세", "월세", "기숙사", "부모님집", "기타"]] = None
+    region: Optional[Literal.__getitem__(tuple(REGIONS))] = Field(None, description="주민등록상 거주 시·도 (약칭)")
+    living_with: Optional[Literal["혼자 거주", "부모님과 거주", "배우자와 거주", "기타"]] = Field(None, description="현재 함께 사는 사람")
+    activities: Optional[list[Literal.__getitem__(tuple(ACTIVITIES))]] = Field(
+        None, description="현재 활동(여러 개 가능). 예: 대학생이면서 알바 → ['대학생', '아르바이트']")
+    birth_year: Optional[int] = Field(None, description="출생 연도 (말한 경우만)")
+    birth_month: Optional[int] = Field(None, description="출생 월 (말한 경우만)")
     living_with_parents: Optional[bool] = Field(None, description="부모와 같이 살면 true, 따로 살면 false")
     employment_status: Optional[Literal["재직", "구직", "자영업", "학생", "기타"]] = Field(
         None, description="알바·계약직 포함 일하는 중이면 재직(연봉·월급을 말하면 재직), 취업준비·퇴사 후 구직 중이면 구직")
@@ -58,7 +63,9 @@ EXTRACT_SYSTEM = """너는 정부 혜택 자격 판정 서비스의 정보 추�
 - 직전에 서비스가 물어본 필드(pending)에 대한 짧은 답(예: '27', '없어요', '네')은 그 필드의 값으로 해석해.
   - is_homeless 질문은 '명의로 된 집이 있나요?' 이므로 '없어요' → true.
 - '모르겠어요/모름'이면 해당 pending 필드 키를 unknown_fields에 넣어.
-- 기초생활수급·차상위, 결혼, 병역, 학교 재학 여부 등 판정에 영향을 줄 만한 사실은 facts에 짧게 적어."""
+- 기초생활수급·차상위, 결혼, 병역, 학교 재학 여부 등 판정에 영향을 줄 만한 사실은 facts에 짧게 적어.
+- 이름·주민등록번호·전화번호·상세 주소 등 혜택 판정에 필요 없는 개인정보는 절대 추출하지 마 (facts에도 쓰지 마).
+- 말하지 않은 값을 추정해서 채우지 마."""
 
 
 def extract(message: str, pending: list[str], profile: dict) -> dict:
@@ -73,6 +80,10 @@ def extract(message: str, pending: list[str], profile: dict) -> dict:
     except Exception as e:  # noqa: BLE001 — 데모 중단 방지: 규칙 기반으로 폴백
         log.warning("LLM extract failed, falling back to rules: %s", e)
         return rule_extract.extract(message, pending)
+    by, bm = out.pop("birth_year", None), out.pop("birth_month", None)
+    if by and bm and 1 <= bm <= 12:
+        from .answers import age_from_ym
+        out["age"], out["birth_ym"] = age_from_ym(by, bm), f"{by:04d}-{bm:02d}"
     unknown = [f for f in out.pop("unknown_fields") if f in FIELDS]
     wants = out.pop("wants_result")
     facts = out.pop("facts")

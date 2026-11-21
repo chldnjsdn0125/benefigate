@@ -1,0 +1,89 @@
+{
+  "id": "gov24_999000000026",
+  "name": "행복주택 공급",
+  "agency": "국토교통부",
+  "summary": "청년, 신혼부부 등 젊은 사회계층에게 저렴한 조건으로 직주근접의 공공임대주택 제공",
+  "tags": [
+    "주거"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "기타",
+    "amount": "시중 시세의 60~80% 수준으로 공공임대주택공급",
+    "how_received": "방문, 인터넷"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18~40세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 18.0,
+      "max": 40.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~40",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "미혼인 무주택자로서 다음 어느 하나에 해당하는 사람",
+      "kind": "manual",
+      "source_text": "미혼인 무주택자로서 다음 어느 하나에 해당하는 사람",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "대학에 재학 중이거나 다음 학기에 입학 또는 복학 예정인 사람",
+      "kind": "manual",
+      "source_text": "대학에 재학 중이거나 다음 학기에 입학 또는 복학 예정인 사람",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "대학 또는 고등학교를 졸업 또는 중퇴한 날부터 2년 이하인 사람",
+      "kind": "manual",
+      "source_text": "대학 또는 고등학교를 졸업 또는 중퇴한 날부터 2년 이하인 사람",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "개인정보 수집 제공 활용 동의서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "금융정보 등 제공동의서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "자산보유 사실확인서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "주민등록등본",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "기타 입주가격 증명서류",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "방문, 인터넷"
+  ],
+  "apply_url": "http://myhome.go.kr",
+  "apply_site": "한국토지주택공사: 1600-1004 / SH공사 홈페이지: 1600-3456 / 기타 행복주택 입주자 모집을 추진하는 각 지방자체단체 혹은 지방공사 / 국토교통부: 1599-0001",
+  "period": {
+    "type": "always",
+    "note": "접수기관 별 상이",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 999000000026)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999079&bnefType=all&svcId=999000000026"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

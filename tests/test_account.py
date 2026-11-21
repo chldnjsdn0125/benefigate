@@ -5,6 +5,7 @@ os.environ["BENEFIT_MODE"] = "rule"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
+from conftest import start  # noqa: E402
 
 from app import auth, store  # noqa: E402
 from app.main import app  # noqa: E402
@@ -30,7 +31,7 @@ def login(monkeypatch, c, uid="123", name="서연"):
 
 def test_nothing_saved_without_login_or_consent(mem, monkeypatch):
     c = TestClient(app, follow_redirects=False)
-    r = c.post("/api/chat", json={"message": "26살 월세 살아요"}).json()
+    r = c.post("/api/chat", json={"session_id": start(c), "message": "26살 월세 살아요"}).json()
     assert r["ask_consent"] is False and mem.rows == {}
 
     login(monkeypatch, c)
@@ -42,7 +43,7 @@ def test_nothing_saved_without_login_or_consent(mem, monkeypatch):
 def test_consent_saves_profile_and_resume_restores_it(mem, monkeypatch):
     c = TestClient(app, follow_redirects=False)
     login(monkeypatch, c)
-    sid = c.post("/api/chat", json={"message": "26살 월세 살아요"}).json()["session_id"]
+    sid = c.post("/api/chat", json={"session_id": start(c), "message": "26살 월세 살아요"}).json()["session_id"]
     assert c.post("/api/account/consent", json={"session_id": sid, "agree": True}).json()["consent"] == "yes"
 
     (key, row), = mem.rows.items()
@@ -59,7 +60,7 @@ def test_consent_saves_profile_and_resume_restores_it(mem, monkeypatch):
     # 새 기기/새로고침: 저장된 정보로 새 대화 시작
     c2 = TestClient(app, follow_redirects=False)
     login(monkeypatch, c2)
-    r = c2.post("/api/account/resume").json()
+    r = c2.post("/api/account/resume", json={"session_id": start(c2)}).json()
     labels = {p["field"]: p["value"] for p in r["profile"]}
     assert labels["age"] == "26세" and r["session_id"] != sid
 
@@ -67,7 +68,7 @@ def test_consent_saves_profile_and_resume_restores_it(mem, monkeypatch):
 def test_decline_stops_asking(mem, monkeypatch):
     c = TestClient(app, follow_redirects=False)
     login(monkeypatch, c)
-    sid = c.post("/api/chat", json={"message": "26살이에요"}).json()["session_id"]
+    sid = c.post("/api/chat", json={"session_id": start(c), "message": "26살이에요"}).json()["session_id"]
     c.post("/api/account/consent", json={"session_id": sid, "agree": False})
     assert c.post("/api/chat", json={"session_id": sid, "message": "월세 살아요"}).json()["ask_consent"] is False
     assert mem.rows == {}

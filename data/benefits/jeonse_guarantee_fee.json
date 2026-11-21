@@ -1,0 +1,110 @@
+{
+  "id": "jeonse_guarantee_fee",
+  "name": "전세보증금반환보증 보증료 지원",
+  "agency": "국토교통부 · 지자체",
+  "summary": "전세보증금반환보증에 가입한 청년에게 낸 보증료를 최대 40만원까지 돌려줘요.",
+  "tags": [
+    "주거",
+    "전세",
+    "현금"
+  ],
+  "recipient": {
+    "who": "청년 임차인 본인",
+    "payment": "현금 환급",
+    "amount": "납부한 보증료 전액, 최대 40만원 (청년)",
+    "how_received": "신청 후 심사를 거쳐 본인 계좌로 환급돼요. 예산 소진 시 조기 마감돼요."
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 19~39세 청년 (시·도별 상이)",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 19.0,
+      "max": 39.0,
+      "source_text": "19세 이상 39세 이하 청년 (경기·부산 만 34세 이하 등 지자체 조례 기준)",
+      "how_to_check": "사는 시·도의 청년 연령 기준을 확인하세요 (경기·부산은 만 34세 이하)."
+    },
+    {
+      "no": 2,
+      "label": "연소득 5,000만원 이하",
+      "kind": "numeric",
+      "field": "annual_income",
+      "op": "<=",
+      "value": 5000.0,
+      "margin_pct": 5.0,
+      "source_text": "청년은 연소득 5000만 원 이하",
+      "how_to_check": "홈택스 소득금액증명원으로 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "무주택",
+      "kind": "categorical",
+      "field": "is_homeless",
+      "expected": [
+        "true"
+      ],
+      "rule_text": "본인 명의 주택이 없어야 충족",
+      "source_text": "무주택 임차인 (배우자 포함 판단)",
+      "how_to_check": "본인(및 세대원) 명의 주택·분양권이 없는지 확인하세요. 최종 확인은 행정 조회로 이뤄져요."
+    },
+    {
+      "no": 4,
+      "label": "전세보증금 3억원 이하",
+      "kind": "numeric",
+      "field": "deposit",
+      "op": "<=",
+      "value": 30000.0,
+      "source_text": "전세보증금 3억 원 이하 주택",
+      "how_to_check": "임대차계약서의 보증금을 확인하세요."
+    },
+    {
+      "no": 5,
+      "label": "전세보증금반환보증 가입·보증료 납부",
+      "kind": "manual",
+      "source_text": "전세보증금 반환보증에 가입하고 보증료를 납부",
+      "how_to_check": "반환보증서와 보증료 납부 영수증을 준비하세요."
+    }
+  ],
+  "input_fields": [
+    "인적사항",
+    "임대차 정보",
+    "보증 가입 정보"
+  ],
+  "documents": [
+    {
+      "name": "반환보증서",
+      "issuer": "HUG 등 보증기관"
+    },
+    {
+      "name": "보증료 납부 영수증",
+      "issuer": "보증기관"
+    },
+    {
+      "name": "소득 증빙",
+      "issuer": "홈택스",
+      "url": "https://www.hometax.go.kr"
+    }
+  ],
+  "steps": [
+    "전세보증금반환보증에 가입하고 보증료를 내요.",
+    "안심전세포털·정부24(보조금24) 또는 시·군·구청에 신청해요.",
+    "심사 후 보증료를 환급받아요."
+  ],
+  "apply_url": "https://www.khug.or.kr/jeonse/web/s05/s050601.jsp",
+  "apply_site": "안심전세포털 · 정부24",
+  "period": {
+    "type": "always",
+    "note": "상시 (예산 소진 시 마감)",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "국토교통부·HUG 보증료 지원사업 안내",
+  "source_urls": [
+    "https://www.khug.or.kr/jeonse/web/s05/s050601.jsp",
+    "https://www.korea.kr/news/policyNewsView.do?newsId=148918123"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "mind_investment_voucher",
+  "name": "전국민 마음투자 지원사업",
+  "agency": "보건복지부",
+  "summary": "우울·불안 등 마음이 힘든 사람에게 전문 심리상담을 최대 8회 지원해요.",
+  "tags": [
+    "건강"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "심리상담 바우처",
+    "amount": "전문 심리상담 최대 8회 (소득에 따라 본인부담 0~30%)",
+    "how_received": "바우처 생성일부터 120일 안에 상담기관에서 이용해요."
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "지원 대상 해당 (의뢰서 등)",
+      "kind": "manual",
+      "source_text": "정신건강복지센터·대학 상담센터·의료기관 등에서 상담이 필요하다고 판단된 사람 등",
+      "how_to_check": "2026년 대상 기준은 복지로 공고와 보건복지상담센터(129)에서 확인하세요."
+    }
+  ],
+  "input_fields": [
+    "인적사항",
+    "의뢰서·진단서"
+  ],
+  "documents": [
+    {
+      "name": "의뢰서 또는 진단서",
+      "issuer": "정신건강복지센터 · 의료기관"
+    }
+  ],
+  "steps": [
+    "복지로 또는 행정복지센터에서 신청해요.",
+    "바우처가 생성되면 상담기관을 골라 이용해요."
+  ],
+  "apply_url": "https://www.bokjiro.go.kr",
+  "apply_site": "복지로",
+  "period": {
+    "type": "always",
+    "note": "상시 (예산 범위)",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "보건복지부 전국민 마음투자 지원사업 안내 (2024 시행, 2026 대상 확대 계획)",
+  "source_urls": [
+    "https://www.korea.kr/news/policyNewsView.do?newsId=148930946",
+    "https://www.mohw.go.kr/menu.es?mid=a10706040800"
+  ],
+  "checked_at": "2026-11-21",
+  "data_status": "sample"
+}
