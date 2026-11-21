@@ -2,15 +2,15 @@
   "id": "gov24_149200000020",
   "name": "산재근로자사회심리재활지원",
   "agency": "고용노동부",
-  "summary": "산재근로자 및 가족에게 심리상담, 사회적응, 재활스포츠 등의 프로그램 제공",
+  "summary": "산재근로자와 가족에게 심리상담과 사회심리재활 프로그램을 지원해 드려요.",
   "tags": [
     "건강"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현물",
-    "amount": "(심리상담 서비스) 의료기관에서 실시하는 다차원 심리검사 지원 및 전문기관을 통한 집중 심리상담 지원 / (희망 찾기/사회 적응 프로그램) / 희망찾기프로그램 : 4회기, 6회기의 심리안정 지원 프로그램 제공",
-    "how_received": "근로복지공단 해당 지사에 방문, 우편, fax 신청"
+    "amount": "심리상담 및 재활 프로그램 (희망찾기 프로그램은 4부터 6회기 제공)",
+    "how_received": "근로복지공단 지사 방문, 우편, 팩스로 신청"
   },
   "conditions": [
     {
@@ -26,21 +26,21 @@
     },
     {
       "no": 2,
-      "label": "(심리상담 서비스) 산재노동자 및 유족연금수급자격자, 간병급여 및 상병보상연금 수급권자의 배우자·자녀",
+      "label": "산재노동자, 유족, 특정 수급자의 배우자·자녀",
       "kind": "manual",
       "source_text": "(심리상담 서비스) 산재노동자 및 유족연금수급자격자, 간병급여 및 상병보상연금 수급권자의 배우자·자녀",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "(희망 찾기/사회 적응 프로그램)",
+      "label": "희망 찾기 및 사회 적응 프로그램 대상자",
       "kind": "manual",
       "source_text": "(희망 찾기/사회 적응 프로그램)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 4,
-      "label": "희망 찾기 프로그램 : 입원, 통원 중인 산재노동자",
+      "label": "입원 또는 통원 치료 중인 산재노동자",
       "kind": "manual",
       "source_text": "희망 찾기 프로그램 : 입원, 통원 중인 산재노동자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -70,13 +70,14 @@
     }
   ],
   "steps": [
-    "근로복지공단 해당 지사에 방문, 우편, fax 신청"
+    "근로복지공단 해당 지사를 확인해요.",
+    "방문, 우편, 팩스 중 편한 방법으로 신청해요."
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999023&bnefType=all&svcId=149200000020",
   "apply_site": "재활보상부",
   "period": {
     "type": "always",
-    "note": "예산의 범위에서 수시 모집",
+    "note": "예산 소진 시까지 수시 모집",
     "sample": false
   },
   "alternatives": [],
@@ -85,5 +86,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999023&bnefType=all&svcId=149200000020"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

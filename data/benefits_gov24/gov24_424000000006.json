@@ -2,34 +2,34 @@
   "id": "gov24_424000000006",
   "name": "저소득층 에너지효율개선(난방지원)",
   "agency": "기후에너지환경부",
-  "summary": "기후위기에 취약한 에너지이용 소외계층에게 단열·창호·바닥공사 및 고효율 보일러 보급 지원",
+  "summary": "취약계층의 겨울철 난방 안정을 위해 단열과 창호 공사, 보일러 교체를 지원해 드려요.",
   "tags": [
     "주거"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현물",
-    "amount": "기후위기에 취약한 에너지이용 소외계층에게 단열·창호·바닥공사 및 고효율 보일러 보급 지원",
-    "how_received": "ㅇ 방문 신청 : 읍·면·동 행정복지센터"
+    "amount": "단열 및 보일러 교체 지원",
+    "how_received": "읍·면·동 행정복지센터 방문 신청"
   },
   "conditions": [
     {
       "no": 1,
-      "label": "1. 국민기초생활 보장법 제2조 제2호에 따른 수급자 같은 법 제2조 제10호에 따른 차상위계층",
+      "label": "국민기초생활수급자 또는 차상위계층",
       "kind": "manual",
       "source_text": "1. 국민기초생활 보장법 제2조 제2호에 따른 수급자 같은 법 제2조 제10호에 따른 차상위계층",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 2,
-      "label": "2. 특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장의 추천을 받은 복지 사각지대 저소득가구",
+      "label": "지자체장 추천 복지 사각지대 저소득가구",
       "kind": "manual",
       "source_text": "2. 특별자치시장ㆍ특별자치도지사ㆍ시장ㆍ군수ㆍ구청장의 추천을 받은 복지 사각지대 저소득가구",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "(지원대상 제외 기준) 「주거급여법」 제8조에 따른 수선유지비 지급 대상가구",
+      "label": "주거급여 수선유지비 지급 대상 제외",
       "kind": "manual",
       "source_text": "(지원대상 제외 기준) 「주거급여법」 제8조에 따른 수선유지비 지급 대상가구",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -51,13 +51,14 @@
     }
   ],
   "steps": [
-    "ㅇ 방문 신청 : 읍·면·동 행정복지센터"
+    "읍·면·동 행정복지센터에 방문합니다.",
+    "신청서를 제출하고 지원을 접수합니다."
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=663171&bnefType=all&svcId=424000000006",
   "apply_site": "주민센터",
   "period": {
     "type": "always",
-    "note": "접수기관 별 상이",
+    "note": "접수기관별 상이",
     "sample": false
   },
   "alternatives": [],
@@ -66,5 +67,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=663171&bnefType=all&svcId=424000000006"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

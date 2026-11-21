@@ -2,15 +2,15 @@
   "id": "gov24_B49000700017",
   "name": "해외취업정착지원금",
   "agency": "고용노동부",
-  "summary": "해외취업에 성공 시 해외에서의 초기 정착 및 장기 근속을 유인하기 위한 비용 지원",
+  "summary": "해외취업에 성공한 청년에게 초기 정착과 장기 근속을 위한 지원금을 드려요.",
   "tags": [
     "취업"
   ],
   "recipient": {
     "who": "본인",
     "payment": "서비스(일자리)",
-    "amount": "지원규모: 3,900명 / 지원금액: 1인당 최대 500만원 / 취업 후 1개월 후 250만원(1차), 6개월 후 100만원(2차), 12개월 후 150만원(3차)",
-    "how_received": "월드잡플러스 회원가입 및 구직등록 – 취업성공 – 1차 지원금 신청(증빙서류 제출) – 2차 지원금 신청(증빙서류 제출) -3차 지원금 신청(증빙서류 제출)"
+    "amount": "1인당 최대 500만원 (취업 후 기간별 3회 분할 지급)",
+    "how_received": "월드잡플러스에서 신청 후 심사 거쳐 지급"
   },
   "conditions": [
     {
@@ -44,13 +44,15 @@
     }
   ],
   "steps": [
-    "월드잡플러스 회원가입 및 구직등록 – 취업성공 – 1차 지원금 신청(증빙서류 제출) – 2차 지원금 신청(증빙서류 제출) -3차 지원금 신청(증빙서류 제출)"
+    "월드잡플러스 회원가입 및 구직등록 후 취업하기",
+    "취업 후 서류를 갖추어 1차 지원금 신청하기",
+    "근속 기간에 따라 2차와 3차 지원금 신청하기"
   ],
   "apply_url": "http://www.worldjob.or.kr",
   "apply_site": "한국산업인력공단",
   "period": {
     "type": "always",
-    "note": "접수기관 별 상이",
+    "note": "접수기관별 일정 확인",
     "sample": false
   },
   "alternatives": [],
@@ -59,5 +61,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999043&bnefType=all&svcId=B49000700017"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

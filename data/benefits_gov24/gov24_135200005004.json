@@ -2,20 +2,20 @@
   "id": "gov24_135200005004",
   "name": "긴급복지 연료비 및 전기요금 지원",
   "agency": "보건복지부",
-  "summary": "긴급지원 주지원 가구 중 연료비, 전기요금이 필요한 경우 지원",
+  "summary": "긴급복지 지원 가구에 연료비와 전기요금을 지원해 드려요.",
   "tags": [
     "현금"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "전기요금 : 체납된 전기요금 중 50만원 범위 내에서 지원(1회) / 연료비 : 난방을 위해 기름, 가스, 전기, 연탄, 화목 등의 구입 또는 사용에 필요한 비용 지원(가구당 월 150,000원, 동절기 10~3월에 한함)",
-    "how_received": "시군구청, 읍면동 주민센터에 방문하거나 보건복지상담센터(129)에 전화로 신청"
+    "amount": "전기요금 및 연료비 지원 (전기요금 50만원 범위 내 1회)",
+    "how_received": "시군구청이나 주민센터 방문 또는 전화 신청"
   },
   "conditions": [
     {
       "no": 1,
-      "label": "긴급복지 주지원(생계, 주거 지원) 을 받는 가구 중 연료비, 전기요금이 필요하다고 인정되는 가구",
+      "label": "긴급복지 주지원을 받는 가구 중 연료비와 전기요금이 필요한 가구",
       "kind": "manual",
       "source_text": "긴급복지 주지원(생계, 주거 지원) 을 받는 가구 중 연료비, 전기요금이 필요하다고 인정되는 가구",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -41,13 +41,14 @@
     }
   ],
   "steps": [
-    "시군구청, 읍면동 주민센터에 방문하거나 보건복지상담센터(129)에 전화로 신청"
+    "주민센터 방문 또는 보건복지상담센터 연락하기",
+    "신청서 제출 및 대상자 확인 받기"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=900011&bnefType=all&svcId=135200005004",
   "apply_site": "시·군·구청",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -56,5 +57,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=900011&bnefType=all&svcId=135200005004"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

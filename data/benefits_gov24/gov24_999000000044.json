@@ -2,15 +2,15 @@
   "id": "gov24_999000000044",
   "name": "지역사회서비스 청년사업단",
   "agency": "보건복지부",
-  "summary": "청년신체건강증진, 초등돌봄",
+  "summary": "청년의 신체 건강 증진과 초등돌봄 서비스를 지원해 드려요.",
   "tags": [
     "돌봄"
   ],
   "recipient": {
     "who": "본인",
     "payment": "이용권",
-    "amount": "지역사회서비스투자사업 내 청년신체건강증진서비스, 초등돌봄서비스 / 일상돌봄특화서비스 내 청년신체건강증진서비스",
-    "how_received": "ㅇ 방문신청"
+    "amount": "신체 건강 및 초등돌봄 서비스",
+    "how_received": "주민등록 주소지 행정복지센터 방문 신청"
   },
   "conditions": [
     {
@@ -26,21 +26,21 @@
     },
     {
       "no": 2,
-      "label": "(청년신체건강증진서비스) (지역사회서비스투자사업) 19～34세 청년 * 청년 연령은 지역 여건, 지자체 조…",
+      "label": "19에서 34세 청년",
       "kind": "manual",
       "source_text": "(청년신체건강증진서비스) (지역사회서비스투자사업) 19～34세 청년 * 청년 연령은 지역 여건, 지자체 조례에 따라 변동 가능",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "(청년신체건강증진서비스) (일상돌봄특화서비스) 돌봄이 필요한 청년·중장년(13～64세), 가족돌봄청년(39…",
+      "label": "돌봄이 필요한 청년 중장년 및 가족돌봄청년",
       "kind": "manual",
       "source_text": "(청년신체건강증진서비스) (일상돌봄특화서비스) 돌봄이 필요한 청년·중장년(13～64세), 가족돌봄청년(39세 이하)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 4,
-      "label": "(청년신체건강증진서비스) 초등돌봄서비스 : 당해 연도의 초등학교 재학연령에 해당하는 아동(성평등가족부 아이…",
+      "label": "초등학교 재학연령에 해당하는 아동",
       "kind": "manual",
       "source_text": "(청년신체건강증진서비스) 초등돌봄서비스 : 당해 연도의 초등학교 재학연령에 해당하는 아동(성평등가족부 아이돌봄 대상자는 중복제한)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -54,14 +54,14 @@
     }
   ],
   "steps": [
-    "ㅇ 방문신청",
-    "주민등록 주소지 읍면동 행정복지센터에 직접 방문 신청"
+    "주민등록 주소지 행정복지센터를 방문해요",
+    "필요한 서류를 갖추어 신청해요"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999161&bnefType=all&svcId=999000000044",
   "apply_site": "시·군·구청",
   "period": {
     "type": "always",
-    "note": "접수기관 별 상이",
+    "note": "접수기관별 일정 확인",
     "sample": false
   },
   "alternatives": [],
@@ -70,5 +70,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999161&bnefType=all&svcId=999000000044"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

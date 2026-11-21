@@ -2,15 +2,15 @@
   "id": "gov24_135200000125",
   "name": "치매 치료관리비 지원",
   "agency": "보건복지부",
-  "summary": "치매 어르신에게 약제비와 진료비의 본인부담금 지원 (최대 월 3만 원)",
+  "summary": "치매 어르신에게 약제비와 진료비 본인부담금을 지원해 드려요.",
   "tags": [
     "건강"
   ],
   "recipient": {
     "who": "본인",
-    "payment": "의료지원||현금",
-    "amount": "지원내용 / 치매치료관리비 보험급여분 중 본인부담금에 대해 월 3만원(연36만원) / 상한 내 실비 지원",
-    "how_received": "주민등록주소지 관할 보건소(치매안심센터)에 신청(방문, 우편, 팩스, 전자우편 제출 가능)"
+    "payment": "의료지원 · 현금",
+    "amount": "월 최대 3만원 (연 36만원 상한 내 실비 지원)",
+    "how_received": "주민등록주소지 관할 보건소에 신청해요"
   },
   "conditions": [
     {
@@ -25,21 +25,21 @@
     },
     {
       "no": 2,
-      "label": "연령기준, 진단기준, 치료기준, 소득기준을 모두 충족하는자로 선정",
+      "label": "연령, 진단, 치료, 소득기준 충족",
       "kind": "manual",
       "source_text": "연령기준, 진단기준, 치료기준, 소득기준을 모두 충족하는자로 선정",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "(연령기준) 만 60세 이상인자(초로기 치매환자도 선정가능)",
+      "label": "만 60세 이상 또는 초로기 치매환자",
       "kind": "manual",
       "source_text": "(연령기준) 만 60세 이상인자(초로기 치매환자도 선정가능)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 4,
-      "label": "(진단기준) 의료기관에서 치매(해당 상병코드)로 진단 받은 치매환자",
+      "label": "의료기관에서 치매로 진단받은 환자",
       "kind": "manual",
       "source_text": "(진단기준) 의료기관에서 치매(해당 상병코드)로 진단 받은 치매환자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -69,14 +69,14 @@
     }
   ],
   "steps": [
-    "주민등록주소지 관할 보건소(치매안심센터)에 신청(방문, 우편, 팩스, 전자우편 제출 가능)",
-    "타 지역 주민도 신청 가능하며, 이 경우 치매안심센터는 신청인 정보와 서류를 주소지 관할 치매안심센터로 공문 이송하고 신청자에게 안내"
+    "주민등록주소지 관할 보건소에 방문 또는 신청해요",
+    "타 지역 주민도 신청할 수 있어요"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=701075&bnefType=all&svcId=135200000125",
   "apply_site": "보건소",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -85,5 +85,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=701075&bnefType=all&svcId=135200000125"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

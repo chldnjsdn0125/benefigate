@@ -2,34 +2,34 @@
   "id": "gov24_B41000200003",
   "name": "전기 요금 복지할인",
   "agency": "한국전력공사",
-  "summary": "사회적 취약계층 대상으로 전기요금 감면(대상자별 상이)",
+  "summary": "취약계층의 경제적 부담을 덜어주기 위해 매월 전기요금을 할인해 드려요.",
   "tags": [
     "현금"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현금(감면)",
-    "amount": "(주택용,일반용)해당월 16,000원 한도 전기요금 할인(단, 여름철은 월 20,000원) / 국가유공자 등 예우 및 지원에 관한 법률에 의한 1~3급 상이자 / 5.18 민주유공자 예우에 관한 법률에 의한 1~3급 상이자",
-    "how_received": "온라인 신청"
+    "amount": "월 최대 1만 6천원 할인 (여름철은 월 최대 2만원 할인)",
+    "how_received": "한전 ON 또는 행정복지센터에서 신청 후 할인"
   },
   "conditions": [
     {
       "no": 1,
-      "label": "국가유공자, 독립유공자, 5·18민주유공자",
+      "label": "국가유공자 및 민주유공자 여부",
       "kind": "manual",
       "source_text": "국가유공자, 독립유공자, 5·18민주유공자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 2,
-      "label": "(차상위계층) 가구원 중 자녀가 3인 이상인 가구",
+      "label": "차상위계층 중 자녀 3인 이상 가구 여부",
       "kind": "manual",
       "source_text": "(차상위계층) 가구원 중 자녀가 3인 이상인 가구",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "(차상위계층) 가구원수가 5인 이상인 가구",
+      "label": "차상위계층 중 5인 이상 가구 여부",
       "kind": "manual",
       "source_text": "(차상위계층) 가구원수가 5인 이상인 가구",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -51,16 +51,14 @@
     }
   ],
   "steps": [
-    "온라인 신청",
-    "한전 ON : https://online.kepco.co.kr 가입 후 진행",
-    "방문 신청",
-    "행정복지센터"
+    "한전 ON 홈페이지에 가입해요.",
+    "온라인으로 신청하거나 행정복지센터를 방문해요."
   ],
   "apply_url": "https://online.kepco.co.kr/",
   "apply_site": "정부24",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -69,5 +67,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2000928&bnefType=all&svcId=B41000200003"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

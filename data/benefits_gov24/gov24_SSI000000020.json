@@ -2,15 +2,15 @@
   "id": "gov24_SSI000000020",
   "name": "한부모가족 아동양육비 지원",
   "agency": "성평등가족부",
-  "summary": "저소득 한부모 가족 및 조손가족 대상으로 현금 지원",
+  "summary": "저소득 한부모가족의 아동 양육을 위해 매달 양육비를 지원해 드려요.",
   "tags": [
     "육아"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "아동 양육비 : 저소득 한부모가족의 18세 미만 자녀 1인당 아동 양육비(월 23만 원) 지급 / 단, 고등학교 이하 재학(고3 12월까지) 중인 경우 22세 미만 자녀까지 지원 / 생계급여 지원 한부모가족도 동일하게 지원",
-    "how_received": "읍면동 주민센터에 방문하거나 온라인으로 신청"
+    "amount": "자녀 1인당 월 23만원 (고교 이하 재학시 22세 미만까지)",
+    "how_received": "읍면동 주민센터 방문 또는 온라인 신청"
   },
   "conditions": [
     {
@@ -25,7 +25,7 @@
     },
     {
       "no": 2,
-      "label": "모(조 모) 또는 부(조부)가 18세 미만의 자녀(손자녀)를 양육하는 기준 중위소득 65% 이하인 가정",
+      "label": "기준 중위소득 65% 이하 한부모가정",
       "kind": "manual",
       "source_text": "모(조 모) 또는 부(조부)가 18세 미만의 자녀(손자녀)를 양육하는 기준 중위소득 65% 이하인 가정",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -55,16 +55,15 @@
     }
   ],
   "steps": [
-    "읍면동 주민센터에 방문하거나 온라인으로 신청",
-    "신청 절차",
-    "소득재산조사(시군구)",
-    "보장 결정통지(시군구)"
+    "주민센터에 방문하거나 온라인으로 신청해요.",
+    "시군구에서 소득과 재산을 조사해요.",
+    "시군구에서 보장 여부를 결정하여 알려드려요."
   ],
   "apply_url": "https://www.bokjiro.go.kr/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00001068",
   "apply_site": "주민센터",
   "period": {
     "type": "always",
-    "note": "자세한 날짜는 읍면동 주민센터에 따라 다를 수 있음",
+    "note": "주민센터별 일정 확인",
     "sample": false
   },
   "alternatives": [],
@@ -73,5 +72,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=87903&bnefType=all&svcId=SSI000000020"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

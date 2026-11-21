@@ -2,7 +2,7 @@
   "id": "gov24_627000000136",
   "name": "청년희망적금",
   "agency": "대구광역시",
-  "summary": "지원금 지급조건을 갖춘 청년에게 최대 120만원 지급",
+  "summary": "대구시에서 일하는 청년에게 저축과 연계해 최대 120만원의 현금을 지원해드려요.",
   "tags": [
     "자산형성",
     "취업",
@@ -11,8 +11,8 @@
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "청년 근로유지 및 120만원(적금적립 기간내 8개월 이상 근로, 10만원 x 12개월) 저축 시 120만원 현금 지원",
-    "how_received": "온라인 신청"
+    "amount": "최대 120만원 현금 지원 (8개월 이상 근로 및 12개월 저축 시)",
+    "how_received": "청년사회진입활동지원시스템에서 온라인 신청"
   },
   "conditions": [
     {
@@ -54,7 +54,7 @@
     },
     {
       "no": 5,
-      "label": "(본인) 기준중위소득 120% 이하",
+      "label": "본인 기준중위소득 120% 이하",
       "kind": "manual",
       "source_text": "(본인) 기준중위소득 120% 이하",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -68,14 +68,14 @@
     }
   ],
   "steps": [
-    "온라인 신청",
-    "청년사회진입활동지원시스템 : https://youthdream.daegu.go.kr/ 회원가입 후 신청"
+    "청년사회진입활동지원시스템에 회원가입을 해요.",
+    "신청 기간에 맞춰 온라인으로 신청해요."
   ],
   "apply_url": "https://youthdream.daegu.go.kr",
   "apply_site": "정부24",
   "period": {
     "type": "always",
-    "note": "연1회, 신청시기는 4월~6월 사이",
+    "note": "연 1회, 4월부터 6월 사이",
     "sample": false
   },
   "alternatives": [],
@@ -84,5 +84,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1003734&bnefType=all&svcId=627000000136"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

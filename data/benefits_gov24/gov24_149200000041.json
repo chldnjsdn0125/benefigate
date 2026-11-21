@@ -2,15 +2,15 @@
   "id": "gov24_149200000041",
   "name": "중장년내일센터",
   "agency": "고용노동부",
-  "summary": "40대 이상 중장년에게 생애경력설계 프로그램, 재취업 및 전직지원서비스 등 제공",
+  "summary": "중장년에게 생애경력설계와 재취업 지원 서비스를 제공해요.",
   "tags": [
     "취업"
   ],
   "recipient": {
     "who": "본인",
     "payment": "서비스(일자리)",
-    "amount": "생애경력설계 서비스 제공 / 대상: 40세 이상 재직자 및 구직자 / 내용: 경력점검, 미래설계를 통하여 경력개발과 체계적인 제2의 근로생애 준비 지원",
-    "how_received": "중장년내일센터에 방문하거나 온라인, 우편, 전화로 신청"
+    "amount": "생애경력설계 및 재취업 지원",
+    "how_received": "중장년내일센터에 신청"
   },
   "conditions": [
     {
@@ -26,7 +26,7 @@
     },
     {
       "no": 2,
-      "label": "40대 이상 중장년 구직자, 재직자(퇴직예정자) 및 중장년 고용예정 사업주",
+      "label": "40대 이상 중장년 구직자, 재직자 및 사업주",
       "kind": "manual",
       "source_text": "40대 이상 중장년 구직자, 재직자(퇴직예정자) 및 중장년 고용예정 사업주",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -46,7 +46,7 @@
   "apply_site": "중장년내일센터",
   "period": {
     "type": "always",
-    "note": "중장년내일센터 서비스담당자 확인필요",
+    "note": "센터 담당자에게 일정 확인",
     "sample": false
   },
   "alternatives": [],
@@ -55,5 +55,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=518133&bnefType=all&svcId=149200000041"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

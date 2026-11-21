@@ -2,7 +2,7 @@
   "id": "gov24_567000000751",
   "name": "창원 새내기 지원금 신청",
   "agency": "경상남도 창원시",
-  "summary": "창원 새내기 지원금 지급",
+  "summary": "창원시 대학교 신입생에게 연간 100만원의 새내기 지원금을 드려요.",
   "tags": [
     "교육",
     "지자체"
@@ -10,8 +10,8 @@
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "창원 새내기 지원금 지급 / 1인 연간 100만원 지원(상반기50만원 하반기50만원)",
-    "how_received": "본인신청: 온라인(정부24)"
+    "amount": "연간 100만원 (상반기 50만원, 하반기 50만원)",
+    "how_received": "온라인, 방문, 우편으로 신청해요"
   },
   "conditions": [
     {
@@ -39,28 +39,28 @@
     },
     {
       "no": 3,
-      "label": "경상남도 창원시 거주",
+      "label": "경상남도 창원시",
       "kind": "manual",
       "source_text": "소관기관: 경상남도 창원시",
       "how_to_check": "시·군·구까지 일치하는지 주민등록 주소로 확인하세요."
     },
     {
       "no": 4,
-      "label": "아래의 조건을 모두 충족하는 대학교 신입생",
+      "label": "대학교 신입생",
       "kind": "manual",
       "source_text": "아래의 조건을 모두 충족하는 대학교 신입생",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 5,
-      "label": "창원시 관내 고교를 졸업(검정고시 포함)하고 2026년도에 관내 대학에 1학년으로 재학 중인 자",
+      "label": "창원시 관내 고교 졸업 및 2026년 1학년 재학",
       "kind": "manual",
       "source_text": "창원시 관내 고교를 졸업(검정고시 포함)하고 2026년도에 관내 대학에 1학년으로 재학 중인 자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 6,
-      "label": "공고일(2026. 3. 3.) 기준 창원시에 1년 이상 계속하여 주민등록을 둔 34세 이하인 자",
+      "label": "창원시 1년 이상 거주 및 34세 이하",
       "kind": "manual",
       "source_text": "공고일(2026. 3. 3.) 기준 창원시에 1년 이상 계속하여 주민등록을 둔 34세 이하인 자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -90,8 +90,8 @@
     }
   ],
   "steps": [
-    "본인신청: 온라인(정부24)",
-    "대리신청: 우편 또는 방문신청"
+    "본인은 정부24에서 온라인으로 신청해요",
+    "대리인은 우편 또는 방문하여 신청해요"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2118007&bnefType=all&svcId=567000000751",
   "apply_site": "정부24",
@@ -108,5 +108,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2118007&bnefType=all&svcId=567000000751"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

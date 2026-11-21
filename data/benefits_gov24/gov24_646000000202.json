@@ -2,7 +2,7 @@
   "id": "gov24_646000000202",
   "name": "전남청년 문화복지카드",
   "agency": "전남광주통합특별시",
-  "summary": "도내 2년 이상 계속 거주중인 19세~28세 청년에게 문화복지비 1인당 연 25만원 지원",
+  "summary": "전남 청년에게 문화복지비를 지원해 드려요.",
   "tags": [
     "문화",
     "지자체"
@@ -10,8 +10,8 @@
   "recipient": {
     "who": "본인",
     "payment": "이용권",
-    "amount": "지원대상 : 도내 2년이상 계속 거주중인 19세~28세 청년 대상 / 지원내용 : 1인당 연 25만원 문화복지비 지원 / 지원형식 : 체크카드 내 포인트로 지급",
-    "how_received": "온라인 신청"
+    "amount": "연 25만원 (체크카드 포인트로 지급)",
+    "how_received": "온라인으로 신청해요"
   },
   "conditions": [
     {
@@ -39,7 +39,7 @@
     },
     {
       "no": 3,
-      "label": "연령기준 : 1998~2007년 출생자",
+      "label": "1998~2007년 출생자",
       "kind": "manual",
       "source_text": "연령기준 : 1998~2007년 출생자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -57,10 +57,9 @@
     }
   ],
   "steps": [
-    "온라인 신청",
-    "(시 거주자) 광주은행 홈페이지(https://www.kjbank.com/ib20/mnu/BHPBKIF050101)",
-    "(군 거주자) 농협카드 홈페이지(https://card.nonghyup.com/IpCs3001R.act)",
-    "신청기간에만 팝업창 활성화"
+    "시 거주자는 광주은행 홈페이지에서 신청해요",
+    "군 거주자는 농협카드 홈페이지에서 신청해요",
+    "신청 기간에 활성화되는 팝업창을 이용해요"
   ],
   "apply_url": "https://card.nonghyup.com/IpCs3001R.act",
   "apply_site": "정부24",
@@ -77,5 +76,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=806014&bnefType=all&svcId=646000000202"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

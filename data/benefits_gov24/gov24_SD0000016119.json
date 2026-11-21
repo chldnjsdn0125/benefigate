@@ -2,15 +2,15 @@
   "id": "gov24_SD0000016119",
   "name": "장애인연금",
   "agency": "보건복지부",
-  "summary": "18세 이상 중증장애인에게 장애인 연금 지원",
+  "summary": "중증장애인의 생활 안정을 위해 매월 연금을 지원해 드려요.",
   "tags": [
     "현금"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "18세 이상 중증장애인에게 매월 일정액의 장애인연금 지급 / 지원금액 / 기초급여 월 349,700원",
-    "how_received": "읍면동 주민센터에 방문하거나 온라인으로 신청"
+    "amount": "월 최대 34,9700원 (소득인정액 기준 충족 필요)",
+    "how_received": "지정 계좌로 매월 연금 지급"
   },
   "conditions": [
     {
@@ -25,21 +25,21 @@
     },
     {
       "no": 2,
-      "label": "<2026년 기준 선정기준액>",
+      "label": "2026년 기준 선정기준액",
       "kind": "manual",
       "source_text": "<2026년 기준 선정기준액>",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "배우자가 없는 가구(단독가구) : 140만원 이하",
+      "label": "단독가구 140만원 이하",
       "kind": "manual",
       "source_text": "배우자가 없는 가구(단독가구) : 140만원 이하",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 4,
-      "label": "배우자가 있는 가구(부부 가구) : 224만원 이하",
+      "label": "부부 가구 224만원 이하",
       "kind": "manual",
       "source_text": "배우자가 있는 가구(부부 가구) : 224만원 이하",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -75,7 +75,7 @@
   "apply_site": "주민센터",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -84,5 +84,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=756537&bnefType=all&svcId=SD0000016119"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

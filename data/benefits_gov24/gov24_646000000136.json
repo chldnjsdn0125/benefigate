@@ -2,7 +2,7 @@
   "id": "gov24_646000000136",
   "name": "청년 취업자 주거비 지원",
   "agency": "전남광주통합특별시",
-  "summary": "중위소득 150% 이하의 청년 취업자에게 주거비 지원",
+  "summary": "전남광주통합특별시 청년 취업자의 주거비를 지원해 드려요.",
   "tags": [
     "주거",
     "지자체"
@@ -10,8 +10,8 @@
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "청년 노동자 및 사업자에게 월 20만원 지원(최대 12개월)",
-    "how_received": "방문 신청"
+    "amount": "월 20만원 지원 (최대 12개월 지원)",
+    "how_received": "주민센터 방문 신청"
   },
   "conditions": [
     {
@@ -69,8 +69,8 @@
     }
   ],
   "steps": [
-    "방문 신청",
-    "주민센터 : 주민등록 소재지 읍면동 주민센터 방문 신청"
+    "주민등록 소재지 읍면동 주민센터를 방문해요",
+    "신청 서류를 제출해요"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002968&bnefType=all&svcId=646000000136",
   "apply_site": "정부24",
@@ -85,5 +85,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1002968&bnefType=all&svcId=646000000136"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

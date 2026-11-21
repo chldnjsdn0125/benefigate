@@ -2,15 +2,15 @@
   "id": "gov24_SSE000000100",
   "name": "노인일자리 및 사회활동 지원",
   "agency": "보건복지부",
-  "summary": "65세(민간형 60세) 이상 노인에게 민간형, 공익형 등의 노인일자리 제공",
+  "summary": "어르신의 활기찬 노후와 사회참여를 위해 맞춤형 일자리와 활동 기회를 드려요.",
   "tags": [
     "취업"
   ],
   "recipient": {
     "who": "본인",
-    "payment": "봉사/기부||서비스(일자리)",
-    "amount": "노인공익활동사업 : 노인이 자기만족과 성취감 향상 및 지역사회 공익증진을 위해 자발적으로 참여하는 봉사활동(노노케어, 학교급식지원 봉사 등) / 노인역량활용사업 : 노인의 경력과 활동역량을 활용하여 사회적 도움이 필요한 영역에 서비스를 제공하는 일자리(장애인, 아동, 노인 서비스 지원 등) / 노인역량활용 선도모델 : 외부자원(인적,물적)을 활용한 사회서비스 분야 신노년세대 맞춤형 일자리",
-    "how_received": "읍면동 주민센터, 노인복지관, 시니어 클럽, 대한노인회 지회, 한국노인인력개발원(1544-3388) 등에 문의, 신청"
+    "payment": "봉사/기부 · 서비스(일자리)",
+    "amount": "맞춤형 노인일자리 제공",
+    "how_received": "주민센터나 복지관 방문 신청"
   },
   "conditions": [
     {
@@ -34,13 +34,14 @@
   "input_fields": [],
   "documents": [],
   "steps": [
-    "읍면동 주민센터, 노인복지관, 시니어 클럽, 대한노인회 지회, 한국노인인력개발원(1544-3388) 등에 문의, 신청"
+    "주민센터, 노인복지관, 시니어 클럽 등에 방문해요.",
+    "담당 기관에 문의하여 적합한 일자리를 신청해요."
   ],
   "apply_url": "http://www.seniorro.or.kr",
   "apply_site": "주민센터",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -49,5 +50,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=577852&bnefType=all&svcId=SSE000000100"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

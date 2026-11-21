@@ -2,20 +2,20 @@
   "id": "gov24_GMO000000010",
   "name": "정보통신 보조기기 보급",
   "agency": "과학기술정보통신부",
-  "summary": "장애인 및 국가유공자 등에게 정보통신 보조기기 구매 비용의 80% 이상 지원",
+  "summary": "장애인과 국가유공자에게 정보통신 보조기기 구매 비용을 80퍼센트 이상 지원해 드려요.",
   "tags": [
     "현금"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현물",
-    "amount": "지원 대상 / 장애인복지법 제32조의 규정에 의하여 등록한 장애인 / 국가유공자 등 예우 및 지원에 관한 법률 제6조의 규정에 의하여 등록된 자 중 1급부터 7급까지의 상이등급 판정을 받은 자",
-    "how_received": "시군구청에 방문하거나 온라인, 우편으로 신청"
+    "amount": "구매 비용 80퍼센트 이상 지원 (장애정도와 경제적 여건 고려)",
+    "how_received": "시군구청 방문 또는 온라인 및 우편 신청"
   },
   "conditions": [
     {
       "no": 1,
-      "label": "서류심사, 심층상담, 심사평가 등을 통해 장애정도, 경제적 여건 등을 종합적으로 고려하여 보급대상자 선정",
+      "label": "장애정도와 경제적 여건 종합 고려하여 선정",
       "kind": "manual",
       "source_text": "서류심사, 심층상담, 심사평가 등을 통해 장애정도, 경제적 여건 등을 종합적으로 고려하여 보급대상자 선정",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -45,14 +45,15 @@
     }
   ],
   "steps": [
-    "시군구청에 방문하거나 온라인, 우편으로 신청",
-    "매년 수혜자 선정을 위해 5월초~6월중 약 1.5개월간 지정된 접수처에서 신청접수 실시(※ 자세한 내용은 홈페이지(www.at4u.or.kr) 참조)"
+    "누리집에서 상세 내용을 확인해요.",
+    "시군구청에 방문하거나 온라인 및 우편으로 신청해요.",
+    "심사를 거쳐 보급 대상자로 선정돼요."
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=728849&bnefType=all&svcId=GMO000000010",
   "apply_site": "시·군·구청",
   "period": {
     "type": "always",
-    "note": "매년 수혜자 선정을 위해 5월초~6월중 약 1.5개월간 지정된 접수처에서 신청접수 실시(※ 자세한 내용은 홈페이지(www.at4u.or.kr) 참조)",
+    "note": "매년 5월 초부터 6월 중순",
     "sample": false
   },
   "alternatives": [],
@@ -61,5 +62,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=728849&bnefType=all&svcId=GMO000000010"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

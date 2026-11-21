@@ -2,7 +2,7 @@
   "id": "gov24_643000000111",
   "name": "충북행복결혼공제",
   "agency": "충청북도",
-  "summary": "미혼 청년근로자·농업인·소상공인에게 만기 목돈을 지원하는 행복결혼공제사업",
+  "summary": "미혼 청년 근로자와 농업인, 소상공인에게 만기 목돈을 지원해 드려요.",
   "tags": [
     "자산형성",
     "현금",
@@ -11,8 +11,8 @@
   "recipient": {
     "who": "본인",
     "payment": "기타",
-    "amount": "지원대상 : 충북도에 거주하는 19~39세 미혼청년인 도내 중소(견)기업 근로자·농업인·소상공인 / 지원기간 : 5년 / 지원내용 : 청년 근로자·농업인·소상공인이 매월 일정액을 적립하면 도시군 및 기업에서 매칭적립, 결혼 및 근속시 만기 목돈 지급",
-    "how_received": "방문 신청"
+    "amount": "만기 목돈 지급",
+    "how_received": "주소지 시군청 방문 또는 등기우편 접수"
   },
   "conditions": [
     {
@@ -40,7 +40,7 @@
     },
     {
       "no": 3,
-      "label": "주민등록상 도내 거주 중인 미혼 청년(19세~39세)이면서, 도내 중소(중견)기업의 근로자·농업인·소상공인",
+      "label": "도내 거주 미혼 청년 근로자 및 농업인, 소상공인",
       "kind": "manual",
       "source_text": "주민등록상 도내 거주 중인 미혼 청년(19세~39세)이면서, 도내 중소(중견)기업의 근로자·농업인·소상공인",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -70,14 +70,14 @@
     }
   ],
   "steps": [
-    "방문 신청",
-    "시군 : 본인 주소지 시군청 방문 및 등기우편 접수"
+    "지원 대상 조건을 확인합니다.",
+    "주소지 시군청에 방문하거나 우편으로 접수합니다."
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1003186&bnefType=all&svcId=643000000111",
   "apply_site": "정부24",
   "period": {
     "type": "always",
-    "note": "2026. 12. 31.까지",
+    "note": "2026년 12월 31일까지",
     "sample": false
   },
   "alternatives": [],
@@ -86,5 +86,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1003186&bnefType=all&svcId=643000000111"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

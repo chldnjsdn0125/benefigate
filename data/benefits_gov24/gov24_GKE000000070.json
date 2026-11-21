@@ -2,20 +2,20 @@
   "id": "gov24_GKE000000070",
   "name": "고효율조명기기 무상교체 지원 (취약계층 에너지복지사업)",
   "agency": "기후에너지환경부",
-  "summary": "저소득층, 복지시설 대상으로 저효율 조명기기를 고효율 LED조명 무상교체 지원",
+  "summary": "노후된 조명기기를 에너지 효율이 높은 LED 조명으로 무상 교체해 드려요.",
   "tags": [
     "현금"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현물",
-    "amount": "저소득층, 복지시설 대상으로 저효율 조명기기를 고효율 LED조명 무상교체 지원",
-    "how_received": "한국에너지재단(주관기관), 광역 및 관내 기초자치단체로 문의"
+    "amount": "고효율 LED 조명 무상교체",
+    "how_received": "지자체 및 한국에너지재단 문의"
   },
   "conditions": [
     {
       "no": 1,
-      "label": "해당 지방자체단체에서 지원대상 수요조사 및 사업집행",
+      "label": "지자체의 지원대상 수요조사 및 사업집행",
       "kind": "manual",
       "source_text": "해당 지방자체단체에서 지원대상 수요조사 및 사업집행",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -29,13 +29,14 @@
     }
   ],
   "steps": [
-    "한국에너지재단(주관기관), 광역 및 관내 기초자치단체로 문의"
+    "지자체와 한국에너지재단으로 문의해요.",
+    "지원 대상 여부를 확인하고 신청해요."
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=108010&bnefType=all&svcId=GKE000000070",
   "apply_site": "시·군·구청",
   "period": {
     "type": "always",
-    "note": "자세한 날짜는 시군구청에 따라 다를 수 있음",
+    "note": "시군구청별 일정 확인",
     "sample": false
   },
   "alternatives": [],
@@ -44,5 +45,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=108010&bnefType=all&svcId=GKE000000070"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

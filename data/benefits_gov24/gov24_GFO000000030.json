@@ -2,15 +2,15 @@
   "id": "gov24_GFO000000030",
   "name": "산림서비스도우미(산림복지일자리)",
   "agency": "산림청",
-  "summary": "지침 기준에 충족하는 대상자에게 산림복지일자리 임금 등을 제공",
+  "summary": "산림복지 분야에서 일하고 임금을 받도록 지원해요.",
   "tags": [
     "취업"
   ],
   "recipient": {
     "who": "본인",
     "payment": "서비스(일자리)",
-    "amount": "[인부임금] / 산림복지일자리 : 82,560원/일(숲생태관리인, 숲길등산지도사, 수목원코디네이터, 도시녹지관리원, 학교숲코디네이터, 산림휴양서비스매니저) / [지급방식]",
-    "how_received": "국가(산림청 소속기관인 지방산림청(산림경영과), 국유림관리소, 국립자연휴양림관리소), 지자체(시도, 시군구청) 해당기관에 방문, 우편, 전화, fax, 이메일 등 공고내용에 따라 신청"
+    "amount": "1일 82,560원 (산림복지일자리 임금 기준)",
+    "how_received": "해당 기관 방문 및 우편, 전화 신청"
   },
   "conditions": [
     {
@@ -26,7 +26,7 @@
     },
     {
       "no": 2,
-      "label": "지원대상과 동일(직접일자리사업 종합지침 내 각 사업별 지침 및 공고 참고)",
+      "label": "지원대상 및 사업별 지침 확인",
       "kind": "manual",
       "source_text": "지원대상과 동일(직접일자리사업 종합지침 내 각 사업별 지침 및 공고 참고)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -56,7 +56,8 @@
     }
   ],
   "steps": [
-    "국가(산림청 소속기관인 지방산림청(산림경영과), 국유림관리소, 국립자연휴양림관리소), 지자체(시도, 시군구청) 해당기관에 방문, 우편, 전화, fax, 이메일 등 공고내용에 따라 신청"
+    "수행기관 공고 내용 확인하기",
+    "방문 우편 전화 등으로 신청하기"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=579594&bnefType=all&svcId=GFO000000030",
   "apply_site": "산림청 소속기관(지방청(산림경영과) 및 국유림관리소, 국립자연휴양림관리소 등), 지자체(공원녹지과, 산림녹지과 등)",
@@ -71,5 +72,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=579594&bnefType=all&svcId=GFO000000030"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

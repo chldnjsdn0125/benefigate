@@ -491,3 +491,9 @@ details.others { margin-top: 8px; } details.others summary { cursor: pointer; fo
 
 /* 로고: Figma 나침반 (원형 그림 그대로) */
 img.logo.compass, .chat-logo, .welcome-logo { border-radius: 50%; object-fit: contain; background: none; }
+
+/* 표지 가독성 안전장치: 긴 원문이 들어와도 한눈에 보이는 길이까지만 */
+.slide.cover .amount .a-line { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 320px; }
+.slide.cover .amount .a-line:nth-of-type(n+3) { display: none; }
+.slide.cover .summary { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.slide.cover .pill { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

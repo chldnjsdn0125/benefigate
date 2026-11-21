@@ -2,15 +2,15 @@
   "id": "gov24_999000000004",
   "name": "배우자 출산휴가 급여",
   "agency": "고용노동부",
-  "summary": "우선지원대상기업 소속 근로자의 배우자 출산휴가 기간에 대해 급여 지원",
+  "summary": "우선지원대상기업 근로자에게 배우자 출산휴가 급여를 지원해 드려요.",
   "tags": [
     "출산"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "배우자 출산휴가 / 근로자가 배우자의 출산을 이유로 휴가를 고지하는 경우 20일의 휴가 부여 / 배우자 출산휴가 급여",
-    "how_received": "가까운 관할 고용센터를 방문하거나 온라인(고용24 홈페이지: www.work.go.kr) 또는 우편으로 신청"
+    "amount": "배우자 출산휴가 급여 지원",
+    "how_received": "방문, 온라인, 우편 신청"
   },
   "conditions": [
     {
@@ -26,21 +26,21 @@
     },
     {
       "no": 2,
-      "label": "「남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률」 제18조의2에 따른 배우자 출산휴가를 받은 우선지원대상기…",
+      "label": "우선지원대상기업 소속 근로자",
       "kind": "manual",
       "source_text": "「남녀고용평등과 일ㆍ가정 양립 지원에 관한 법률」 제18조의2에 따른 배우자 출산휴가를 받은 우선지원대상기업 소속 근로자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "휴가가 끝난 날 이전에 고용보험 피보험 단위기간이 합산하여 180일 이상",
+      "label": "고용보험 피보험 단위기간 180일 이상",
       "kind": "manual",
       "source_text": "휴가가 끝난 날 이전에 고용보험 피보험 단위기간이 합산하여 180일 이상",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 4,
-      "label": "휴가가 끝난 날 이후 12개월 이내에 신청",
+      "label": "휴가 종료 후 12개월 이내 신청",
       "kind": "manual",
       "source_text": "휴가가 끝난 날 이후 12개월 이내에 신청",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -66,13 +66,15 @@
     }
   ],
   "steps": [
-    "가까운 관할 고용센터를 방문하거나 온라인(고용24 홈페이지: www.work.go.kr) 또는 우편으로 신청"
+    "고용센터 방문 또는 고용24 홈페이지 접속하기",
+    "신청서와 구비서류 작성하기",
+    "온라인, 방문, 우편 중 선택해 신청하기"
   ],
   "apply_url": "http://www.work24.go.kr",
   "apply_site": "고용노동부 각 지역 관할 고용센터",
   "period": {
     "type": "always",
-    "note": "휴가가 끝난 날 이후 12개월 이내에 신청",
+    "note": "휴가 종료 후 12개월 이내",
     "sample": false
   },
   "alternatives": [],
@@ -81,5 +83,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999019&bnefType=all&svcId=999000000004"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

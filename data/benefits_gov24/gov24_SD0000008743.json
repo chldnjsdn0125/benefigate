@@ -2,34 +2,34 @@
   "id": "gov24_SD0000008743",
   "name": "재난적 의료비 지원 사업",
   "agency": "보건복지부",
-  "summary": "중위소득 100% 이하 가구를 중심으로 5천만원 내에서 본인부담 의료비 80~50% 지원",
+  "summary": "경제적으로 부담되는 의료비를 소득에 따라 최대 5천만 원까지 지원해 드려요.",
   "tags": [
     "건강"
   ],
   "recipient": {
     "who": "본인",
-    "payment": "서비스(의료)||의료지원",
-    "amount": "(지원항목) 비급여 및 본인부담상한제를 적용 받지 않는 급여 / (지원비율) 소득에 따라 의료비 본인부담금의 80~50% 지원 / ▴기초수급자·차상위 : 80%, ▴기준 중위소득 50% 이하 : 70%, ▴기준 중위소득 50～100% : 60%, ▴기준 중위소득 100～200% : 50%",
-    "how_received": "방문(퇴원 후 180일 이내 신청)"
+    "payment": "서비스(의료) · 의료지원",
+    "amount": "본인부담금 80~50% 지원 (최대 5천만 원 한도)",
+    "how_received": "국민건강보험공단 지사 방문 신청"
   },
   "conditions": [
     {
       "no": 1,
-      "label": "소득, 재산, 의료비 기준 모두 충족 필요",
+      "label": "소득 재산 의료비 기준 모두 충족 필요",
       "kind": "manual",
       "source_text": "소득, 재산, 의료비 기준 모두 충족 필요",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 2,
-      "label": "(소득기준) 기준중위소득 100% 이하",
+      "label": "기준중위소득 100퍼센트 이하",
       "kind": "manual",
       "source_text": "(소득기준) 기준중위소득 100% 이하",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "개별심사를 통해 최대 기준중위소득 200%까지 선정 가능",
+      "label": "개별심사로 최대 기준중위소득 200퍼센트까지 선정",
       "kind": "manual",
       "source_text": "개별심사를 통해 최대 기준중위소득 200%까지 선정 가능",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -43,13 +43,15 @@
     }
   ],
   "steps": [
-    "방문(퇴원 후 180일 이내 신청)"
+    "퇴원 후 180일 이내에 국민건강보험공단 지사에 방문해요.",
+    "구비서류를 제출하여 신청해요.",
+    "심사를 거쳐 지원금을 받아요."
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=729189&bnefType=all&svcId=SD0000008743",
   "apply_site": "국민건강보험공단",
   "period": {
     "type": "always",
-    "note": "접수기관 별 상이",
+    "note": "접수기관별 일정 확인",
     "sample": false
   },
   "alternatives": [],
@@ -58,5 +60,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=729189&bnefType=all&svcId=SD0000008743"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

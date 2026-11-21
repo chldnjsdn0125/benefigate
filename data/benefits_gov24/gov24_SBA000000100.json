@@ -2,15 +2,15 @@
   "id": "gov24_SBA000000100",
   "name": "자활근로(기초, 차상위)",
   "agency": "보건복지부",
-  "summary": "수급자 및 저소득층 참여자에게 자활근로 일자리 제공, 인건비 지급 등",
+  "summary": "일할 능력이 있는 저소득층과 수급자에게 자활근로 일자리와 인건비를 지원해요.",
   "tags": [
     "취업"
   ],
   "recipient": {
     "who": "본인",
     "payment": "서비스(일자리)",
-    "amount": "\"근로능력 정도에 따라 유형별 자활사업단에 참여하도록 직접 일자리 지원 / 시장진입형: 1일 8시간, 주 5일, 66,080원/일 / 사회서비스형: 1일 8시간, 주 5일, 57,840원/일",
-    "how_received": "읍면동 주민센터 또는 시 · 군 · 구청에 방문하여 신청"
+    "amount": "시장진입형 하루 66080원 (사회서비스형 하루 57840원 지원)",
+    "how_received": "자활사업단에 참여해 인건비를 지급받아요"
   },
   "conditions": [
     {
@@ -70,13 +70,14 @@
     }
   ],
   "steps": [
-    "읍면동 주민센터 또는 시 · 군 · 구청에 방문하여 신청"
+    "읍면동 주민센터나 시군구청에 방문해요",
+    "상담 후 자활근로 참여를 신청해요"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=167950&bnefType=all&svcId=SBA000000100",
   "apply_site": "주민센터",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -85,5 +86,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=167950&bnefType=all&svcId=SBA000000100"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

@@ -2,7 +2,7 @@
   "id": "gov24_626000000113",
   "name": "청년 임차보증금 대출 및 대출이자 지원(머물자리론)",
   "agency": "부산광역시",
-  "summary": "청년에게 임차보증금 대출이자 지원",
+  "summary": "부산 거주 청년에게 임차보증금 대출과 이자를 지원해 드려요.",
   "tags": [
     "주거",
     "지자체"
@@ -10,8 +10,8 @@
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "임차보증금 최대 1억원 대출 및 소득별 이자 차등 지원 / 연소득 4천5백만원 이하 2.5% 지원 (본인부담 1.0%) / 연소득 4천5백만원 초과 2% 지원 (본인부담 1.5%)",
-    "how_received": "온라인 신청"
+    "amount": "최대 1억원 대출 및 이자 지원 (소득별 2퍼센트에서 2.5퍼센트 지원)",
+    "how_received": "부산청년플랫폼에서 온라인 신청"
   },
   "conditions": [
     {
@@ -39,21 +39,21 @@
     },
     {
       "no": 3,
-      "label": "(신청대상자) 신청일 기준 부산광역시에 주민등록이 되어 있는 자(배우자 포함)",
+      "label": "신청일 기준 부산광역시 주민등록",
       "kind": "manual",
       "source_text": "(신청대상자) 신청일 기준 부산광역시에 주민등록이 되어 있는 자(배우자 포함)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 4,
-      "label": "(신청대상자) 신청일 기준 만19세~39세 무주택(배우자 포함) 세대주",
+      "label": "만 19세에서 39세 무주택 세대주",
       "kind": "manual",
       "source_text": "(신청대상자) 신청일 기준 만19세~39세 무주택(배우자 포함) 세대주",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 5,
-      "label": "(신청대상자) 연소득 본인 6천만원 이하, 부부합산 1억원 이하(신혼부부 제외)",
+      "label": "본인 6천만원 또는 부부합산 1억원 이하",
       "kind": "manual",
       "source_text": "(신청대상자) 연소득 본인 6천만원 이하, 부부합산 1억원 이하(신혼부부 제외)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -79,14 +79,15 @@
     }
   ],
   "steps": [
-    "온라인 신청",
-    "부산청년플랫폼 : https://young.busan.go.kr (신청서류 파일업로드)"
+    "부산청년플랫폼에 접속해요",
+    "신청서를 작성하고 서류를 올려요",
+    "심사 후 대출과 이자를 지원받아요"
   ],
   "apply_url": "https://young.busan.go.kr",
   "apply_site": "정부24",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -95,5 +96,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1001801&bnefType=all&svcId=626000000113"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

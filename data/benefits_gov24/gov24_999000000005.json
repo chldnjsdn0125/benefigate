@@ -2,15 +2,15 @@
   "id": "gov24_999000000005",
   "name": "상병급여",
   "agency": "고용노동부",
-  "summary": "구직급여 수급자 중 질병, 부상, 출산으로 구직활동이 불가능한 경우 지급",
+  "summary": "구직급여 수급 중 질병이나 부상, 출산으로 취업이 어려울 때 급여를 드려요.",
   "tags": [
     "취업"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "구직급여 수급 중 발생한 질병, 부상, 출산으로 취업이 불가능하여 실업인정을 받지 못한 날에 지급",
-    "how_received": "관할 고용센터를 방문 신청"
+    "amount": "구직급여일액 상당액 (취업 불가능한 일수에 대해 지급)",
+    "how_received": "관할 고용센터 방문 신청"
   },
   "conditions": [
     {
@@ -26,7 +26,7 @@
     },
     {
       "no": 2,
-      "label": "실업신고를 한 이후 발생한 질병, 부상, 출산으로 취업이 불가능하여 실업의 인정을 받지 못한 수급자격자",
+      "label": "실업신고 후 발생한 질병 등으로 취업이 불가능한 수급자격자",
       "kind": "manual",
       "source_text": "실업신고를 한 이후 발생한 질병, 부상, 출산으로 취업이 불가능하여 실업의 인정을 받지 못한 수급자격자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -40,13 +40,14 @@
     }
   ],
   "steps": [
-    "관할 고용센터를 방문 신청"
+    "관할 고용센터 방문하기",
+    "상병급여 신청서 제출하기"
   ],
   "apply_url": "http://www.work24.go.kr/",
   "apply_site": "고용노동부 각 지역 관할 고용센터",
   "period": {
     "type": "always",
-    "note": "상병이 치유된 이후 14일 이내 신청 가능",
+    "note": "상병 치유 후 14일 이내",
     "sample": false
   },
   "alternatives": [],
@@ -55,5 +56,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999024&bnefType=all&svcId=999000000005"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

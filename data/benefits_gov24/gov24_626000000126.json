@@ -2,7 +2,7 @@
   "id": "gov24_626000000126",
   "name": "청년 사회진입 활동비 지원 (청년 디딤돌 카드+)",
   "agency": "부산광역시",
-  "summary": "18~39세 청년에게 사회진입활동비 지원",
+  "summary": "부산 미취업 청년의 사회진입을 돕기 위해 활동비를 지원해드려요.",
   "tags": [
     "현금",
     "지자체"
@@ -10,8 +10,8 @@
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "사회진입활동비 최대 180만원 지원(월 30만원×6개월)",
-    "how_received": "온라인 신청 : http://youthdidimdol.kr/"
+    "amount": "월 최대 30만원 (6개월간 총 180만원 지원)",
+    "how_received": "온라인 사이트에서 신청해요"
   },
   "conditions": [
     {
@@ -39,7 +39,7 @@
     },
     {
       "no": 3,
-      "label": "18세~39세 부산 청년으로 기준중위소득 150% 이하인 미취업자",
+      "label": "18세~39세 부산 미취업 청년 및 중위소득 150% 이하",
       "kind": "manual",
       "source_text": "18세~39세 부산 청년으로 기준중위소득 150% 이하인 미취업자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -53,7 +53,9 @@
     }
   ],
   "steps": [
-    "온라인 신청 : http://youthdidimdol.kr/"
+    "부산청년 디딤돌 카드 누리집 접속",
+    "회원가입 후 신청서 작성 및 제출",
+    "선정 결과 확인 및 카드 발급"
   ],
   "apply_url": "http://youthdidimdol.kr/",
   "apply_site": "정부24",
@@ -70,5 +72,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1003246&bnefType=all&svcId=626000000126"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

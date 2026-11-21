@@ -2,15 +2,15 @@
   "id": "gov24_B55400900001",
   "name": "대‧중소기업 상생일자리 프로그램",
   "agency": "중소벤처기업진흥공단",
-  "summary": "청년구직자 직무교육 및 대기업 협력사에 취업연계",
+  "summary": "대기업 인프라로 직무 교육을 받고 협력사에 취업하도록 도와드려요.",
   "tags": [
     "취업"
   ],
   "recipient": {
     "who": "본인",
     "payment": "서비스(일자리)",
-    "amount": "대기업 교육 인프라를 활용하여 청년 구직자에게 직무교육을 실시하고, 대기업(중견기업) 협력사에 취업연계 / 교육과정 개발 및 운영비, 교육생 훈련수당(주당 10만원)",
-    "how_received": "온라인 신청"
+    "amount": "주당 10만원 훈련수당",
+    "how_received": "일자리매칭 플랫폼에서 온라인 신청"
   },
   "conditions": [
     {
@@ -35,14 +35,14 @@
   "input_fields": [],
   "documents": [],
   "steps": [
-    "온라인 신청",
-    "일자리매칭 플랫폼 : job.kosmes.or.kr에서 신청"
+    "일자리매칭 플랫폼에 접속해요",
+    "온라인으로 교육 및 취업을 신청해요"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002003&bnefType=all&svcId=B55400900001",
   "apply_site": "정부24",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -51,5 +51,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002003&bnefType=all&svcId=B55400900001"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

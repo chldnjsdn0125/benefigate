@@ -2,20 +2,20 @@
   "id": "gov24_161300000001",
   "name": "공유형모기지 융자",
   "agency": "국토교통부",
-  "summary": "생애최초,5년이상 무주택세대주에게 수익공유형, 손익공유형에 따라 차등지원",
+  "summary": "무주택 세대주에게 수익과 손익을 공유하는 주택 대출을 지원해 드려요.",
   "tags": [
     "주거"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현금(융자)",
-    "amount": "대상주택 / 수도권, 지방광역시, 세종시, 인구50만이상 중도시 전용면적85㎡이하, 주택가격 6억원 이하인 공동주택 / 지원한도",
-    "how_received": "수탁은행(우리, 국민, 신한) 방문 신청"
+    "amount": "주택 구입 자금 융자 (수도권 등 85제곱미터 이하)",
+    "how_received": "수탁은행 방문 신청"
   },
   "conditions": [
     {
       "no": 1,
-      "label": "부부합산연소득 6천만원이하(생애최초 7천만원 이하)",
+      "label": "부부합산 연소득 6천만원 이하",
       "kind": "manual",
       "source_text": "부부합산연소득 6천만원이하(생애최초 7천만원 이하)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -45,13 +45,14 @@
     }
   ],
   "steps": [
-    "수탁은행(우리, 국민, 신한) 방문 신청"
+    "수탁은행 방문 일정을 확인해요.",
+    "우리 국민 신한은행에 방문해 신청해요."
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=739256&bnefType=all&svcId=161300000001",
   "apply_site": "국토교통부주택도시보증공사주택도시기금 수탁은행",
   "period": {
     "type": "always",
-    "note": "접수기관 별 상이",
+    "note": "접수기관별 일정 확인",
     "sample": false
   },
   "alternatives": [],
@@ -60,5 +61,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=739256&bnefType=all&svcId=161300000001"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

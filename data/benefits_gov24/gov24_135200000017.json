@@ -2,15 +2,15 @@
   "id": "gov24_135200000017",
   "name": "장애인·노인 보조기기 맞춤형 서비스 (지역 보조기기센터)",
   "agency": "보건복지부",
-  "summary": "장애인·노인 등을 대상으로 보조기기 서비스 제공",
+  "summary": "장애인과 노인을 위해 보조기기 상담과 정보 제공 서비스를 해드려요.",
   "tags": [
     "건강"
   ],
   "recipient": {
     "who": "본인",
-    "payment": "기타(상담)||상담/법률지원",
-    "amount": "본 서비스는 현금, 현물을 제공하지 않으며, 상담 등 서비스를 제공합니다. / 보조기기 전화 상담(전국 콜센터 1670-5529) / 보조기기 상담 및 정보제공 등",
-    "how_received": "전국보조기기센터에 방문하거나 온라인, 전화로 신청"
+    "payment": "기타(상담) · 상담/법률지원",
+    "amount": "보조기기 상담 및 정보 제공",
+    "how_received": "전국보조기기센터 방문, 온라인, 전화 신청"
   },
   "conditions": [
     {
@@ -43,16 +43,15 @@
     }
   ],
   "steps": [
-    "전국보조기기센터에 방문하거나 온라인, 전화로 신청",
-    "대표번호: 1670-5529",
-    "홈페이지: www.knat.go.kr",
-    "이용시간: 월~금 09:00~17:00 (법정 공휴일 휴무)"
+    "전국보조기기센터에 방문하거나 온라인, 전화로 신청해요.",
+    "대표번호로 문의해요.",
+    "상담 및 서비스를 이용해요."
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=172402&bnefType=all&svcId=135200000017",
   "apply_site": "중앙 및 지역보조기기센터",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -61,5 +60,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=172402&bnefType=all&svcId=135200000017"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

@@ -2,15 +2,15 @@
   "id": "gov24_999000000023",
   "name": "영구임대주택공급",
   "agency": "국토교통부",
-  "summary": "일정요건의 무주택세대구성원에게 시세의 30% 수준으로 영구임대주택 공급",
+  "summary": "집이 없는 분들에게 주변 시세의 30프로 수준으로 저렴한 영구임대주택을 제공해요.",
   "tags": [
     "주거"
   ],
   "recipient": {
     "who": "본인",
     "payment": "기타",
-    "amount": "시세의 30% 수준의 저렴한 임대료의 영구임대주택 공급",
-    "how_received": "방문, 인터넷"
+    "amount": "시세 30프로 수준 임대료",
+    "how_received": "방문 또는 인터넷 신청"
   },
   "conditions": [
     {
@@ -32,14 +32,14 @@
     },
     {
       "no": 3,
-      "label": "국민기초생활보장법상의 생계급여수급자 또는 의료급여수급자",
+      "label": "생계급여 또는 의료급여 수급자",
       "kind": "manual",
       "source_text": "국민기초생활보장법상의 생계급여수급자 또는 의료급여수급자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 4,
-      "label": "유공자 또는 그 유족(참전유공자 유족 제외) 등으로서 수급자 선정기준의 소득인정액 이하이고 영구임대 자산요…",
+      "label": "유공자 또는 유족 중 소득 및 자산요건 충족자",
       "kind": "manual",
       "source_text": "유공자 또는 그 유족(참전유공자 유족 제외) 등으로서 수급자 선정기준의 소득인정액 이하이고 영구임대 자산요건을 충족하는 자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -65,13 +65,14 @@
     }
   ],
   "steps": [
-    "방문, 인터넷"
+    "접수기관별 모집 일정을 확인해요",
+    "방문 또는 인터넷으로 신청해요"
   ],
   "apply_url": "http://myhome.go.kr",
   "apply_site": "한국토지주택공사, 지자체(지방공사) 등",
   "period": {
     "type": "always",
-    "note": "접수기관 별 상이",
+    "note": "접수기관별로 다름",
     "sample": false
   },
   "alternatives": [],
@@ -80,5 +81,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=573411&bnefType=all&svcId=999000000023"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

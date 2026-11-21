@@ -2,15 +2,15 @@
   "id": "gov24_B55201500004",
   "name": "실업크레딧 지원",
   "agency": "보건복지부",
-  "summary": "구직급여 수급자가 실직기간에도 국민연금 보험료 납부를 희망할 경우 보험료의 75%를 지원",
+  "summary": "실직 기간에도 국민연금 보험료의 75퍼센트를 국가에서 지원해 드려요.",
   "tags": [
     "취업"
   ],
   "recipient": {
     "who": "본인",
     "payment": "기타",
-    "amount": "인정소득은 실직 전 3개월간 평균소득의 50%(최대70만원)로, 지원기간은 구직급여 수급기간으로하되 실업-재취업 반복시 지속수급이 가능하며 생애 최대 12개월까지 지원 받을 수 있음 / 월보험료의 25%를 본인이 부담하는 경우에 한해 연금보험료의 75%를 지원하여 가입기간을 추가 산입 받을 수 있음",
-    "how_received": "실업급여 신청 또는 수급자격 인정시에는 각 지방 고용센터에서 가능하며 그외에는 국민연금 각 지사(방문,우편,팩스 등)"
+    "amount": "국민연금 보험료 75% 지원 (생애 최대 12개월까지 지원)",
+    "how_received": "고용센터 또는 국민연금 지사에서 신청"
   },
   "conditions": [
     {
@@ -26,7 +26,7 @@
     },
     {
       "no": 2,
-      "label": "실업크레딧 신청자 중 본인부담 연금보험료를 납부한 자",
+      "label": "본인부담 연금보험료 납부한 자",
       "kind": "manual",
       "source_text": "실업크레딧 신청자 중 본인부담 연금보험료를 납부한 자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -44,13 +44,14 @@
     }
   ],
   "steps": [
-    "실업급여 신청 또는 수급자격 인정시에는 각 지방 고용센터에서 가능하며 그외에는 국민연금 각 지사(방문,우편,팩스 등)"
+    "실업급여 신청 또는 수급자격 인정 시 고용센터에 방문해요.",
+    "국민연금 각 지사에 방문, 우편, 팩스로 신청해요."
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999145&bnefType=all&svcId=B55201500004",
   "apply_site": "고용노동부 각 지역 관할 고용센터 및 고객상담센터, 국민연금공단 지사",
   "period": {
     "type": "always",
-    "note": "구직급여종료일이 속하는 달의 다음달 15일 이내 신청 가능",
+    "note": "구직급여 종료일 다음달 15일 이내",
     "sample": false
   },
   "alternatives": [],
@@ -59,5 +60,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999145&bnefType=all&svcId=B55201500004"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

@@ -2,15 +2,15 @@
   "id": "gov24_WII000000310",
   "name": "노후준비서비스제공",
   "agency": "보건복지부",
-  "summary": "국민을 대상으로 재무·건강·여가·대인관계 등 종합적인 노후준비 진단·상담 등 서비스 제공",
+  "summary": "재무와 건강 등 종합적인 노후준비 진단과 상담 서비스를 지원해 드려요.",
   "tags": [
     "교육"
   ],
   "recipient": {
     "who": "본인",
     "payment": "기타(교육)",
-    "amount": "노후준비에 필요한 재무,건강,여가,대인관계 등의 분야에 대한 종합적인 노후준비 진단, 상담, 교육, 관계기관 연계, 사후관리 서비스 제공",
-    "how_received": "◯ 유선 신청 : 국번없이 1355"
+    "amount": "종합 노후준비 진단 및 상담",
+    "how_received": "유선, 방문, 온라인으로 신청하여 서비스 받기"
   },
   "conditions": [
     {
@@ -27,15 +27,15 @@
   "input_fields": [],
   "documents": [],
   "steps": [
-    "◯ 유선 신청 : 국번없이 1355",
-    "◯ 방문 신청 : 가까운 국민연금공단 거점지사 또는 지자체 노후준비지원센터",
-    "◯ 온라인 신청 : 중앙노후준비지원센터 누리집(https://csa.nps.or.kr)"
+    "국번없이 1355로 전화하거나 누리집에 접속해요.",
+    "가까운 국민연금공단 지사나 센터에 방문해요.",
+    "노후준비 진단과 상담 서비스를 받아요."
   ],
   "apply_url": "https://csa.nps.or.kr",
   "apply_site": "국민연금공단 거점지사 또는 지자체 노후준비지원센터",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -44,5 +44,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999132&bnefType=all&svcId=WII000000310"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

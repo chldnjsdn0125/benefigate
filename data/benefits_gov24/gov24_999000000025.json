@@ -2,15 +2,15 @@
   "id": "gov24_999000000025",
   "name": "주거안정 월세대출",
   "agency": "국토교통부",
-  "summary": "일반형 및 우대형 저소득 임차가구를 대상으로 연 960만원 한도로 월세대출 지원",
+  "summary": "저소득 임차가구의 주거 안정을 위해 저금리로 월세대출을 지원해드려요.",
   "tags": [
     "주거"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현금(융자)",
-    "amount": "주거 안정을 위한 월세 대출을 지원 / 대출한도 : 960만원(월40만원) / 대출금리 : (일반형) 1.8%, (우대형) 1.3%",
-    "how_received": "기금e든든 웹사이트 신청 또는 수탁은행(우리, 국민, 기업, 농협, 신한) 방문 신청"
+    "amount": "연 최대 960만원 (월 최대 40만원, 금리 1.3~1.8%)",
+    "how_received": "기금e든든 웹사이트 또는 수탁은행 방문 신청"
   },
   "conditions": [
     {
@@ -25,14 +25,14 @@
     },
     {
       "no": 2,
-      "label": "우대형의 경우 사회취약계층 수급자 중 무주택(세대원포함) 세대주인 자에게 지원",
+      "label": "사회취약계층 수급자 중 무주택 세대주",
       "kind": "manual",
       "source_text": "우대형의 경우 사회취약계층 수급자 중 무주택(세대원포함) 세대주인 자에게 지원",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "일반형의 경우 부부합산소득 5천만원 이하인 자에게 지원",
+      "label": "부부합산소득 5천만원 이하인 자",
       "kind": "manual",
       "source_text": "일반형의 경우 부부합산소득 5천만원 이하인 자에게 지원",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -46,13 +46,14 @@
     }
   ],
   "steps": [
-    "기금e든든 웹사이트 신청 또는 수탁은행(우리, 국민, 기업, 농협, 신한) 방문 신청"
+    "기금e든든 웹사이트에 접속합니다.",
+    "수탁은행을 방문하거나 온라인으로 신청합니다."
   ],
   "apply_url": "https://enhuf.molit.go.kr",
   "apply_site": "국토교통부주택도시보증공사주택도시기금 수탁은행",
   "period": {
     "type": "always",
-    "note": "접수기관 별 상이",
+    "note": "접수기관별 상이",
     "sample": false
   },
   "alternatives": [],
@@ -61,5 +62,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999077&bnefType=all&svcId=999000000025"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

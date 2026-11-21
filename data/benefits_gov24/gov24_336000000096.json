@@ -2,34 +2,34 @@
   "id": "gov24_336000000096",
   "name": "주거급여 (맞춤형 급여)",
   "agency": "국토교통부",
-  "summary": "저소득층 대상으로 주거형태, 소득, 주거비 부담수준을 고려하여 임차료 지원",
+  "summary": "소득과 주거비 부담을 고려해 실제 임차료를 지원해 드려요.",
   "tags": [
     "주거"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "현금급여 / 타인의 주택 등에 거주하면서 임대차 계약 등을 체결하고 임차료를 지불하는 자에게 / 지역별 기준임대료를 상한으로 실제 임차료(월임차료+보증금 환산액) 지원",
-    "how_received": "읍면동 주민센터에 방문하거나 온라인으로 신청"
+    "amount": "지역별 기준임대료 상한 지원",
+    "how_received": "현금으로 지급해요"
   },
   "conditions": [
     {
       "no": 1,
-      "label": "(소득 인정액 기준) 가구 소득인정액이 기준 중위소득의 48% 이하인 가구",
+      "label": "가구 소득인정액 기준 중위소득 48% 이하",
       "kind": "manual",
       "source_text": "(소득 인정액 기준) 가구 소득인정액이 기준 중위소득의 48% 이하인 가구",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 2,
-      "label": "(소득 인정액 기준) ㆍ4인 가구 기준 : 3,117,474원 이하",
+      "label": "4인 가구 기준 3117474원 이하",
       "kind": "manual",
       "source_text": "(소득 인정액 기준) ㆍ4인 가구 기준 : 3,117,474원 이하",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "(소득 인정액 기준) 지원형태: 서비스(임차급여, 수선유지급여)",
+      "label": "지원형태 서비스 대상 가구",
       "kind": "manual",
       "source_text": "(소득 인정액 기준) 지원형태: 서비스(임차급여, 수선유지급여)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -65,7 +65,7 @@
   "apply_site": "주민센터",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -74,5 +74,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999076&bnefType=all&svcId=336000000096"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

@@ -2,20 +2,20 @@
   "id": "gov24_B55117700003",
   "name": "항공산업분야 취업지원 프로그램",
   "agency": "인천국제공항공사",
-  "summary": "항공산업분야의 다양한 취업지원 프로그램 운영",
+  "summary": "항공산업 분야의 다양한 취업 지원 프로그램을 운영해 취업을 도와드려요.",
   "tags": [
     "취업"
   ],
   "recipient": {
     "who": "본인",
     "payment": "서비스(일자리)",
-    "amount": "항공산업분야 다양한 취업지원 프로그램 운영 통한 활성화 / 항공산업 취업박람회, 취업 컨설팅(7개), 일지라 지원사업(4개) 등 다양한 프로그램 운영",
-    "how_received": "온라인 신청"
+    "amount": "취업 박람회 및 컨설팅 지원",
+    "how_received": "네이버 카페에서 온라인으로 예약해요"
   },
   "conditions": [
     {
       "no": 1,
-      "label": "항공산업 분야 구직자, 취업준비생(청년 및 중장년층 등)",
+      "label": "항공산업 분야 구직자 및 취업준비생",
       "kind": "manual",
       "source_text": "항공산업 분야 구직자, 취업준비생(청년 및 중장년층 등)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -24,14 +24,14 @@
   "input_fields": [],
   "documents": [],
   "steps": [
-    "온라인 신청",
-    "네이버카페 「항공일자리 취업지원센터」 홈페이지 : booking.naver.com/booking/13/bizes/488554에서 예약"
+    "네이버 예약 홈페이지에 접속해요.",
+    "원하는 취업 지원 프로그램을 선택해 예약해요."
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001120&bnefType=all&svcId=B55117700003",
   "apply_site": "정부24",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -40,5 +40,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2001120&bnefType=all&svcId=B55117700003"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

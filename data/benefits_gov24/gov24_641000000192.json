@@ -2,7 +2,7 @@
   "id": "gov24_641000000192",
   "name": "경기도 청년 노동자 통장",
   "agency": "경기도",
-  "summary": "경기도 청년 노동자 통장",
+  "summary": "경기도 청년 노동자가 매월 저축하면 만기 시 자산을 형성하도록 지원해요.",
   "tags": [
     "자산형성",
     "주거",
@@ -11,8 +11,8 @@
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "대상 : 도내 거주 기준중위소득 120%이하 가구, 19세~39세 청년노동자 / 내용 : 매월10만원 저축, 2년 만기시 580만원(지역화폐100만원포함) 지급",
-    "how_received": "청년노동자 통장 홈페이지 온라인신청(https://account.gfgf.kr)"
+    "amount": "580만원 지원 (2년 만기 시 지급 (지역화폐 포함))",
+    "how_received": "온라인 신청 후 지역화폐 등으로 지급"
   },
   "conditions": [
     {
@@ -49,7 +49,8 @@
   "input_fields": [],
   "documents": [],
   "steps": [
-    "청년노동자 통장 홈페이지 온라인신청(https://account.gfgf.kr)"
+    "청년노동자 통장 홈페이지에 접속해요",
+    "온라인으로 신청을 완료해요"
   ],
   "apply_url": "https://account.gfgf.kr",
   "apply_site": "정부24",
@@ -64,5 +65,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=810317&bnefType=all&svcId=641000000192"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

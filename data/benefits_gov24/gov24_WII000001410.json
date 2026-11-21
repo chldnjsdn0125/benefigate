@@ -2,34 +2,34 @@
   "id": "gov24_WII000001410",
   "name": "생계급여",
   "agency": "보건복지부",
-  "summary": "생활이 어려운 생계급여 수급자에게 현금 지원(가구별 소득 인정액에 따라 차등지원)",
+  "summary": "생활이 어려운 분들을 위해 가구별 소득에 따라 생계비를 현금으로 지원해 드려요.",
   "tags": [
     "현금"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "일반수급자 : 가구별 소득 인정액에 따라 급여액이 다름 / 생계급여액은 생계급여 선정 기준(급여기준)에서 가구의 소득 인정액을 차감한 금액 / 2026년 생계급여 선정 및 급여기준",
-    "how_received": "읍면동 주민센터에 방문하여 신청"
+    "amount": "가구별 소득에 따라 차등 지원 (소득 인정액을 차감한 금액)",
+    "how_received": "읍면동 주민센터 방문 신청"
   },
   "conditions": [
     {
       "no": 1,
-      "label": "가구의 소득 인정액이 생계급여 선정 기준 이하로서 생계급여 수급자로 결정된 수급자",
+      "label": "가구의 소득 인정액이 생계급여 선정 기준 이하인 수급자",
       "kind": "manual",
       "source_text": "가구의 소득 인정액이 생계급여 선정 기준 이하로서 생계급여 수급자로 결정된 수급자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 2,
-      "label": "단, 타 법령에 의하여 생계급여를 지원받는 아래 사례는 제외",
+      "label": "타 법령에 의해 생계급여를 지원받는 사례 제외",
       "kind": "manual",
       "source_text": "단, 타 법령에 의하여 생계급여를 지원받는 아래 사례는 제외",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "노숙인 자활시설 및 청소년쉼터 또는 한국법무보호공단 시설 거주자",
+      "label": "노숙인 자활시설 및 보호시설 거주자 제외",
       "kind": "manual",
       "source_text": "노숙인 자활시설 및 청소년쉼터 또는 한국법무보호공단 시설 거주자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -59,13 +59,14 @@
     }
   ],
   "steps": [
-    "읍면동 주민센터에 방문하여 신청"
+    "읍면동 주민센터에 방문해요",
+    "생계급여를 신청해요"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=575760&bnefType=all&svcId=WII000001410",
   "apply_site": "주민센터",
   "period": {
     "type": "always",
-    "note": "자세한 날짜는 읍면동 주민센터에 따라 다를 수 있음",
+    "note": "주민센터별 일정 확인",
     "sample": false
   },
   "alternatives": [],
@@ -74,5 +75,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=575760&bnefType=all&svcId=WII000001410"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

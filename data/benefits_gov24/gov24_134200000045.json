@@ -2,15 +2,15 @@
   "id": "gov24_134200000045",
   "name": "평생교육이용권 지원",
   "agency": "교육부",
-  "summary": "저소득층에게 평생교육시설 강좌를 수강할 수 있는 이용권 제공",
+  "summary": "저소득층이 평생교육시설에서 강좌를 수강할 수 있도록 이용권을 지원해요.",
   "tags": [
     "현금"
   ],
   "recipient": {
     "who": "본인",
     "payment": "이용권",
-    "amount": "1인당 연간 35만원 평생교육강좌 수강료 및 해당 강좌의 교재비에 사용가능한 이용권 지원",
-    "how_received": "국가-지자체별 평생교육이용권 홈페이지를 통해 신청"
+    "amount": "1인당 연간 35만원 (강좌 수강료 및 교재비로 사용)",
+    "how_received": "평생교육이용권 홈페이지에서 신청 후 사용"
   },
   "conditions": [
     {
@@ -25,21 +25,21 @@
     },
     {
       "no": 2,
-      "label": "｢국민기초생활 보장법｣ 제2조 제2호에 따른 수급자 및 같은 법 제10호에 따른 차상위계층",
+      "label": "기초생활수급자 및 차상위계층",
       "kind": "manual",
       "source_text": "｢국민기초생활 보장법｣ 제2조 제2호에 따른 수급자 및 같은 법 제10호에 따른 차상위계층",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "｢장애인복지법｣ 상 장애수당 수급자는 같은 법 시행령에 따라 국민기초생활 보장법상 수급자 또는 차상위계층에…",
+      "label": "장애수당 수급자",
       "kind": "manual",
       "source_text": "｢장애인복지법｣ 상 장애수당 수급자는 같은 법 시행령에 따라 국민기초생활 보장법상 수급자 또는 차상위계층에 포함",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 4,
-      "label": "｢장애인연금법｣ 제2조 제4호에 따른 연금수급자",
+      "label": "장애인연금 수급자",
       "kind": "manual",
       "source_text": "｢장애인연금법｣ 제2조 제4호에 따른 연금수급자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -61,14 +61,14 @@
     }
   ],
   "steps": [
-    "국가-지자체별 평생교육이용권 홈페이지를 통해 신청",
-    "모집규모에 따라 연장 또는 조기 마감될 가능성이 있음"
+    "평생교육이용권 홈페이지에 접속해요.",
+    "안내에 따라 이용권을 신청해요."
   ],
   "apply_url": "http://www.lllcard.kr",
   "apply_site": "정부24",
   "period": {
     "type": "always",
-    "note": "접수기관 별 상이",
+    "note": "접수기관별 상이",
     "sample": false
   },
   "alternatives": [],
@@ -77,5 +77,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762701&bnefType=all&svcId=134200000045"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

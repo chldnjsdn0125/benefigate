@@ -2,16 +2,16 @@
   "id": "gov24_B50000400011",
   "name": "고속도로 졸음쉼터 푸드트럭 창업 지원",
   "agency": "한국도로공사",
-  "summary": "취업 취약계층이 휴게시설 이용 창업시 임대료 및 수수료율 감면",
+  "summary": "취업 취약계층의 고속도로 졸음쉼터 푸드트럭 창업을 돕고 임대료를 깎아드려요.",
   "tags": [
     "취업",
     "창업"
   ],
   "recipient": {
     "who": "본인",
-    "payment": "서비스(일자리)||시설이용||현금(감면)",
-    "amount": "취업취약 계층이 휴게시설을 활용한 창업을 통해 자립할 수 있도록 지원 / 임대료 및 수수료율 감면",
-    "how_received": "E-mail(스캔본), 등기우편(원본), 방문신청"
+    "payment": "서비스(일자리) · 시설이용 · 현금(감면)",
+    "amount": "임대료 및 수수료율 감면 (취약계층 창업 지원)",
+    "how_received": "이메일, 등기우편, 방문 중 선택하여 신청해요"
   },
   "conditions": [
     {
@@ -27,14 +27,14 @@
     },
     {
       "no": 2,
-      "label": "만 20세~65세 대한민국 국민",
+      "label": "만 20세에서 65세 대한민국 국민",
       "kind": "manual",
       "source_text": "만 20세~65세 대한민국 국민",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "취약계층 가점부여(저소득층, 장애인, 여성가장, 북한이탈주민, 국가유공자, 보호종결청년, 경력단절여성)",
+      "label": "취약계층 가점부여",
       "kind": "manual",
       "source_text": "취약계층 가점부여(저소득층, 장애인, 여성가장, 북한이탈주민, 국가유공자, 보호종결청년, 경력단절여성)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -52,8 +52,8 @@
     }
   ],
   "steps": [
-    "E-mail(스캔본), 등기우편(원본), 방문신청",
-    "공사 홈페이지(https://www.ex.co.kr) 창업공고를 참고하여 기재된 해당 지역본부를 통하여 신청"
+    "공사 홈페이지에서 창업공고 확인하기",
+    "해당 지역본부로 신청서류 제출하기"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002152&bnefType=all&svcId=B50000400011",
   "apply_site": "정부24",
@@ -68,5 +68,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2002152&bnefType=all&svcId=B50000400011"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

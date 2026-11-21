@@ -266,7 +266,7 @@ def convert(svc: dict, cond: dict, detail: dict, today: str) -> dict:
         "agency": agency,
         "summary": (lines(svc.get("서비스목적요약") or detail.get("서비스목적"), 1, 120) or [svc.get("서비스명", "")])[0],
         "tags": tags_for(svc),
-        "recipient": {"who": "본인", "payment": svc.get("지원유형") or "지원",
+        "recipient": {"who": "본인", "payment": " · ".join(x for x in (svc.get("지원유형") or "지원").split("||") if x),
                       "amount": " / ".join(content) or "정부24 상세 안내 참고",
                       "how_received": (how or ["정부24 상세 안내 참고"])[0]},
         "conditions": conds,

@@ -2,15 +2,15 @@
   "id": "gov24_135200005003",
   "name": "긴급복지 생계지원",
   "agency": "보건복지부",
-  "summary": "식료품비, 의복비 등 생계유지에 필요한 비용 지원(최대 6개월)",
+  "summary": "위기상황에 처한 분들에게 식료품비와 생계유지 비용을 지원해 드려요.",
   "tags": [
     "현금"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "지원대상 : 위기상황에 처한 사람으로 소득기준 및 재산기준을 충족하는 사람 / 지원내용 : 식료품비, 의복비, 냉방비 등 생계유지에 필요한 비용 또는 현물 지원 / 지원방법 및 기준 : 가구구성원수에 따라 금전 지급",
-    "how_received": "시군구청, 읍면동 주민센터에 방문하거나 보건복지상담센터(129)에 전화로 신청"
+    "amount": "생계유지 비용 및 현물 지원 (가구원수에 따라 다르게 지급)",
+    "how_received": "시군구청 및 읍면동 주민센터 방문 또는 전화 신청"
   },
   "conditions": [
     {
@@ -55,13 +55,15 @@
     }
   ],
   "steps": [
-    "시군구청, 읍면동 주민센터에 방문하거나 보건복지상담센터(129)에 전화로 신청"
+    "주민센터 방문 또는 전화로 신청해요",
+    "소득 및 재산 기준을 심사해요",
+    "기준 충족 시 생계 비용을 받아요"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=900010&bnefType=all&svcId=135200005003",
   "apply_site": "시·군·구청",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -70,5 +72,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=900010&bnefType=all&svcId=135200005003"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

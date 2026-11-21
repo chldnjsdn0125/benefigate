@@ -2,27 +2,27 @@
   "id": "gov24_135200000115",
   "name": "인플루엔자 국가예방접종 지원",
   "agency": "질병관리청",
-  "summary": "어린이, 임신부, 어르신 등 대상으로 인플루엔자 3가백신 1회 예방접종 지원",
+  "summary": "어린이, 임신부, 어르신에게 인플루엔자 예방접종을 무료로 지원해 드려요.",
   "tags": [
     "건강"
   ],
   "recipient": {
     "who": "본인",
-    "payment": "서비스(의료)||의료지원",
-    "amount": "(지원대상 - 생후 6개월~ 14세 어린이) 사업기간 : 2026. 9. 21.(월)~2027. 4. 30.(금) / 생후 6개월~9세 미만 어린이 중 인플루엔자 예방접종을 처음 접종 또는 2025.6.30까지 인플루엔자 백신을 총 1회만 접종한 어린이는 2회 접종 필요 / (지원대상 - 임신부) 사업기간 : 2026. 9. 21.(월)~2027. 4. 30.(금)",
-    "how_received": "주소지 보건소 또는 지정 위탁기관에 방문하여 신청"
+    "payment": "서비스(의료) · 의료지원",
+    "amount": "인플루엔자 백신 1회 무료 접종 (연령별 접종 횟수 다름)",
+    "how_received": "보건소 또는 지정 위탁기관 방문"
   },
   "conditions": [
     {
       "no": 1,
-      "label": "대상 아동 만 14세 이하 (보호자가 신청)",
+      "label": "대상 연령 0~14세",
       "kind": "manual",
       "source_text": "정부24 지원조건: 대상 연령 0~14세",
       "how_to_check": "자녀의 생년월일로 만 나이를 확인하세요."
     },
     {
       "no": 2,
-      "label": "접종대상 상세기준(출생년도)은 매년 보도자료, 인플루엔자 국가예방접종 지원사업 관리지침 등을 통해 사전 안…",
+      "label": "매년 발표되는 접종대상 상세기준 확인",
       "kind": "manual",
       "source_text": "접종대상 상세기준(출생년도)은 매년 보도자료, 인플루엔자 국가예방접종 지원사업 관리지침 등을 통해 사전 안내 및 홍보 실시",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -40,13 +40,15 @@
     }
   ],
   "steps": [
-    "주소지 보건소 또는 지정 위탁기관에 방문하여 신청"
+    "지원 대상자 및 기간 확인하기",
+    "주소지 보건소나 지정 위탁기관 방문하기",
+    "예방접종 받기"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=749131&bnefType=all&svcId=135200000115",
   "apply_site": "보건소",
   "period": {
     "type": "always",
-    "note": "접종 대상자 및 연령별 지원 기간 상이",
+    "note": "대상별 기간 상이",
     "sample": false
   },
   "alternatives": [],
@@ -55,5 +57,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=749131&bnefType=all&svcId=135200000115"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

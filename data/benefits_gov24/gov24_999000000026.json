@@ -2,15 +2,15 @@
   "id": "gov24_999000000026",
   "name": "행복주택 공급",
   "agency": "국토교통부",
-  "summary": "청년, 신혼부부 등 젊은 사회계층에게 저렴한 조건으로 직주근접의 공공임대주택 제공",
+  "summary": "청년과 신혼부부에게 시세보다 저렴한 공공임대주택을 제공해 드려요.",
   "tags": [
     "주거"
   ],
   "recipient": {
     "who": "본인",
     "payment": "기타",
-    "amount": "시중 시세의 60~80% 수준으로 공공임대주택공급",
-    "how_received": "방문, 인터넷"
+    "amount": "시중 시세 60~80% 수준 주택",
+    "how_received": "방문 또는 인터넷으로 신청해요"
   },
   "conditions": [
     {
@@ -26,21 +26,21 @@
     },
     {
       "no": 2,
-      "label": "미혼인 무주택자로서 다음 어느 하나에 해당하는 사람",
+      "label": "미혼인 무주택자 요건",
       "kind": "manual",
       "source_text": "미혼인 무주택자로서 다음 어느 하나에 해당하는 사람",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "대학에 재학 중이거나 다음 학기에 입학 또는 복학 예정인 사람",
+      "label": "대학 재학 또는 입학 예정",
       "kind": "manual",
       "source_text": "대학에 재학 중이거나 다음 학기에 입학 또는 복학 예정인 사람",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 4,
-      "label": "대학 또는 고등학교를 졸업 또는 중퇴한 날부터 2년 이하인 사람",
+      "label": "졸업 또는 중퇴 2년 이내",
       "kind": "manual",
       "source_text": "대학 또는 고등학교를 졸업 또는 중퇴한 날부터 2년 이하인 사람",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -70,13 +70,14 @@
     }
   ],
   "steps": [
-    "방문, 인터넷"
+    "입주자 모집 공고를 확인해요.",
+    "방문 또는 인터넷으로 신청해요."
   ],
   "apply_url": "http://myhome.go.kr",
   "apply_site": "한국토지주택공사: 1600-1004 / SH공사 홈페이지: 1600-3456 / 기타 행복주택 입주자 모집을 추진하는 각 지방자체단체 혹은 지방공사 / 국토교통부: 1599-0001",
   "period": {
     "type": "always",
-    "note": "접수기관 별 상이",
+    "note": "접수기관별 일정 확인",
     "sample": false
   },
   "alternatives": [],
@@ -85,5 +86,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999079&bnefType=all&svcId=999000000026"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

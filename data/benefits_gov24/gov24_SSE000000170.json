@@ -2,15 +2,15 @@
   "id": "gov24_SSE000000170",
   "name": "기초연금",
   "agency": "보건복지부",
-  "summary": "만 65세 이상 전체 노인인구 중 소득하위70%에 현금 지원",
+  "summary": "만 65세 이상 소득 하위 70% 어르신에게 기초연금을 드려요.",
   "tags": [
     "현금"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "단독가구 최고 349,700원(2026년) / 부부가구 최고 559,520원(2026년) / 국민연금 가입기간 및 급여액, 가구 유형, 소득 인정액 수준에 따라 감액될 수 있음",
-    "how_received": "읍면동 행정복지센터(주민센터), 국민연금공단지사 방문 또는 복지로 온라인 신청"
+    "amount": "단독가구 최고 349,700원 (국민연금 가입 등에 따라 감액 가능)",
+    "how_received": "읍면동 주민센터나 복지로에서 신청해요"
   },
   "conditions": [
     {
@@ -25,21 +25,14 @@
     },
     {
       "no": 2,
-      "label": "연령 요건 : 만 65세 이상",
-      "kind": "manual",
-      "source_text": "연령 요건 : 만 65세 이상",
-      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
-    },
-    {
-      "no": 3,
-      "label": "(소득 인정액 기준) 가구의 소득 인정액이 선정기준액 이하일 것",
+      "label": "소득 인정액이 선정기준액 이하",
       "kind": "manual",
       "source_text": "(소득 인정액 기준) 가구의 소득 인정액이 선정기준액 이하일 것",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
-      "no": 4,
-      "label": "(2026년도 선정기준액) 단독 가구 : 247만 원",
+      "no": 3,
+      "label": "단독 가구 선정기준액 247만 원",
       "kind": "manual",
       "source_text": "(2026년도 선정기준액) 단독 가구 : 247만 원",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -65,13 +58,14 @@
     }
   ],
   "steps": [
-    "읍면동 행정복지센터(주민센터), 국민연금공단지사 방문 또는 복지로 온라인 신청"
+    "주민센터 또는 복지로에 방문하여 신청해요",
+    "자격 심사를 거쳐 연금을 받아요"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=72548&bnefType=all&svcId=SSE000000170",
   "apply_site": "주민센터",
   "period": {
     "type": "always",
-    "note": "만 65세 생일이 속하는 달의 1개월 전부터 신청 가능",
+    "note": "만 65세 생일 1개월 전부터",
     "sample": false
   },
   "alternatives": [],
@@ -80,5 +74,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=72548&bnefType=all&svcId=SSE000000170"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

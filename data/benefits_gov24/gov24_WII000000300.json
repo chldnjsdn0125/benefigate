@@ -2,15 +2,15 @@
   "id": "gov24_WII000000300",
   "name": "노후긴급자금 대부지원",
   "agency": "보건복지부",
-  "summary": "만 60세이상 국민연금수급자에게 의료비, 배우자장제비, 전월세보증금 등 긴급자금 대출",
+  "summary": "만 60세 이상 국민연금 수급자에게 긴급생활자금을 대출해 드려요.",
   "tags": [
     "현금"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현금(융자)",
-    "amount": "만 60세 이상의 국민연금 수급자 / 전·월세보증금, 의료비(배우자 포함), 배우자 장제비, 재해복구비 용도의 긴급생활자금으로 본인의 연간 연금수령액의 2배(최대 1,000만원)이내로 실소요액 대부",
-    "how_received": "국민연금공단에 방문하여 신청"
+    "amount": "연간 연금액의 2배 (최대 1,000만원 한도)",
+    "how_received": "국민연금공단 방문하여 신청"
   },
   "conditions": [
     {
@@ -25,7 +25,7 @@
     },
     {
       "no": 2,
-      "label": "만 60세 이상의 국민연금 수급자 중 전·월세보증금, 의료비(배우자 포함), 배우자 장제비, 재해복구비를 …",
+      "label": "만 60세 이상 국민연금 수급자",
       "kind": "manual",
       "source_text": "만 60세 이상의 국민연금 수급자 중 전·월세보증금, 의료비(배우자 포함), 배우자 장제비, 재해복구비를 관련 서류를 근거로 실제 소요되는 비용에 한해 대부(연간 연금 수령액의 2배 이내에서 최대 1천만원까지 대부)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -55,13 +55,15 @@
     }
   ],
   "steps": [
-    "국민연금공단에 방문하여 신청"
+    "국민연금공단 방문하기",
+    "용도별 증빙 서류 제출하기",
+    "대부 신청서 작성하기"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=760851&bnefType=all&svcId=WII000000300",
   "apply_site": "국민연금공단 지사",
   "period": {
     "type": "always",
-    "note": "용도별 신청기한 - 전월세보조금 : (신규)임차개시일로부터 전후 3개월 이내, (갱신)갱신계약일로부터 3개월 / - 의료비 : 진료일로부터 6개월 이내 / - 배우자장제비 : 사망일로부터 3개월 이내 / - 재해복구비 : 재해발생일 또는 재난지역선포일로부터 6개월 이내",
+    "note": "용도별 신청기한 확인",
     "sample": false
   },
   "alternatives": [],
@@ -70,5 +72,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=760851&bnefType=all&svcId=WII000000300"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

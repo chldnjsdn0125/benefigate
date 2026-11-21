@@ -80,3 +80,4 @@ class Benefit(BaseModel):
     source_urls: list[str] = Field(default_factory=list, description="조건을 대조한 공식 출처 링크")
     checked_at: Optional[str] = Field(None, description="공식 출처와 대조한 날짜 (YYYY-MM-DD)")
     data_status: Literal["sample", "verified"] = "sample"
+    polished: bool = Field(False, description="자동 수집한 원문을 읽기 쉬운 문구로 다듬었는지 (tools/polish_benefits.py)")

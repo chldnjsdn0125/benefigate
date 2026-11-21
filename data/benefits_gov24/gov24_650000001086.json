@@ -2,7 +2,7 @@
   "id": "gov24_650000001086",
   "name": "제주 청년 이사비 지원",
   "agency": "제주특별자치도",
-  "summary": "'26.1.1이후 이사한 19~39세 무주택 청년에게 이사비 최대 40만원 지원",
+  "summary": "제주로 이사하거나 도내에서 이사한 무주택 청년에게 이사비를 지원해 드려요.",
   "tags": [
     "주거",
     "지자체"
@@ -10,8 +10,8 @@
   "recipient": {
     "who": "본인",
     "payment": "현금",
-    "amount": "실제 이사에 소요된 비용 최대 40만원 한도 내 실비 지원 / ❶ (이사비) 사다리차 이용비, 이사업체 포장비, 이사업체 운반비, 용달차량 임차비, 이사박스 구입비 / 택배비, 대중교통비, 택시비, 개인적인 차량 임차비, 개인 아르바이트 고용 용역비 등 제외",
-    "how_received": "정부24를 통한 신청접수"
+    "amount": "최대 40만원 (실제 이사 비용 실비 지원)",
+    "how_received": "정부24에서 온라인으로 신청해요"
   },
   "conditions": [
     {
@@ -39,21 +39,21 @@
     },
     {
       "no": 3,
-      "label": "(지원대상) 2026년 1월 1일 이후 제주특별자치도에 전입 또는 도내에서 이사 후 전입신고 완료한 19세…",
+      "label": "19세부터 39세 사이의 무주택 청년",
       "kind": "manual",
       "source_text": "(지원대상) 2026년 1월 1일 이후 제주특별자치도에 전입 또는 도내에서 이사 후 전입신고 완료한 19세~39세 청년",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 4,
-      "label": "외국인, 재외국민 등은 지원대상 아님",
+      "label": "외국인과 재외국민은 제외",
       "kind": "manual",
       "source_text": "외국인, 재외국민 등은 지원대상 아님",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 5,
-      "label": "(지원요건) (소득) 가구당 기준 중위소득 180% 이하",
+      "label": "가구당 기준 중위소득 180퍼센트 이하",
       "kind": "manual",
       "source_text": "(지원요건) (소득) 가구당 기준 중위소득 180% 이하",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -83,9 +83,8 @@
     }
   ],
   "steps": [
-    "정부24를 통한 신청접수",
-    "(신청기간) 2026. 10. 2. 09:00 ~ 11. 20. 18:00",
-    "방문 및 우편 등은 불가"
+    "정부24 사이트에 접속해요",
+    "신청 기간 내에 접수해요"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2115902&bnefType=all&svcId=650000001086",
   "apply_site": "정부24",
@@ -102,5 +101,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2115902&bnefType=all&svcId=650000001086"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

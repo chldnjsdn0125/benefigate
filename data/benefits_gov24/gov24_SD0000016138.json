@@ -2,34 +2,34 @@
   "id": "gov24_SD0000016138",
   "name": "지역사회서비스",
   "agency": "보건복지부",
-  "summary": "소득 및 연령기준 등에 따라 서비스별로 정부지원금을 차등지원",
+  "summary": "소득과 연령에 따라 지역사회서비스 이용을 위한 정부지원금을 차등 지원해 드려요.",
   "tags": [
     "건강"
   ],
   "recipient": {
     "who": "본인",
     "payment": "이용권",
-    "amount": "지원내용 : 서비스별 정부지원금 차등 지원 / 지원방법 : 매월 말일 바우처 지원금액 생성되어 서비스 제공 후 결제 / 지자체별 서비스 운영이 상이함으로 반드시 지자체(읍·면·동 및 시·군·구) 문의 바랍니다.",
-    "how_received": "주민등록상 거주지 읍·면·동 행정복지센터(주민센터)에 방문신청"
+    "amount": "서비스별 정부지원금 차등 지원 (소득기준 및 구간별 본인부담금 적용)",
+    "how_received": "매월 말일 바우처 생성 후 서비스 결제"
   },
   "conditions": [
     {
       "no": 1,
-      "label": "지원 대상 : 기준 중위소득 140% 이하(단, 지자체 및 서비스에 따라 상이)",
+      "label": "지원 대상 : 기준 중위소득 140% 이하",
       "kind": "manual",
       "source_text": "지원 대상 : 기준 중위소득 140% 이하(단, 지자체 및 서비스에 따라 상이)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 2,
-      "label": "소득 예외기준 : 아동･청소년 심리지원사업(기준 중위소득160%이하), 보완대체의사소통기기활용 중재서비스(…",
+      "label": "소득 예외기준 : 사업별 기준 상이",
       "kind": "manual",
       "source_text": "소득 예외기준 : 아동･청소년 심리지원사업(기준 중위소득160%이하), 보완대체의사소통기기활용 중재서비스(기준 중위소득 170%이하), 장애인보조기기렌탈･ 비만아동건강관리서비스(소득기준없음)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "시･도 또는 시･군･구에서 소득기준 및 소득구간별 본인 부담금 차등적용 가능",
+      "label": "시도 또는 시군구별 본인 부담금 차등 적용",
       "kind": "manual",
       "source_text": "시･도 또는 시･군･구에서 소득기준 및 소득구간별 본인 부담금 차등적용 가능",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -43,13 +43,15 @@
     }
   ],
   "steps": [
-    "주민등록상 거주지 읍·면·동 행정복지센터(주민센터)에 방문신청"
+    "거주지 읍면동 행정복지센터 방문",
+    "신청서 접수 및 대상자 확인",
+    "바우처 카드 발급 후 서비스 이용"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=75100&bnefType=all&svcId=SD0000016138",
   "apply_site": "주민센터",
   "period": {
     "type": "always",
-    "note": "접수기관 별 상이",
+    "note": "접수기관별로 일정 확인",
     "sample": false
   },
   "alternatives": [],
@@ -58,5 +60,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=75100&bnefType=all&svcId=SD0000016138"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

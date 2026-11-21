@@ -2,15 +2,15 @@
   "id": "gov24_135200005015",
   "name": "첫만남이용권 지원",
   "agency": "보건복지부",
-  "summary": "200만원 이상의 첫만남이용권 지급",
+  "summary": "태어난 아동의 보호자에게 첫만남이용권 포인트를 지원해 드려요.",
   "tags": [
     "출산"
   ],
   "recipient": {
     "who": "본인",
-    "payment": "이용권||현금",
-    "amount": "출생아로서 출생신고되어 정상적으로 주민등록번호를 부여받은 아동에게 200만원 이상의 첫만남이용권 지급 / '24년 1월 1일 이후 출생아는 첫째아 200만원, 둘째아 이상 300만원 지급",
-    "how_received": "방문, 온라인"
+    "payment": "이용권 · 현금",
+    "amount": "첫째 200만원, 둘째 이상 300만원 (2024년 1월 1일 이후 출생아 기준)",
+    "how_received": "바우처 포인트 형태로 지급해요."
   },
   "conditions": [
     {
@@ -26,14 +26,14 @@
     },
     {
       "no": 2,
-      "label": "출생아로서 출생신고되어 정상적으로 주민등록번호를 부여받은 아동(주민등록상 생년월일로부터 1년이 초과되지 않…",
+      "label": "출생신고를 마치고 주민등록번호를 부여받은 아동",
       "kind": "manual",
       "source_text": "출생아로서 출생신고되어 정상적으로 주민등록번호를 부여받은 아동(주민등록상 생년월일로부터 1년이 초과되지 않는 출생아)",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "2024년 1월 1일 이후 출생아는 주민등록상 생년월일로부터 2년내에 신청하여 사용 가능",
+      "label": "2024년 1월 1일 이후 출생아",
       "kind": "manual",
       "source_text": "2024년 1월 1일 이후 출생아는 주민등록상 생년월일로부터 2년내에 신청하여 사용 가능",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -47,13 +47,14 @@
     }
   ],
   "steps": [
-    "방문, 온라인"
+    "주민센터 방문 또는 온라인으로 신청해요.",
+    "자격 확인 후 첫만남이용권을 받아요."
   ],
   "apply_url": "http://www.bokjiro.go.kr",
   "apply_site": "정부24",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -62,5 +63,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805790&bnefType=all&svcId=135200005015"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }

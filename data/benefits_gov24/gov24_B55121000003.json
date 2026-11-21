@@ -2,34 +2,34 @@
   "id": "gov24_B55121000003",
   "name": "사회적 배려대상자 도시가스요금 경감",
   "agency": "한국가스공사",
-  "summary": "사회적 배려대상자 대상 도시가스요금 경감",
+  "summary": "사회적 배려대상자가 사용하는 도시가스 요금을 할인해 드려요.",
   "tags": [
     "현금"
   ],
   "recipient": {
     "who": "본인",
     "payment": "현금(감면)",
-    "amount": "사회적 배려대상자(장애인, 국가유공자, 독립유공자, 기초생활수급자, 차상위계층, 다자녀가구)가 사용하는 도시가스요금을 경감해주는 서비스입니다. / 지원대상 : 장애인, 국가유공자, 독립유공자, 기초생활수급자, 차상위계층, 다자녀가구 / 지원금액 : 동절기(12월~3월) 매월 18,000원 ~ 148,000원(단, 에너지바우처 대상자의 경우 월 최대 86,000원) 및 기타월(4~11월) 매월 2,470~9,900원 (지원자격에 따라 상이)",
-    "how_received": "방문신청"
+    "amount": "도시가스 요금 할인 (지원 자격과 시기에 따라 달라요)",
+    "how_received": "도시가스사 또는 행정복지센터 방문 및 온라인"
   },
   "conditions": [
     {
       "no": 1,
-      "label": "생계급여, 주거급여, 의료급여 또는 교육급여의 수급자",
+      "label": "생계 주거 의료 교육급여 수급자",
       "kind": "manual",
       "source_text": "생계급여, 주거급여, 의료급여 또는 교육급여의 수급자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 2,
-      "label": "(차상위계층) 장애의 정도가 심한 장애인",
+      "label": "차상위계층 심한 장애인",
       "kind": "manual",
       "source_text": "(차상위계층) 장애의 정도가 심한 장애인",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
     },
     {
       "no": 3,
-      "label": "(차상위계층) 1~3급 신체장해등급 판정을 받은 5.18민주화운동 관련자",
+      "label": "차상위계층 5.18민주화운동 관련자",
       "kind": "manual",
       "source_text": "(차상위계층) 1~3급 신체장해등급 판정을 받은 5.18민주화운동 관련자",
       "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
@@ -51,16 +51,15 @@
     }
   ],
   "steps": [
-    "방문신청",
-    "주민등록표 주소지의 도시가스사, 행정복지센터, 지방보훈청",
-    "온라인신청",
-    "정부24, 복지로"
+    "방문 또는 온라인으로 신청서를 제출해요",
+    "기관에서 자격 요건을 확인해요",
+    "도시가스 요금을 경감받아요"
   ],
   "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2110157&bnefType=all&svcId=B55121000003",
   "apply_site": "정부24",
   "period": {
     "type": "always",
-    "note": "상시신청",
+    "note": "상시 신청",
     "sample": false
   },
   "alternatives": [],
@@ -69,5 +68,6 @@
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2110157&bnefType=all&svcId=B55121000003"
   ],
   "checked_at": "2026-11-22",
-  "data_status": "sample"
+  "data_status": "sample",
+  "polished": true
 }
