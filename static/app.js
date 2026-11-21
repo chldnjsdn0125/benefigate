@@ -87,8 +87,7 @@ async function loadFeed() {
 
 function renderCats() {
   $("#cats").innerHTML = CATEGORIES.map((c) => {
-    const n = stories.filter((s) => inCat(s, c)).length;
-    return `<button class="cat${c === category ? " on" : ""}" data-cat="${c}">${c} ${n}</button>`;
+    return `<button class="cat${c === category ? " on" : ""}" data-cat="${c}">${c}</button>`;
   }).join("");
   $("#cats").querySelectorAll(".cat").forEach((b) => (b.onclick = () => { category = b.dataset.cat; renderCats(); go(0, 0); }));
 }
@@ -162,7 +161,7 @@ function render() {
     <div class="bars">${Array.from({ length: SLIDES }, (_, i) => `<span><i style="width:${i < sIdx ? 100 : 0}%"></i></span>`).join("")}</div>
     <div class="story-head">
       <span class="avatar story-av">${illust(s.tags[0], 22)}</span>
-      <div class="sh-text"><b>${esc(s.agency)}</b><small>${gIdx + 1} / ${list.length}${s.data_status === "sample" ? " · 샘플 데이터" : ""}</small></div>
+      <div class="sh-text"><b>${esc(s.agency)}</b></div>
       <button class="icon-btn pause" data-act="pause" aria-label="${userPaused ? "재생" : "일시정지"}">${userPaused
         ? '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>'
         : '<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor"/></svg>'}</button>
@@ -653,7 +652,7 @@ function renderDetail(id) {
   d.innerHTML = `
     <div class="d-head">
       <h2>${esc(b.name)}</h2>
-      <div class="agency"><span>${esc(b.agency)}</span>${b.data_status === "sample" ? '<span class="sample">샘플 데이터</span>' : ""}</div>
+      <div class="agency"><span>${esc(b.agency)}</span></div>
       <span class="spill ${b.overall}">${lineIcon(b.overall)}${esc(b.overall_text)}</span>
     </div>
     <div class="d-amount"><span class="d-label">지원 금액</span><strong>${esc(amountMain || "")}</strong>
