@@ -1,0 +1,52 @@
+{
+  "id": "gov24_171000000009",
+  "name": "의료급여 수급권자 우체국 실손 의료보험료 할인",
+  "agency": "과학기술정보통신부",
+  "summary": "의료급여 수급권자에게 우체국 실손의료보험납입료의 5% 할인",
+  "tags": [
+    "현금"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "의료지원||현금(보험)",
+    "amount": "우체국 실손의료보험 납입보험료의 5% 할인",
+    "how_received": "전국우체국에 방문"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "보험계약의 피보험자가 의료급여 수급권자인 경우",
+      "kind": "manual",
+      "source_text": "보험계약의 피보험자가 의료급여 수급권자인 경우",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "신규신청 : 피보험자가 의료급여증 또는 의료급여증명서 제출(의료 수급권자 확인 서류)",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "갱신신청 : 피보험자 의료급여 증명서 또는 의료급여 자격득실 확인서 제출",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "전국우체국에 방문"
+  ],
+  "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=747031&bnefType=all&svcId=171000000009",
+  "apply_site": "전국우체국 방문 신청",
+  "period": {
+    "type": "always",
+    "note": "보험계약기간 중(신청일 이전소급적용가능)",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 171000000009)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=747031&bnefType=all&svcId=171000000009"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

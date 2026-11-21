@@ -1,0 +1,88 @@
+{
+  "id": "gov24_135200000120",
+  "name": "아동수당",
+  "agency": "보건복지부",
+  "summary": "만 8세 미만 모든 아동에게 월 10만 원 현금 지원(최대 96개월)",
+  "tags": [
+    "육아"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "현금",
+    "amount": "신청일이 속하는 달부터 매달 25일에 대상 아동 1인당 10만원이 지급 / 25일이 토·일요일·공휴일인 경우 그 전일에 지급 / 수급을 받던 아동이 90일(출국일 포함) 이상 국외에 체류하는 경우 지급이 정지",
+    "how_received": "방문 신청 : 보호자 또는 대리인 아동의 주민등록상 주소지 또는 거주지 등 전국 읍면동 주민센터"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "대상 아동 만 7세 이하 (보호자가 신청)",
+      "kind": "manual",
+      "source_text": "정부24 지원조건: 대상 연령 0~7세",
+      "how_to_check": "자녀의 생년월일로 만 나이를 확인하세요."
+    },
+    {
+      "no": 2,
+      "label": "만 8세 미만 모든 아동에게 아동수당을 지급",
+      "kind": "manual",
+      "source_text": "만 8세 미만 모든 아동에게 아동수당을 지급",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "대한민국 국적을 보유한 아동",
+      "kind": "manual",
+      "source_text": "대한민국 국적을 보유한 아동",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "ㆍ 부모가 외국인이어도 아동이 한국 국적이면 요건 충족",
+      "kind": "manual",
+      "source_text": "ㆍ 부모가 외국인이어도 아동이 한국 국적이면 요건 충족",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "공통서류",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "아동수당 지급 신청서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "신청인의 신분증",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "대리신청인 구비서류",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "대리 신청 시 위임장, 대리인 신분증, 보호자 신분증(사본) 지참",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "방문 신청 : 보호자 또는 대리인 아동의 주민등록상 주소지 또는 거주지 등 전국 읍면동 주민센터",
+    "온라인 신청",
+    "복지로 온라인(http://www.bokjiro.go.kr) 또는 모바일 ‘복지로’ 앱으로 신청",
+    "정부24 온라인(http://www.gov.kr)으로 신청"
+  ],
+  "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=700023&bnefType=all&svcId=135200000120",
+  "apply_site": "주민센터",
+  "period": {
+    "type": "always",
+    "note": "상시신청",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 135200000120)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=700023&bnefType=all&svcId=135200000120"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

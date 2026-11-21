@@ -1,0 +1,66 @@
+{
+  "id": "gov24_135200005015",
+  "name": "첫만남이용권 지원",
+  "agency": "보건복지부",
+  "summary": "200만원 이상의 첫만남이용권 지급",
+  "tags": [
+    "출산"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "이용권||현금",
+    "amount": "출생아로서 출생신고되어 정상적으로 주민등록번호를 부여받은 아동에게 200만원 이상의 첫만남이용권 지급 / '24년 1월 1일 이후 출생아는 첫째아 200만원, 둘째아 이상 300만원 지급",
+    "how_received": "방문, 온라인"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18~44세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 18.0,
+      "max": 44.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~44",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "출생아로서 출생신고되어 정상적으로 주민등록번호를 부여받은 아동(주민등록상 생년월일로부터 1년이 초과되지 않…",
+      "kind": "manual",
+      "source_text": "출생아로서 출생신고되어 정상적으로 주민등록번호를 부여받은 아동(주민등록상 생년월일로부터 1년이 초과되지 않는 출생아)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "2024년 1월 1일 이후 출생아는 주민등록상 생년월일로부터 2년내에 신청하여 사용 가능",
+      "kind": "manual",
+      "source_text": "2024년 1월 1일 이후 출생아는 주민등록상 생년월일로부터 2년내에 신청하여 사용 가능",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "대리신청시 위임장, 보호자 신분증 사본 제출, 대리인 신분증",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "방문, 온라인"
+  ],
+  "apply_url": "http://www.bokjiro.go.kr",
+  "apply_site": "정부24",
+  "period": {
+    "type": "always",
+    "note": "상시신청",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 135200005015)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=805790&bnefType=all&svcId=135200005015"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

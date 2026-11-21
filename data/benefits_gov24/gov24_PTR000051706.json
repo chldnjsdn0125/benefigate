@@ -1,0 +1,69 @@
+{
+  "id": "gov24_PTR000051706",
+  "name": "오피스텔구입 자금융자",
+  "agency": "국토교통부",
+  "summary": "일정조건의 무주택세대주에게 오피스텔 구입비용에 대한 대출 지원",
+  "tags": [
+    "주거"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "현금(융자)",
+    "amount": "대출 금리 / 연 3.1%(정부고시 변동금리) / 소득수준",
+    "how_received": "기금e든든 웹사이트 신청 또는 수탁은행(우리, 국민, 기업, 농협, 신한) 방문 신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 30세 이상",
+      "kind": "numeric",
+      "field": "age",
+      "op": ">=",
+      "value": 30.0,
+      "source_text": "정부24 지원조건: 대상 연령 30~제한 없음",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "만 30세 미만의 세대주는 직계존속 중 1인 이상과 동일세대를 구성하고 주민등록표상 부양기간(합가일 기준)…",
+      "kind": "manual",
+      "source_text": "만 30세 미만의 세대주는 직계존속 중 1인 이상과 동일세대를 구성하고 주민등록표상 부양기간(합가일 기준)이 계속해서 6개월 이상인 분 또는 세대주로 인정되는 자로서 세대주(단, 만 30세 미만 단독세대주 제외)를 포함한 세대원 전원이 무주택이신 분",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "부부합산 총소득이란 차주 및 배우자(결혼 예정자 포함)의 근로소득(상여금 및 수당 포함) 및 사업소득",
+      "kind": "manual",
+      "source_text": "부부합산 총소득이란 차주 및 배우자(결혼 예정자 포함)의 근로소득(상여금 및 수당 포함) 및 사업소득",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "대출 신청 및 서류 제출",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "주택 매매 분양 계약서, 건물(토지) 등기사항 전부 증명서(구. 등기부등본), 주민등록등본 및 인감 증명서 외 기타 추가 서류",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "기금e든든 웹사이트 신청 또는 수탁은행(우리, 국민, 기업, 농협, 신한) 방문 신청"
+  ],
+  "apply_url": "https://enhuf.molit.go.kr",
+  "apply_site": "국토교통부주택도시보증공사주택도시기금 수탁은행",
+  "period": {
+    "type": "always",
+    "note": "접수기관 별 상이",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID PTR000051706)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999074&bnefType=all&svcId=PTR000051706"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

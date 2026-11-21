@@ -3,11 +3,12 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const VERDICT_ICON = { PASS: "✅", FAIL: "❌", CHECK_REQUIRED: "🟡", MISSING: "…" };
 const TAG_TONE = { 주거: "home", 자산형성: "save", 취업: "job", 창업: "job", 교육: "edu", 자격증: "edu",
-  교통: "life", 문화: "life", 건강: "life", 현금: "save" };
+  교통: "life", 문화: "life", 건강: "life", 현금: "save", 출산: "life", 육아: "life", 돌봄: "life" };
 const TAG_EMOJI = { 주거: "🏠", 자산형성: "💰", 취업: "💼", 창업: "🚀", 교육: "🎓", 자격증: "📝",
-  교통: "🚌", 문화: "🎭", 건강: "🌿", 현금: "💵" };
+  교통: "🚌", 문화: "🎭", 건강: "🌿", 현금: "💵", 출산: "👶", 육아: "🧸", 돌봄: "🤝" };
 // 분야 탭 → 혜택 태그
 const CAT_TAGS = { 주거: ["주거"], 자산형성: ["자산형성"], "취업·창업": ["취업", "창업"], "교육·자격증": ["교육", "자격증"],
+  "출산·육아": ["출산", "육아"], "돌봄·복지": ["돌봄"],
   "생활·문화": ["교통", "문화", "건강", "현금"] };
 const CATEGORIES = ["전체", ...Object.keys(CAT_TAGS), "♥ 저장"];
 

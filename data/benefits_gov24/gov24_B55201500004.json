@@ -1,0 +1,63 @@
+{
+  "id": "gov24_B55201500004",
+  "name": "실업크레딧 지원",
+  "agency": "보건복지부",
+  "summary": "구직급여 수급자가 실직기간에도 국민연금 보험료 납부를 희망할 경우 보험료의 75%를 지원",
+  "tags": [
+    "취업"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "기타",
+    "amount": "인정소득은 실직 전 3개월간 평균소득의 50%(최대70만원)로, 지원기간은 구직급여 수급기간으로하되 실업-재취업 반복시 지속수급이 가능하며 생애 최대 12개월까지 지원 받을 수 있음 / 월보험료의 25%를 본인이 부담하는 경우에 한해 연금보험료의 75%를 지원하여 가입기간을 추가 산입 받을 수 있음",
+    "how_received": "실업급여 신청 또는 수급자격 인정시에는 각 지방 고용센터에서 가능하며 그외에는 국민연금 각 지사(방문,우편,팩스 등)"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18~60세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 18.0,
+      "max": 60.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~60",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "실업크레딧 신청자 중 본인부담 연금보험료를 납부한 자",
+      "kind": "manual",
+      "source_text": "실업크레딧 신청자 중 본인부담 연금보험료를 납부한 자",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "공단접수 : 실업에 대한 가입기간 추가산입 신청서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "고용센터접수 : 수급자격인정신청서, 실업인정신청서",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "실업급여 신청 또는 수급자격 인정시에는 각 지방 고용센터에서 가능하며 그외에는 국민연금 각 지사(방문,우편,팩스 등)"
+  ],
+  "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999145&bnefType=all&svcId=B55201500004",
+  "apply_site": "고용노동부 각 지역 관할 고용센터 및 고객상담센터, 국민연금공단 지사",
+  "period": {
+    "type": "always",
+    "note": "구직급여종료일이 속하는 달의 다음달 15일 이내 신청 가능",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID B55201500004)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999145&bnefType=all&svcId=B55201500004"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

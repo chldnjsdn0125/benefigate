@@ -43,7 +43,16 @@ YOUTH = (19, 34)
 FIELD_TAGS = {
     "주거·자립": ["주거"], "보육·교육": ["교육"], "고용·창업": ["취업"], "보건·의료": ["건강"],
     "문화·환경": ["문화"], "생활안정": ["현금"], "농림축산어업": ["창업"],
+    "임신·출산": ["출산"], "보호·돌봄": ["돌봄"], "행정·안전": ["현금"],
 }
+NATIONAL_TYPES = {"중앙행정기관", "공공기관"}  # --all: 전국 누구나 신청하는 사업만
+# --all: 혜택이 아니라 행정 절차인 것 (면허 갱신·통합 신청 창구 등)은 제외
+NOT_BENEFIT = re.compile(r"간소화|통합처리|저공해|탄소중립|적성검사|온라인 교육 서비스")
+# 조회수 순위 밖이어도 꼭 넣을 유명 혜택. 정부24에 시·군·구 버전만 있으면 전국 사업으로 바로잡는다.
+MUST = ["첫만남이용권 지원", "부모급여 지원", "장애인연금", "통합문화이용권(문화누리카드)", "노인일자리 및 사회활동 지원",
+        "아이돌봄 서비스", "산모·신생아 건강관리 지원", "국민연금출산크레딧", "노인맞춤돌봄서비스",
+        "저소득층 기저귀·조제분유 지원", "다자녀(세 자녀 이상) 국가장학금"]
+NATIONAL_FIX = {"부모급여 지원": "보건복지부"}
 # 소관기관유형 중 지역 사업 (소관기관명에서 시·도를 뽑아 거주 조건으로 쓴다)
 LOCAL_TYPES = {"시군구", "광역시도", "교육청", "지방공기업", "지방출자_출연기관"}
 # 손으로 정리한 20개와 같은 사업 (이름 일부로 판별)
@@ -182,9 +191,17 @@ def period(text: str | None) -> dict:
     return {"type": "always", "note": (lines(t, 1) or ["공고 확인"])[0]}
 
 
+CHILD = re.compile(r"부모급여|아동|영아|유아|육아|보육|아이돌봄|출산|기저귀|산모|신생아|임신|난임")
+CASH = re.compile(r"장려금|연금|수당|생계|바우처|이용권")
+
+
 def tags_for(svc: dict) -> list[str]:
-    tags = list(FIELD_TAGS.get(svc.get("서비스분야", ""), ["현금"]))
     name = svc.get("서비스명", "")
+    tags = list(FIELD_TAGS.get(svc.get("서비스분야", ""), ["현금"]))
+    if CHILD.search(name) and tags[0] in ("교육", "현금", "취업", "건강"):
+        tags = ["육아"] if not re.search(r"출산|산모|신생아|임신|난임", name) else ["출산"]
+    elif CASH.search(name) and tags[0] in ("주거", "교육"):
+        tags = ["현금"]
     if "창업" in name and "창업" not in tags:
         tags.append("창업")
     if re.search(r"통장|적금|계좌|공제", name) and "자산형성" not in tags:
@@ -204,6 +221,12 @@ def convert(svc: dict, cond: dict, detail: dict, today: str) -> dict:
     conds = []
 
     lo, hi = age_bounds(cond)
+    if hi is not None and hi < 18:
+        # 아동 대상 사업: 정부24 연령은 '받는 아이' 나이라 신청하는 보호자 나이로 판정하면 안 된다
+        conds.append({"label": f"대상 아동 만 {hi}세 이하 (보호자가 신청)", "kind": "manual",
+                      "source_text": f"정부24 지원조건: 대상 연령 {lo or 0}~{hi}세",
+                      "how_to_check": "자녀의 생년월일로 만 나이를 확인하세요."})
+        lo = hi = None
     if lo or hi:
         c = {"label": f"만 {lo or 0}~{hi}세" if lo and hi else (f"만 {lo}세 이상" if lo else f"만 {hi}세 이하"),
              "kind": "numeric", "field": "age",
@@ -267,6 +290,7 @@ def main():
     ap.add_argument("--limit", type=int, default=30)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--no-cache", action="store_true", help="저장해둔 응답 대신 새로 받기")
+    ap.add_argument("--all", action="store_true", help="청년 한정 없이 전국 단위 인기 혜택 (임신·출산·육아·어르신·저소득 등)")
     a = ap.parse_args()
     key, cache = api_key(), not a.no_cache
 
@@ -275,13 +299,37 @@ def main():
     print(f"  {len(services)}개")
     conds = {str(c["서비스ID"]): c for c in get_all("supportConditions", key, cache)}
 
-    picked = [s for s in services
-              if "개인" in (s.get("사용자구분") or "개인")
-              and is_youth(s, conds.get(str(s["서비스ID"]), {}))
-              and not is_curated(s.get("서비스명", ""))]
+    existing = {f.stem for f in OUT_DIR.glob("*.json")}  # 이미 가져온 혜택은 다시 고르지 않음
+
+    def wanted(s):
+        who = s.get("사용자구분") or "개인"
+        if not ("개인" in who or "가구" in who) or is_curated(s.get("서비스명", "")):
+            return False
+        if f"gov24_{re.sub(r'[^0-9A-Za-z]', '', str(s['서비스ID']))}" in existing:
+            return False
+        if a.all:  # 전국 단위 · 지난 연도 공고 제외 · 개인이 받는 분야만 · 행정 절차 제외
+            return (s.get("소관기관유형") in NATIONAL_TYPES and not stale(s.get("서비스명", ""), date.today().year)
+                    and s.get("서비스분야") in FIELD_TAGS and s.get("서비스분야") != "농림축산어업"
+                    and not NOT_BENEFIT.search(s.get("서비스명", "")))
+        return is_youth(s, conds.get(str(s["서비스ID"]), {}))
+
+    picked = [s for s in services if wanted(s)]
     picked.sort(key=lambda s: -(_int(s.get("조회수")) or 0))
     picked = picked[: a.limit]
-    print(f"청년 대상 {len(picked)}개 선택 (조회수 순)")
+    if a.all:  # 꼭 넣을 혜택: 전국 버전 우선, 없으면 시·군·구 버전을 전국 사업으로 바로잡아서
+        have = {s["서비스명"] for s in picked}
+        for name in MUST:
+            if name in have:
+                continue
+            cands = sorted((s for s in services if s["서비스명"] == name),
+                           key=lambda s: (s.get("소관기관유형") not in NATIONAL_TYPES, -(_int(s.get("조회수")) or 0)))
+            if not cands or f"gov24_{re.sub(r'[^0-9A-Za-z]', '', str(cands[0]['서비스ID']))}" in existing:
+                continue
+            s = dict(cands[0])
+            if name in NATIONAL_FIX:
+                s.update(소관기관명=NATIONAL_FIX[name], 소관기관유형="중앙행정기관")
+            picked.append(s)
+    print(f"{'전국 인기' if a.all else '청년 대상'} {len(picked)}개 선택 (조회수 순)")
 
     if a.dry_run:
         for s in picked:

@@ -1,0 +1,79 @@
+{
+  "id": "gov24_138300000017",
+  "name": "한부모가족 임대주택 특별공급",
+  "agency": "성평등가족부",
+  "summary": "한부모 가족에게 임대주택을 특별공급 (건설량의 10%범위)",
+  "tags": [
+    "주거"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "기타||상담/법률지원",
+    "amount": "한부모가족 임대주택 특별공급 / 물량배정 :LH 및 지방공사가 공급하는 공공임대주택 물량 중 일부를 한부모가족 전용 기관추천 물량으로 별도 할당 / 우선순위: 지자체 신청 시 자녀수, 부양가족 수, 소득수준, 무주택 기간, 관내 거지 기간 등을 합산하여 최종 추천 대상자 선정",
+    "how_received": "1 물량파악"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18세 이상",
+      "kind": "numeric",
+      "field": "age",
+      "op": ">=",
+      "value": 18.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~제한 없음",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "입주대상 : 한부모가족지원법상 지원 대상 한부모가족",
+      "kind": "manual",
+      "source_text": "입주대상 : 한부모가족지원법상 지원 대상 한부모가족",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "입주자모집공고일 기준 무주택세대구성원(세대주 및 세대주와 동일 주민등록표등본에 등재되어 있는 직계존･비속인…",
+      "kind": "manual",
+      "source_text": "입주자모집공고일 기준 무주택세대구성원(세대주 및 세대주와 동일 주민등록표등본에 등재되어 있는 직계존･비속인 세대원)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "시.도지사가 지원 우선순위를 정하여 특별공급대상 한부모 선정",
+      "kind": "manual",
+      "source_text": "시.도지사가 지원 우선순위를 정하여 특별공급대상 한부모 선정",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "특별공급 주택 신청서, 개인정보 수집･이용 동의서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "한부모가족 증명서, 장애인 증명서(해당자) 등",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "1 물량파악",
+    "한국토지주택공사, 민간 주택사업자의 공급물량 파악",
+    "2. 확보",
+    "한국토지주택공사 공급분"
+  ],
+  "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=508718&bnefType=all&svcId=138300000017",
+  "apply_site": "LH공사",
+  "period": {
+    "type": "always",
+    "note": "LH공사 서비스담당자 확인필요",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 138300000017)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=508718&bnefType=all&svcId=138300000017"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

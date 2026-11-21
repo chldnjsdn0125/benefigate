@@ -1,0 +1,62 @@
+{
+  "id": "gov24_999000000043",
+  "name": "의료급여 (의료급여)",
+  "agency": "보건복지부",
+  "summary": "의료급여 수급권자에게 의료비 지원(선정기준에 따라 차등지급)",
+  "tags": [
+    "건강"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "서비스(의료)",
+    "amount": "선정 기준에 따라 의료비를 지원",
+    "how_received": "시군구청에 방문하여 신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "(수급자 유형별 선정기준) 가. 국민기초생활보장법에 의한 수급자",
+      "kind": "manual",
+      "source_text": "(수급자 유형별 선정기준) 가. 국민기초생활보장법에 의한 수급자",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 2,
+      "label": "(수급자 유형별 선정기준) (1) 1종 의료급여 수급자 자격기준(영 제3조제2항)",
+      "kind": "manual",
+      "source_text": "(수급자 유형별 선정기준) (1) 1종 의료급여 수급자 자격기준(영 제3조제2항)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "(수급자 유형별 선정기준) (가) 의료급여법 시행령 제3조제2항제1호 가목의 규정에 의한 근로능력이 없거나…",
+      "kind": "manual",
+      "source_text": "(수급자 유형별 선정기준) (가) 의료급여법 시행령 제3조제2항제1호 가목의 규정에 의한 근로능력이 없거나 근로가 곤란하다고 인정하여 보건복지부 장관이 정하는 자만으로 구성된 세대의 구성원",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "가족관계기록사항에 관한 증명서, 임대차 계약서, 소득재산 확인서류, 위임장 및 신분확인서류, 외국인등록사실증명서",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "시군구청에 방문하여 신청"
+  ],
+  "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999152&bnefType=all&svcId=999000000043",
+  "apply_site": "시·군·구청",
+  "period": {
+    "type": "always",
+    "note": "상시신청",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 999000000043)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999152&bnefType=all&svcId=999000000043"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

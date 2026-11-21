@@ -1,0 +1,81 @@
+{
+  "id": "gov24_134200000045",
+  "name": "평생교육이용권 지원",
+  "agency": "교육부",
+  "summary": "저소득층에게 평생교육시설 강좌를 수강할 수 있는 이용권 제공",
+  "tags": [
+    "현금"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "이용권",
+    "amount": "1인당 연간 35만원 평생교육강좌 수강료 및 해당 강좌의 교재비에 사용가능한 이용권 지원",
+    "how_received": "국가-지자체별 평생교육이용권 홈페이지를 통해 신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 19세 이상",
+      "kind": "numeric",
+      "field": "age",
+      "op": ">=",
+      "value": 19.0,
+      "source_text": "정부24 지원조건: 대상 연령 19~제한 없음",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "｢국민기초생활 보장법｣ 제2조 제2호에 따른 수급자 및 같은 법 제10호에 따른 차상위계층",
+      "kind": "manual",
+      "source_text": "｢국민기초생활 보장법｣ 제2조 제2호에 따른 수급자 및 같은 법 제10호에 따른 차상위계층",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "｢장애인복지법｣ 상 장애수당 수급자는 같은 법 시행령에 따라 국민기초생활 보장법상 수급자 또는 차상위계층에…",
+      "kind": "manual",
+      "source_text": "｢장애인복지법｣ 상 장애수당 수급자는 같은 법 시행령에 따라 국민기초생활 보장법상 수급자 또는 차상위계층에 포함",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "｢장애인연금법｣ 제2조 제4호에 따른 연금수급자",
+      "kind": "manual",
+      "source_text": "｢장애인연금법｣ 제2조 제4호에 따른 연금수급자",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "평생교육이용권 신청서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "이용자 준수사항 안내 확인 동의서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "학업계획서(선택)",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "국가-지자체별 평생교육이용권 홈페이지를 통해 신청",
+    "모집규모에 따라 연장 또는 조기 마감될 가능성이 있음"
+  ],
+  "apply_url": "http://www.lllcard.kr",
+  "apply_site": "정부24",
+  "period": {
+    "type": "always",
+    "note": "접수기관 별 상이",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 134200000045)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=762701&bnefType=all&svcId=134200000045"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

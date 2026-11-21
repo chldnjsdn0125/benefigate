@@ -1,0 +1,75 @@
+{
+  "id": "gov24_GFO000000030",
+  "name": "산림서비스도우미(산림복지일자리)",
+  "agency": "산림청",
+  "summary": "지침 기준에 충족하는 대상자에게 산림복지일자리 임금 등을 제공",
+  "tags": [
+    "취업"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "서비스(일자리)",
+    "amount": "[인부임금] / 산림복지일자리 : 82,560원/일(숲생태관리인, 숲길등산지도사, 수목원코디네이터, 도시녹지관리원, 학교숲코디네이터, 산림휴양서비스매니저) / [지급방식]",
+    "how_received": "국가(산림청 소속기관인 지방산림청(산림경영과), 국유림관리소, 국립자연휴양림관리소), 지자체(시도, 시군구청) 해당기관에 방문, 우편, 전화, fax, 이메일 등 공고내용에 따라 신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18~65세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 18.0,
+      "max": 65.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~65",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "지원대상과 동일(직접일자리사업 종합지침 내 각 사업별 지침 및 공고 참고)",
+      "kind": "manual",
+      "source_text": "지원대상과 동일(직접일자리사업 종합지침 내 각 사업별 지침 및 공고 참고)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "사업 참여 신청서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "개인정보 수집･이용･제공 및 고유식별정보 처리에 관한 동의서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "주민등록등본 : 세대주 또는 부양가족 확인용",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "취업취약계층의 저소득층을 확인하기 위함. 일모아시스템의 신청자 및 주민등록등본상의 세대원 정보(이름·주민번호)를 확인하기 위해 필요",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "기술교육 이수증, 졸업증명서, 자격증 사본, 해당분야 근무한 경력을 입증하는 증명서(해당사업 대상자에 한함)",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "국가(산림청 소속기관인 지방산림청(산림경영과), 국유림관리소, 국립자연휴양림관리소), 지자체(시도, 시군구청) 해당기관에 방문, 우편, 전화, fax, 이메일 등 공고내용에 따라 신청"
+  ],
+  "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=579594&bnefType=all&svcId=GFO000000030",
+  "apply_site": "산림청 소속기관(지방청(산림경영과) 및 국유림관리소, 국립자연휴양림관리소 등), 지자체(공원녹지과, 산림녹지과 등)",
+  "period": {
+    "type": "always",
+    "note": "수행기관 공고일에 따름",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID GFO000000030)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=579594&bnefType=all&svcId=GFO000000030"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

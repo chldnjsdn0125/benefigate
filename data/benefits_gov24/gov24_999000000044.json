@@ -4,7 +4,7 @@
   "agency": "보건복지부",
   "summary": "청년신체건강증진, 초등돌봄",
   "tags": [
-    "현금"
+    "돌봄"
   ],
   "recipient": {
     "who": "본인",
@@ -69,6 +69,6 @@
   "source_urls": [
     "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999161&bnefType=all&svcId=999000000044"
   ],
-  "checked_at": "2026-11-21",
+  "checked_at": "2026-11-22",
   "data_status": "sample"
 }

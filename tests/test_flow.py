@@ -84,6 +84,7 @@ def test_parse_answer_formats():
     assert parse_answer("답변 건너뛰기", "monthly_income") == {"monthly_income": UNKNOWN}
     assert parse_answer("모든 혜택 추천받기, 주거 지원", "interests") == {"interests": ["모든 혜택 추천받기"]}
     assert parse_answer("월 150 벌어요", "monthly_income") is None             # 자유 입력은 추출기로
+    assert parse_answer("임신·출산·육아, 주거 지원", "interests") == {"interests": ["임신·출산·육아", "주거 지원"]}  # 이름에 '·'가 든 선택지
     assert age_from_ym(1992, 1, today) == 34
 
 

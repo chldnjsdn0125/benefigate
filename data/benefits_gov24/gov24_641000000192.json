@@ -1,0 +1,68 @@
+{
+  "id": "gov24_641000000192",
+  "name": "경기도 청년 노동자 통장",
+  "agency": "경기도",
+  "summary": "경기도 청년 노동자 통장",
+  "tags": [
+    "자산형성",
+    "주거",
+    "지자체"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "현금",
+    "amount": "대상 : 도내 거주 기준중위소득 120%이하 가구, 19세~39세 청년노동자 / 내용 : 매월10만원 저축, 2년 만기시 580만원(지역화폐100만원포함) 지급",
+    "how_received": "청년노동자 통장 홈페이지 온라인신청(https://account.gfgf.kr)"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 19~39세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 19.0,
+      "max": 39.0,
+      "source_text": "정부24 지원조건: 대상 연령 19~39",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "경기 거주",
+      "kind": "categorical",
+      "field": "region",
+      "expected": [
+        "경기"
+      ],
+      "rule_text": "주민등록상 주소가 경기이면 충족",
+      "source_text": "소관기관: 경기도",
+      "how_to_check": "주민등록초본 주소를 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "도내 거주 기준중위소득 120%이하 가구, 19세~39세 청년 노동자",
+      "kind": "manual",
+      "source_text": "도내 거주 기준중위소득 120%이하 가구, 19세~39세 청년 노동자",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [],
+  "steps": [
+    "청년노동자 통장 홈페이지 온라인신청(https://account.gfgf.kr)"
+  ],
+  "apply_url": "https://account.gfgf.kr",
+  "apply_site": "정부24",
+  "period": {
+    "type": "always",
+    "note": "공고 시 별도 안내",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 641000000192)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=810317&bnefType=all&svcId=641000000192"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

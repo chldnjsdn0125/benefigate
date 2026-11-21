@@ -1,0 +1,74 @@
+{
+  "id": "gov24_WII000000260",
+  "name": "국민연금출산크레딧",
+  "agency": "보건복지부",
+  "summary": "출생 또는 입양한 자녀수에 따라 국민연금 가입기간 추가 인정",
+  "tags": [
+    "출산"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "기타",
+    "amount": "국민연금(노령연금) 수급 시점에 출생 또는 입양한 자녀수에 따라 국민연금 가입기간을 추가로 인정 / (‘08.1.1. 이후) 둘째 12개월, 셋째부터 18개월씩 인정 (상한 50개월) / (’26.1.1. 이후) 첫째·둘째 12개월, 셋째부터 18개월씩 인정 (상한 폐지)",
+    "how_received": "노령연금 청구 시 확인 후 인정(별도신청 불필요)"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18~44세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 18.0,
+      "max": 44.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~44",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "(선정 기준) 자녀를 출산하거나 입양한 국민연금 가입자",
+      "kind": "manual",
+      "source_text": "(선정 기준) 자녀를 출산하거나 입양한 국민연금 가입자",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "(친생자(민법 제844조) 인지된 출생자(민법 제855조~제864조)",
+      "kind": "manual",
+      "source_text": "(친생자(민법 제844조) 인지된 출생자(민법 제855조~제864조)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "(친생자(민법 제844조) 양자(민법 제866조~제897조)",
+      "kind": "manual",
+      "source_text": "(친생자(민법 제844조) 양자(민법 제866조~제897조)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "가족관계증명서 등 법령 및 지침에 규정된 서류",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "노령연금 청구 시 확인 후 인정(별도신청 불필요)",
+    "(연금청구 방법) 방문, 우편, 온라인, 기타"
+  ],
+  "apply_url": "http://www.nps.or.kr",
+  "apply_site": "국민연금공단 지사",
+  "period": {
+    "type": "always",
+    "note": "자세한 날짜는 국민연금공단 지사에 따라 다를 수 있음",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID WII000000260)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999129&bnefType=all&svcId=WII000000260"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

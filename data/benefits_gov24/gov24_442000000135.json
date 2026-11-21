@@ -1,0 +1,57 @@
+{
+  "id": "gov24_442000000135",
+  "name": "부모급여 지원",
+  "agency": "보건복지부",
+  "summary": "0~23개월 영아에게 50만원~100만원의 부모급여 지급(보육료와 중복지급 되지 않음)",
+  "tags": [
+    "육아"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "현금",
+    "amount": "부모급여 지급 / 지원대상 : 0~23개월 영아 / 지원금액 : 0~11개월 영아 월 100만원(보육료 지급시 차액지급), 12개월~23개월 영아 50만원",
+    "how_received": "읍면동 행정복지센터 방문 신청 및 정부24온라인 신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "대상 아동 만 2세 이하 (보호자가 신청)",
+      "kind": "manual",
+      "source_text": "정부24 지원조건: 대상 연령 0~2세",
+      "how_to_check": "자녀의 생년월일로 만 나이를 확인하세요."
+    },
+    {
+      "no": 2,
+      "label": "(0~23개월 영아) 0~11개월 월 100만원",
+      "kind": "manual",
+      "source_text": "(0~23개월 영아) 0~11개월 월 100만원",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "(0~23개월 영아) 12~23개월 월 50만원",
+      "kind": "manual",
+      "source_text": "(0~23개월 영아) 12~23개월 월 50만원",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [],
+  "steps": [
+    "읍면동 행정복지센터 방문 신청 및 정부24온라인 신청"
+  ],
+  "apply_url": "http://www.bokjiro.go.kr",
+  "apply_site": "정부24",
+  "period": {
+    "type": "always",
+    "note": "상시신청",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 442000000135)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2109401&bnefType=all&svcId=442000000135"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

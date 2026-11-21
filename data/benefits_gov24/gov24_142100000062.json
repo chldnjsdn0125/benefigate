@@ -1,0 +1,55 @@
+{
+  "id": "gov24_142100000062",
+  "name": "상생페이백",
+  "agency": "중소벤처기업부",
+  "summary": "카드소비액이 24년 평균보다 25년 9~12월 소비액이 증가시 증가금액의 20% 환급",
+  "tags": [
+    "현금"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "기타",
+    "amount": "상생페이백 사업 / (시행시기) 9.1(월) ~ 12.31(수) / (사업규모) 1조 3,200억원(페이백 지급 기준)",
+    "how_received": "온라인 신청 : 상생페이백.kr 신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 19세 이상",
+      "kind": "numeric",
+      "field": "age",
+      "op": ">=",
+      "value": 19.0,
+      "source_text": "정부24 지원조건: 대상 연령 19~제한 없음",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "24년 카드사용실적이 있는 사용자 중 ’25년 9~12월 카드소비액이 ’24년 월평균 카드소비액보다 증가 …",
+      "kind": "manual",
+      "source_text": "24년 카드사용실적이 있는 사용자 중 ’25년 9~12월 카드소비액이 ’24년 월평균 카드소비액보다 증가 시 증가분의 20%를 디지털 온누리상품권으로 환급",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [],
+  "steps": [
+    "온라인 신청 : 상생페이백.kr 신청"
+  ],
+  "apply_url": "http://상생페이백.kr",
+  "apply_site": "정부24",
+  "period": {
+    "type": "window",
+    "start": "2025-09-15",
+    "end": "2025-12-31",
+    "note": "2025.09.15~2025.12.31",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 142100000062)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2152556&bnefType=all&svcId=142100000062"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

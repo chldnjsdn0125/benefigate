@@ -1,0 +1,91 @@
+{
+  "id": "gov24_SSE000000050",
+  "name": "노인맞춤돌봄서비스",
+  "agency": "보건복지부",
+  "summary": "65세 이상 국민기초생활수급자, 차상위계층 또는 기초연금수급자에게 돌봄서비스 제공",
+  "tags": [
+    "돌봄"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "서비스(돌봄)",
+    "amount": "방문형, 통원형(집단 프로그램) 등의 직접서비스 및 연계서비스 제공 / 직접서비스: 안전지원, 사회참여, 생활교육, 일상생활지원 / 연계 서비스(민간후원 자원)",
+    "how_received": "방문신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 65세 이상",
+      "kind": "numeric",
+      "field": "age",
+      "op": ">=",
+      "value": 65.0,
+      "source_text": "정부24 지원조건: 대상 연령 65~제한 없음",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "65세 이상 ①국민기초생활수급자, ②차상위계층 또는 ③기초연금수급자로서 유사중복사업 자격에 해당되지 않는 자",
+      "kind": "manual",
+      "source_text": "65세 이상 ①국민기초생활수급자, ②차상위계층 또는 ③기초연금수급자로서 유사중복사업 자격에 해당되지 않는 자",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "(다만, 시장･군수･구청장이 서비스가 필요하다고 인정하는 경우 예외적으로 제공 가능)",
+      "kind": "manual",
+      "source_text": "(다만, 시장･군수･구청장이 서비스가 필요하다고 인정하는 경우 예외적으로 제공 가능)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "독거･조손･고령부부 가구 노인 등 돌봄이 필요한 노인",
+      "kind": "manual",
+      "source_text": "독거･조손･고령부부 가구 노인 등 돌봄이 필요한 노인",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "본인신청",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "신청자의 신분증",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "대리신청",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "위임장 및 대리신청자의 신분증",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "신청자의 신분증",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "방문신청",
+    "신청자의 주민등록상 주소지의 읍･면･동 행정복지센터에 방문하여 신청",
+    "전화･우편･팩스･온라인 신청",
+    "부득이한 사유로 직접 방문이 불가할 경우 전화, 우편･팩스* 또는 온라인**(복지로, www.bokjiro.go.kr)으로도 신청 가능"
+  ],
+  "apply_url": "http://www.bokjiro.go.kr",
+  "apply_site": "주민센터",
+  "period": {
+    "type": "always",
+    "note": "상시신청",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID SSE000000050)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=757126&bnefType=all&svcId=SSE000000050"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

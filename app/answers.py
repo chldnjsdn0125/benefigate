@@ -45,8 +45,17 @@ def parse_ym(t: str) -> tuple[int, int] | None:
     return None
 
 
-def _split_multi(t: str) -> list[str]:
-    return [x.strip() for x in re.split(r"[,·/\n]+", t) if x.strip()]
+def _split_multi(t: str, options: list[str] | None = None) -> list[str]:
+    """'A, B' 처럼 나눈다. '임신·출산·육아' 같이 이름에 '·'가 든 선택지는 통째로 먼저 맞춘다."""
+    out = []
+    for part in (x.strip() for x in re.split(r"[,/\n]+", t)):
+        if not part:
+            continue
+        if options is None or part in options:
+            out.append(part)
+        else:
+            out += [x.strip() for x in part.split("·") if x.strip()]
+    return out
 
 
 def parse_answer(message: str, field: str, today: date | None = None) -> dict | None:
@@ -81,7 +90,7 @@ def parse_answer(message: str, field: str, today: date | None = None) -> dict | 
         return {field: t} if t in spec["options"] else None
 
     if spec["type"] == "multi":
-        picks = _split_multi(t)
+        picks = _split_multi(t, spec["options"])
         if picks and all(p in spec["options"] for p in picks):
             if field == "interests" and ALL_INTERESTS in picks:
                 picks = [ALL_INTERESTS]

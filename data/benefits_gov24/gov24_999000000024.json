@@ -1,0 +1,73 @@
+{
+  "id": "gov24_999000000024",
+  "name": "장기전세 주택공급",
+  "agency": "국토교통부",
+  "summary": "무주택세대구성원 등에게 시세보다 저렴한 임대보증금의 장기전세주택 공급",
+  "tags": [
+    "주거"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "기타",
+    "amount": "시세의 80% 수준의 저렴한 임대보증금의 장기전세주택 공급",
+    "how_received": "방문, 인터넷"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18세 이상",
+      "kind": "numeric",
+      "field": "age",
+      "op": ">=",
+      "value": 18.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~제한 없음",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "(공통) 무주택세대구성원",
+      "kind": "manual",
+      "source_text": "(공통) 무주택세대구성원",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "공공주택특별법 시행규칙 제18조에 따라 입주자 선정(단, 85㎡ 이하인 경우 소득요건의 50%범위에서 사업…",
+      "kind": "manual",
+      "source_text": "공공주택특별법 시행규칙 제18조에 따라 입주자 선정(단, 85㎡ 이하인 경우 소득요건의 50%범위에서 사업주체가 별도로 정할 수 있음)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "주민등록등(초)본",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "가족관계증명서",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "신분증(주민등록증, 운전면허증, 여권)",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "방문, 인터넷"
+  ],
+  "apply_url": "http://www.i-sh.co.kr",
+  "apply_site": "한국토지주택공사;1600-1004, SH공사 홈페이지;1600-3456, LH콜센터;1600-1004, SH콜센터;1600-3456",
+  "period": {
+    "type": "always",
+    "note": "접수기관 별 상이",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 999000000024)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=999075&bnefType=all&svcId=999000000024"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

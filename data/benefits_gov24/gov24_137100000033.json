@@ -1,0 +1,60 @@
+{
+  "id": "gov24_137100000033",
+  "name": "지역맞춤형 생활체육 활성화(어르신 스포츠강좌 프로그램 지원)",
+  "agency": "문화체육관광부",
+  "summary": "65세 이상 어르신을 중심으로 한 생활체육교실 운영 및 지자체별 기획사업 추진",
+  "tags": [
+    "문화"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "기타(교육)||문화/여가지원",
+    "amount": "어르신 대상 맞춤형 생활체육교실 운영 / 지자체별 어르신 대상 생활체육 기획사업 * 지자체별 사업내용 상이",
+    "how_received": "지자체 혹은 시도 체육회 유선 확인후, 신청 * 지역별 신청방법 상이"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 50세 이상",
+      "kind": "numeric",
+      "field": "age",
+      "op": ">=",
+      "value": 50.0,
+      "source_text": "정부24 지원조건: 대상 연령 50~제한 없음",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "65세 이상 어르신 누구나",
+      "kind": "manual",
+      "source_text": "65세 이상 어르신 누구나",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "사업대상을 65세 이상 어르신 중심으로 하되, 지자체 여건에따라 50세 이상 포함, 세대통합형 가능",
+      "kind": "manual",
+      "source_text": "사업대상을 65세 이상 어르신 중심으로 하되, 지자체 여건에따라 50세 이상 포함, 세대통합형 가능",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [],
+  "steps": [
+    "지자체 혹은 시도 체육회 유선 확인후, 신청 * 지역별 신청방법 상이"
+  ],
+  "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=790133&bnefType=all&svcId=137100000033",
+  "apply_site": "해당 지역의 지자체 혹은 시도체육회",
+  "period": {
+    "type": "always",
+    "note": "접수기관 별 상이",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 137100000033)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=790133&bnefType=all&svcId=137100000033"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

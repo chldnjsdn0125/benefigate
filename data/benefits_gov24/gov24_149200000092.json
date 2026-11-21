@@ -1,0 +1,53 @@
+{
+  "id": "gov24_149200000092",
+  "name": "구직자 취업지원 서비스 제공",
+  "agency": "고용노동부",
+  "summary": "구직자에게 일자리정보 및 직업지도 서비스 제공",
+  "tags": [
+    "취업"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "상담/법률지원||서비스(일자리)",
+    "amount": "구인 또는 구직의 신청을 받아 상담을 실시하고, 그 결과에 따라 필요한 취업·채용지원 서비스 제공 / (1:1 일자리매칭) 구인 또는 구직 요건을 충족하는 구직자 또는 일자리를 탐색하여 근로계약이 성립하도록 알선 / (구인·구직 만남의 날) 고용센터에서 구인기업과 구직자 간 현장면접의 기회를 제공하는 소규모 채용행사",
+    "how_received": "(채용행사) 고용24에서 고용센터별 행사일정 및 참여기업 등 관련정보를 확인 후 해당기관 담당자에게 참여방법 등 유선 문의"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18~60세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 18.0,
+      "max": 60.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~60",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "구직신청서",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "(채용행사) 고용24에서 고용센터별 행사일정 및 참여기업 등 관련정보를 확인 후 해당기관 담당자에게 참여방법 등 유선 문의",
+    "(구직자 취업역량강화 프로그램) 고용24에서 고용센터별 프로그램 일정 등 확인 후 로그인하여 인터넷으로 직접 신청"
+  ],
+  "apply_url": "http://www.work24.go.kr",
+  "apply_site": "고용센터",
+  "period": {
+    "type": "always",
+    "note": "채용행사와 프로그램의 종류 및 일정 등은 고용센터마다 상이하므로 고용24에서 일정 및 신청시기 등 직접 확인",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 149200000092)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=517149&bnefType=all&svcId=149200000092"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

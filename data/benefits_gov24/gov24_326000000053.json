@@ -1,0 +1,81 @@
+{
+  "id": "gov24_326000000053",
+  "name": "12세 이하 어린이 국가예방접종사업",
+  "agency": "질병관리청",
+  "summary": "12세 이하 어린이에게 국가예방접종 비용 전액지원",
+  "tags": [
+    "건강"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "서비스(의료)||의료지원",
+    "amount": "국가예방접종 사업 / (12세 이하 어린이) 감염병 예방을 위해 국가예방접종 17종 감염병에 대한 예방접종비용을 전액 지원 / (전 연령) 조혈모세포 이식 후 재접종 대상감염병 예방접종비용을 전액 지원",
+    "how_received": "전국 보건소 및 어린이 국가예방접종 위탁의료기관에 문의"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "대상 아동 만 12세 이하 (보호자가 신청)",
+      "kind": "manual",
+      "source_text": "정부24 지원조건: 대상 연령 0~12세",
+      "how_to_check": "자녀의 생년월일로 만 나이를 확인하세요."
+    },
+    {
+      "no": 2,
+      "label": "12세 이하 어린이(2013. 1. 1. 이후 출생자, 2026년 기준)",
+      "kind": "manual",
+      "source_text": "12세 이하 어린이(2013. 1. 1. 이후 출생자, 2026년 기준)",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "BCG(피내용): 5세 미만(생후 59개월 이하)까지 지원",
+      "kind": "manual",
+      "source_text": "BCG(피내용): 5세 미만(생후 59개월 이하)까지 지원",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "단, 3개월 이상 영유아는 TST 결과 음성인 경우 지원",
+      "kind": "manual",
+      "source_text": "단, 3개월 이상 영유아는 TST 결과 음성인 경우 지원",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "필수서류",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "신분증 (주민등록증) 등",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "보건소별 구비서류 다를 수 있음",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "조혈모세포 이식 대상자의 경우 최초 접종 시 이식기관 외 의료기관에서 시행하게 될 경우 관련 증빙서류를 요구할 수 있음",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "전국 보건소 및 어린이 국가예방접종 위탁의료기관에 문의"
+  ],
+  "apply_url": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=588799&bnefType=all&svcId=326000000053",
+  "apply_site": "관할 보건소 또는 어린이 국가예방접종 위탁의료기관",
+  "period": {
+    "type": "always",
+    "note": "상시신청",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 326000000053)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=588799&bnefType=all&svcId=326000000053"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}

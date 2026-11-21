@@ -1,0 +1,90 @@
+{
+  "id": "gov24_646000000122",
+  "name": "청년부부 결혼축하금 지원",
+  "agency": "전남광주통합특별시",
+  "summary": "도내 신혼 청년부부에게 가구당 200만원 결혼축하금 지원",
+  "tags": [
+    "주거",
+    "지자체"
+  ],
+  "recipient": {
+    "who": "본인",
+    "payment": "현금",
+    "amount": "도내 신혼 청년부부에게 가구당 200만원 결혼축하금 지원",
+    "how_received": "주민등록 소재지 시군 읍면동 행정복지센터 방문하여 신청"
+  },
+  "conditions": [
+    {
+      "no": 1,
+      "label": "만 18~49세",
+      "kind": "numeric",
+      "field": "age",
+      "op": "between",
+      "min": 18.0,
+      "max": 49.0,
+      "source_text": "정부24 지원조건: 대상 연령 18~49",
+      "how_to_check": "주민등록상 생년월일로 신청일 기준 만 나이를 계산하세요."
+    },
+    {
+      "no": 2,
+      "label": "전남 거주",
+      "kind": "categorical",
+      "field": "region",
+      "expected": [
+        "전남"
+      ],
+      "rule_text": "주민등록상 주소가 전남이면 충족",
+      "source_text": "소관기관: 전남광주통합특별시",
+      "how_to_check": "주민등록초본 주소를 확인하세요."
+    },
+    {
+      "no": 3,
+      "label": "(연령) 부부 모두 49세 이하",
+      "kind": "manual",
+      "source_text": "(연령) 부부 모두 49세 이하",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 4,
+      "label": "(거주) 결혼축하금 신청일 직전까지 부부 모두 계속해서 도내에 6개월 이상 주소를 두고 거주",
+      "kind": "manual",
+      "source_text": "(거주) 결혼축하금 신청일 직전까지 부부 모두 계속해서 도내에 6개월 이상 주소를 두고 거주",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    },
+    {
+      "no": 5,
+      "label": "(거주) 신청일부터 지급일까지 부부 모두 도내에 주소를 두고 거주하고, 신청자는 해당 시군(결혼축하금을 신…",
+      "kind": "manual",
+      "source_text": "(거주) 신청일부터 지급일까지 부부 모두 도내에 주소를 두고 거주하고, 신청자는 해당 시군(결혼축하금을 신청한 시군)에 주소를 두고 거주",
+      "how_to_check": "정부24 상세 안내의 선정기준을 확인하세요."
+    }
+  ],
+  "input_fields": [],
+  "documents": [
+    {
+      "name": "결혼축하금 지원 신청서, 개인정보동의서, 주민등록초본(주소변경 이력 포함), 혼인관계증명서 부부 각 1부, 통장 사본, 외국인의 배우자와 혼인…",
+      "issuer": "안내 참고"
+    },
+    {
+      "name": "부부 모두 외국인인 경우는 지원대상자에 해당하지 않음",
+      "issuer": "안내 참고"
+    }
+  ],
+  "steps": [
+    "주민등록 소재지 시군 읍면동 행정복지센터 방문하여 신청"
+  ],
+  "apply_url": "https://italk.jeonnam.go.kr/",
+  "apply_site": "정부24",
+  "period": {
+    "type": "always",
+    "note": "상시신청",
+    "sample": false
+  },
+  "alternatives": [],
+  "source": "정부24 대한민국 공공서비스 정보 (서비스ID 646000000122)",
+  "source_urls": [
+    "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=1000543&bnefType=all&svcId=646000000122"
+  ],
+  "checked_at": "2026-11-22",
+  "data_status": "sample"
+}
