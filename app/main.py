@@ -1,4 +1,4 @@
-"""benefigate API 서버.
+"""혜택길잡이 AI API 서버.
 
 실행: .venv/bin/uvicorn app.main:app --reload
 """
@@ -29,7 +29,7 @@ BENEFITS = load_benefits()
 # 진행 중인 대화 세션: DATABASE_URL이 있으면 Neon(chat_sessions, 2시간 만료), 없으면 서버 메모리
 SESSIONS = store.SESSIONS
 
-app = FastAPI(title="benefigate")
+app = FastAPI(title="혜택길잡이 AI")
 # 로그인 쿠키 (카카오·구글 SSO). 서명만 되고 암호화는 아니라서 이름·고유 ID 외엔 넣지 않는다.
 app.add_middleware(
     SessionMiddleware,

@@ -301,7 +301,7 @@ html, body { height: auto; }
 .pf-actions { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 .pf-actions button { border: 1px solid var(--fail); color: var(--fail); background: var(--surface); border-radius: 8px; padding: 3px 10px; font-size: 12px; }
 
-/* 브랜드 아이콘 이미지 (benefigate) */
+/* 브랜드 아이콘 이미지 */
 img.logo { background: none; object-fit: cover; border-radius: 9px; display: block; }
 img.logo.sm { width: 30px; height: 30px; border-radius: 8px; }
 
@@ -488,3 +488,6 @@ details.others { margin-top: 8px; } details.others summary { cursor: pointer; fo
 .chat-notice { display: flex; align-items: center; gap: 6px; margin: 0; padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,.6); font-size: 12px; line-height: 1.4; color: #4a5170; }
 .chat-notice img { flex: none; }
 .profile-pop { grid-template-columns: 80px 1fr; }
+
+/* 로고: Figma 나침반 (원형 그림 그대로) */
+img.logo.compass, .chat-logo, .welcome-logo { border-radius: 50%; object-fit: contain; background: none; }

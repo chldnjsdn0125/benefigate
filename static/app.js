@@ -1,4 +1,4 @@
-// benefigate — 릴스형 혜택 피드 + 오른쪽 아래 챗봇(대화 진단 · SNS 캡처 검증)
+// 혜택길잡이 AI — 릴스형 혜택 피드 + 오른쪽 아래 챗봇(대화 진단 · SNS 캡처 검증)
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const VERDICT_ICON = { PASS: "✅", FAIL: "❌", CHECK_REQUIRED: "🟡", MISSING: "…" };
@@ -691,8 +691,8 @@ function greet() {
   const hero = document.createElement("div");
   hero.className = "welcome";
   hero.innerHTML = `
-    <img class="welcome-logo" src="/static/brand/icon-192.png" alt="" width="72" height="72">
-    <div class="welcome-text"><h2>안녕하세요!\nbenefigate예요.</h2><p>아래 내용을 편하게 말씀해주세요.</p></div>
+    <img class="welcome-logo" src="/static/brand/compass.png" alt="" width="72" height="72">
+    <div class="welcome-text"><h2>안녕하세요!\n혜택길잡이 AI예요.</h2><p>아래 내용을 편하게 말씀해주세요.</p></div>
     <ul class="ask-card">
       <li><span class="ask-ico blue"><img src="/static/icons/q-age.svg" width="18" height="18" alt=""></span><b>나이</b></li>
       <li><span class="ask-ico violet"><img src="/static/icons/q-home.svg" width="18" height="18" alt=""></span><span><b>사는 곳</b><small>월세·전세·부모님 집</small></span></li>
