@@ -654,7 +654,8 @@ function renderDetail(id) {
 // ================= 시작 / 처음부터 =================
 function greet() {
   addMsg("안녕하세요! benefigate예요.\n공고문 조건을 하나씩 비교해서\n정말 받을 수 있는 혜택을 찾아드려요.\n\n📷 SNS에서 본 지원금 캡처는 동의 없이도\n공식 공고와 비교해드려요.", "bot");
-  if (!consent) showConsentCard();
+  // 로그인할 때 이미 동의했으면 동의 카드 없이 바로 시작 (로그인 상태를 확인한 뒤에 결정)
+  meReady.then(() => { if (!consent && !me?.agreed) showConsentCard(); });
 }
 
 // ================= 개인정보 수집·이용 동의 (필수) =================
@@ -752,6 +753,7 @@ async function loadMe() {
       <button type="button" class="logout" id="logoutBtn">로그아웃</button>`;
     $("#logoutBtn").onclick = async () => { await fetch("/auth/logout", { method: "POST" }); toast("로그아웃했어요"); loadMe(); };
     renderProfile();
+    if (me.agreed && !consent) await useLoginConsent();
     if (!me.storage) return;
     // ♥ 저장 목록: 이 기기 + 계정에 있던 것을 합쳐서 양쪽에 반영
     const merged = [...new Set([...loadSaved(), ...me.saved])];
@@ -760,6 +762,17 @@ async function loadMe() {
     renderCats(); render();
     if (me.has_saved_profile && consent) offerResume();  // 동의 전이면 동의 직후에 제안
   } catch { /* 로그인 기능 없이도 서비스는 동작 */ }
+}
+
+// 로그인 화면에서 받은 동의를 이 대화에 적용하고 첫 질문부터 바로 시작
+async function useLoginConsent() {
+  try {
+    const data = await api("/api/consent", { session_id: sessionId, agree: true, from_login: true });
+    applyData(data); renderProfile();
+    if (me.has_saved_profile || !data.questions?.length) return;  // 저장된 정보가 있으면 아래에서 이어서 진단을 제안
+    addMsg(`${me.user.name}님, 로그인할 때 동의해주셔서 바로 시작할게요.\n버튼을 누르거나 직접 입력해도 돼요.\n\n${data.questions[0].question}`, "bot");
+    renderChips(data.questions);
+  } catch { showConsentCard(); }  // 동의 기록이 만료됐으면 챗봇에서 다시 동의
 }
 
 function syncSaved() {
@@ -813,7 +826,7 @@ async function deleteAccountData() {
   } catch (e) { toast(e.message); }
 }
 
-loadMe();
+const meReady = loadMe();
 renderProfile([]);
 greet();
 loadFeed().catch(() => ($("#viewer").innerHTML = `<div class="loading">서버와 연결하지 못했어요.</div>`));

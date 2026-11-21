@@ -16,10 +16,29 @@ body { margin: 0; min-height: 100dvh; background: var(--bg); color: var(--text);
 .main-card { padding: 56px 44px 40px; display: flex; flex-direction: column; align-items: center; }
 .wordmark { margin: 0; display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; letter-spacing: -0.5px; }
 .logo { display: block; width: 44px; height: 44px; border-radius: 11px; }
-.tagline { margin: 14px 0 36px; text-align: center; font-size: 15px; color: var(--muted); line-height: 1.55; }
+.tagline { margin: 14px 0 28px; text-align: center; font-size: 15px; color: var(--muted); line-height: 1.55; }
 
 .error { width: 100%; margin: -12px 0 16px; padding: 10px 12px; border-radius: 8px; background: var(--fail-bg); color: var(--fail);
   font-size: 13px; line-height: 1.5; white-space: pre-line; text-align: center; word-break: keep-all; }
+
+/* 동의 체크 (로그인 전에 한 번에) */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.agree { width: 100%; margin: 0 0 16px; padding: 0; border: 0; font-size: 13.5px; line-height: 1.5; }
+.agree label { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; word-break: keep-all; }
+.agree input { flex: none; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--brand); }
+.agree .all { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; font-weight: 700; }
+.agree.need .all { border-color: var(--fail); background: var(--fail-bg); }
+.agree .items { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 4px; }
+.agree em { font-style: normal; font-size: 11.5px; font-weight: 700; border-radius: 5px; padding: 0 5px; margin-right: 4px; }
+.agree .req { color: var(--fail); border: 1px solid var(--fail); }
+.agree .opt { color: var(--muted); border: 1px solid var(--line); }
+.agree .what { margin: -4px 0 0 28px; color: var(--muted); font-size: 12.5px; }
+.agree .what summary { cursor: pointer; color: var(--brand); font-weight: 600; }
+.agree .what dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 8px 0 6px; }
+.agree .what dt { font-weight: 600; white-space: nowrap; } .agree .what dd { margin: 0; color: var(--text); }
+.agree .what p { margin: 0 0 4px; }
+.agree .policy { display: inline-block; margin: 6px 0 0 14px; color: var(--muted); font-size: 12.5px; }
+.sso-btn[aria-disabled="true"] { opacity: .55; }
 
 .sso { width: 100%; display: flex; flex-direction: column; gap: 10px; }
 .sso-btn { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; height: 50px; border-radius: 10px;

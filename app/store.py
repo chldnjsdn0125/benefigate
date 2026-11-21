@@ -140,6 +140,7 @@ def available() -> bool:
 # 저장: 정리된 정보 칸·다음 질문·판정 캐시 등. 대화 원문(user_messages)은 저장하지 않는다.
 # 마지막 요청 후 SESSION_TTL_HOURS(기본 2시간)가 지나면 만료·삭제.
 
+PRIVACY_VERSION = "2026-11-21"  # 개인정보 처리방침 버전 (바뀌면 다시 동의받음)
 SESSION_TTL_HOURS = float(os.getenv("SESSION_TTL_HOURS", "2"))
 SESSION_SCHEMA = """
 CREATE TABLE IF NOT EXISTS chat_sessions (

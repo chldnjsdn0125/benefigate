@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient  # noqa: E402
 from conftest import start  # noqa: E402
 
 from app import auth, store  # noqa: E402
-from app.main import app  # noqa: E402
+from app.main import PRIVACY_VERSION, app  # noqa: E402
 
 
 @pytest.fixture
@@ -18,9 +18,10 @@ def mem(monkeypatch):
     return m
 
 
-def login(monkeypatch, c, uid="123", name="서연"):
+def login(monkeypatch, c, uid="123", name="서연", save=True):
+    """로그인 화면에서 [필수] 수집·이용 동의 + (save면) [선택] 계정 저장 동의 후 로그인."""
     monkeypatch.setenv("KAKAO_REST_API_KEY", "test-key")
-    loc = c.get("/auth/kakao/login").headers["location"]
+    loc = c.get(f"/auth/kakao/login?agree=1&save={int(save)}").headers["location"]
     state = loc.split("state=")[1].split("&")[0]
 
     async def fake(provider, code, redirect_uri):
@@ -29,22 +30,44 @@ def login(monkeypatch, c, uid="123", name="서연"):
     c.get(f"/auth/kakao/callback?code=x&state={state}")
 
 
-def test_nothing_saved_without_login_or_consent(mem, monkeypatch):
+def test_nothing_saved_without_login_or_save_consent(mem, monkeypatch):
     c = TestClient(app, follow_redirects=False)
     r = c.post("/api/chat", json={"session_id": start(c), "message": "26살 월세 살아요"}).json()
     assert r["ask_consent"] is False and mem.rows == {}
 
-    login(monkeypatch, c)
+    login(monkeypatch, c, save=False)    # 로그인 화면에서 '계정 저장'은 체크 안 함
     r = c.post("/api/chat", json={"session_id": r["session_id"], "message": "서울 살아요"}).json()
-    assert r["ask_consent"] is True      # 로그인했고 정보가 생겼으니 동의를 물어봄
-    assert mem.rows == {}                # 동의 전에는 저장 안 함
+    assert r["ask_consent"] is False     # 대화 중에 다시 묻지 않음
+    assert mem.rows == {}                # 저장도 안 함
+
+
+def test_login_requires_required_consent(mem, monkeypatch):
+    monkeypatch.setenv("KAKAO_REST_API_KEY", "test-key")
+    c = TestClient(app, follow_redirects=False)
+    assert c.get("/auth/kakao/login").headers["location"] == "/login?error=consent"
+
+
+def test_login_consent_applies_to_chat_without_consent_card(mem, monkeypatch):
+    c = TestClient(app, follow_redirects=False)
+    assert c.post("/api/consent", json={"agree": True, "from_login": True}).status_code == 403  # 로그인 동의 없이는 불가
+    login(monkeypatch, c)
+    me = c.get("/api/me").json()
+    assert me["agreed"]["version"] == PRIVACY_VERSION and me["consent"] == "yes"
+    r = c.post("/api/consent", json={"agree": True, "from_login": True}).json()
+    assert r["consent"] == me["agreed"] and r["questions"][0]["field"] == "age"   # 로그인 때 동의 일시 그대로
+    r = c.post("/api/chat", json={"session_id": r["session_id"], "message": "2000년 3월"}).json()
+    assert r["ask_consent"] is False
+    (row,) = mem.rows.values()
+    assert row["profile"]["age"] and row["policy_version"] == PRIVACY_VERSION       # 저장 동의 → 바로 저장
+
+    c.post("/api/consent", json={"session_id": r["session_id"], "agree": False})  # 철회
+    assert c.get("/api/me").json()["agreed"] is None
 
 
 def test_consent_saves_profile_and_resume_restores_it(mem, monkeypatch):
     c = TestClient(app, follow_redirects=False)
     login(monkeypatch, c)
     sid = c.post("/api/chat", json={"session_id": start(c), "message": "26살 월세 살아요"}).json()["session_id"]
-    assert c.post("/api/account/consent", json={"session_id": sid, "agree": True}).json()["consent"] == "yes"
 
     (key, row), = mem.rows.items()
     assert key != "123" and len(key) == 64          # 카카오 ID 원문 대신 해시
@@ -67,7 +90,7 @@ def test_consent_saves_profile_and_resume_restores_it(mem, monkeypatch):
 
 def test_decline_stops_asking(mem, monkeypatch):
     c = TestClient(app, follow_redirects=False)
-    login(monkeypatch, c)
+    login(monkeypatch, c, save=False)
     sid = c.post("/api/chat", json={"session_id": start(c), "message": "26살이에요"}).json()["session_id"]
     c.post("/api/account/consent", json={"session_id": sid, "agree": False})
     assert c.post("/api/chat", json={"session_id": sid, "message": "월세 살아요"}).json()["ask_consent"] is False

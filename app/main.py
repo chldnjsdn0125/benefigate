@@ -40,7 +40,7 @@ app.add_middleware(
 app.include_router(auth.router)
 
 # 개인정보 처리방침 버전 — 내용을 바꾸면 날짜를 올리고, 동의 기록에 이 버전이 남는다
-PRIVACY_VERSION = "2026-11-21"
+PRIVACY_VERSION = store.PRIVACY_VERSION
 CONSENT_REQUIRED = "개인정보 수집·이용에 동의해야 맞춤 진단을 할 수 있어요. 동의하지 않아도 혜택 둘러보기는 할 수 있어요."
 
 # 요청당 AI 대기 시간 예산 (Vercel 함수 제한 60초 안). 넘으면 규칙 판정으로 폴백
@@ -58,6 +58,7 @@ async def _ai_time_budget(request, call_next):
 class ConsentMainIn(BaseModel):
     session_id: str | None = None
     agree: bool
+    from_login: bool = False  # 로그인 화면에서 이미 동의함 → 그 동의 기록을 이 대화에 적용
 
 
 class AskIn(BaseModel):
@@ -370,14 +371,22 @@ def build_response(sid: str, s: dict, evals: list[dict], questions: list[str], r
 # ---------- 개인정보 수집·이용 동의 (필수) · 내 정보 조회·수정·삭제 ----------
 
 @app.post("/api/consent")
-def consent(body: ConsentMainIn):
+def consent(body: ConsentMainIn, request: Request):
     """동의하면 동의 일시·처리방침 버전을 남기고 첫 질문(Q1)을 돌려준다.
+    from_login이면 로그인 화면에서 받은 동의 기록(일시·버전)을 그대로 쓴다.
     거부(또는 철회)하면 지금까지 모은 정보를 지우고 둘러보기 모드로."""
     sid, s = get_session(body.session_id)
     if body.agree:
-        s["consent"] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "version": PRIVACY_VERSION}
+        if body.from_login:
+            agreed = auth.login_consent(request)
+            if not agreed:
+                raise HTTPException(403, CONSENT_REQUIRED)
+            s["consent"] = dict(agreed)
+        else:
+            s["consent"] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "version": PRIVACY_VERSION}
         SESSIONS.put(sid, s)
         return state(sid)
+    request.session.pop("agreed", None)  # 철회하면 로그인 때 한 동의도 더는 자동 적용하지 않음
     SESSIONS.delete(sid)
     return {"session_id": None, "consent": None, "browse_only": True}
 

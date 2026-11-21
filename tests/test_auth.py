@@ -31,7 +31,7 @@ def test_not_configured_provider_goes_back_with_message(monkeypatch):
 def test_kakao_full_flow_sets_only_name_and_redirects_to_next(monkeypatch):
     monkeypatch.setenv("KAKAO_REST_API_KEY", "test-key")
     c = _client()
-    r = c.get("/auth/kakao/login?next=/saved")
+    r = c.get("/auth/kakao/login?next=/saved&agree=1")
     url = urlparse(r.headers["location"])
     q = parse_qs(url.query)
     assert url.netloc == "kauth.kakao.com" and q["client_id"] == ["test-key"]
@@ -52,7 +52,7 @@ def test_kakao_full_flow_sets_only_name_and_redirects_to_next(monkeypatch):
 def test_wrong_state_is_rejected(monkeypatch):
     monkeypatch.setenv("KAKAO_REST_API_KEY", "test-key")
     c = _client()
-    c.get("/auth/kakao/login")
+    c.get("/auth/kakao/login?agree=1")
     r = c.get("/auth/kakao/callback?code=abc&state=forged")
     assert r.headers["location"] == "/login?error=state"
     assert c.get("/api/me").json()["user"] is None
@@ -68,5 +68,5 @@ def test_next_cannot_point_to_another_site(monkeypatch):
 def test_user_cancel_on_consent_screen(monkeypatch):
     monkeypatch.setenv("KAKAO_REST_API_KEY", "test-key")
     c = _client()
-    c.get("/auth/kakao/login")
+    c.get("/auth/kakao/login?agree=1")
     assert c.get("/auth/kakao/callback?error=access_denied").headers["location"] == "/login?error=cancelled"

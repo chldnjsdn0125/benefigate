@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import os
 import secrets
+from datetime import datetime, timezone
 from urllib.parse import urlencode
 
 import httpx2 as httpx  # 이 환경의 HTTP 클라이언트 (starlette 테스트 클라이언트도 httpx2 사용)
@@ -69,13 +70,22 @@ def _safe_next(path: str | None) -> str:
     return "/"
 
 
+def login_consent(request: Request) -> dict | None:
+    """로그인 화면에서 받은 [필수] 수집·이용 동의 기록 (지금 처리방침 버전일 때만 유효)."""
+    a = request.session.get("agreed")
+    return a if a and a.get("version") == store.PRIVACY_VERSION else None
+
+
 @router.get("/auth/{provider}/login")
-def login(provider: str, request: Request, next: str = "/"):
+def login(provider: str, request: Request, next: str = "/", agree: int = 0, save: int = 0):
+    """로그인 화면에서 동의를 한꺼번에 받는다: agree=[필수] 수집·이용, save=[선택] 계정에 저장."""
     spec = _spec(provider)
     if not configured(provider):
         return RedirectResponse(f"/login?error=not_configured&provider={provider}", status_code=303)
+    if agree != 1:
+        return RedirectResponse("/login?error=consent", status_code=303)
     state = secrets.token_urlsafe(24)  # CSRF 방지: 돌아왔을 때 같은 값인지 확인
-    request.session["oauth"] = {"state": state, "provider": provider, "next": _safe_next(next)}
+    request.session["oauth"] = {"state": state, "provider": provider, "next": _safe_next(next), "save": save == 1}
     params = {
         "client_id": os.getenv(spec["id_env"]),
         "redirect_uri": _redirect_uri(request, provider),
@@ -124,6 +134,18 @@ async def callback(provider: str, request: Request, code: str | None = None,
     except (httpx.HTTPError, KeyError, ValueError):
         return RedirectResponse(f"/login?error=failed&provider={provider}", status_code=303)
     request.session["user"] = user
+    # 로그인 화면에서 한 동의를 기록: 필수(수집·이용) + 선택(계정 저장)
+    request.session["agreed"] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                                 "version": store.PRIVACY_VERSION}
+    if saved.get("save") and store.available():
+        try:
+            store.STORE.update(store.user_key(user), consent=True, policy_version=store.PRIVACY_VERSION)
+            request.session["consent"] = True
+            request.session.pop("consent_declined", None)
+        except Exception:  # noqa: BLE001 — 저장 동의 기록이 실패해도 로그인은 진행
+            pass
+    elif not saved.get("save"):
+        request.session["consent_declined"] = True  # 저장 안 함을 골랐으니 대화 중에 다시 묻지 않음
     return RedirectResponse(saved.get("next", "/"), status_code=303)
 
 
@@ -132,13 +154,15 @@ def me(request: Request):
     user = request.session.get("user")
     out = {"user": {"name": user["name"], "provider": user["provider"]} if user else None,
            "providers": {p: configured(p) for p in PROVIDERS},
-           "storage": store.available(), "consent": None, "has_saved_profile": False, "saved": []}
+           "storage": store.available(), "consent": None, "has_saved_profile": False, "saved": [],
+           "agreed": login_consent(request) if user else None}
     if user and store.available():
         try:
             row = store.STORE.get(store.user_key(user))
         except Exception:  # noqa: BLE001 — DB가 잠깐 안 돼도 로그인 표시는 유지
             return {**out, "storage": False}
-        consent = bool(row and row.get("consented_at"))
+        # 이번 로그인에서 '저장 안 함'을 골랐으면 예전에 저장 동의했어도 이번엔 저장·불러오기 안 함
+        consent = bool(row and row.get("consented_at")) and not request.session.get("consent_declined")
         request.session["consent"] = consent
         out.update(consent="yes" if consent else ("no" if request.session.get("consent_declined") else "ask"),
                    has_saved_profile=bool(consent and row["profile"]), saved=(row or {}).get("saved", []))
