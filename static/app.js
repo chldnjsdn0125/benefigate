@@ -789,8 +789,12 @@ function showConsentCard() {
 async function decideConsent(agree, card) {
   try {
     const data = await api("/api/consent", { session_id: sessionId, agree });
-    card.querySelector(".consent-actions").innerHTML =
-      `<span class="consent-done">${agree ? `✅ 동의했어요 · ${fmtAt(data.consent.at)} (처리방침 ${esc(data.consent.version)})` : "동의하지 않았어요"}</span>`;
+    if (agree) {  // 동의하면 안내 카드는 대화에서 지우고 바로 질문으로 (동의 일시는 '내 정보' 탭에 남음)
+      card.remove();
+      toast("동의했어요");
+    } else {
+      card.querySelector(".consent-actions").innerHTML = '<span class="consent-done">동의하지 않았어요</span>';
+    }
     if (!agree) {
       sessionId = null; consent = null; afterConsent = null; renderProfile([]);
       addMsg("알겠어요. 개인정보는 받지 않을게요.\n스토리에서 혜택을 자유롭게 둘러보세요.\n\n맞춤 추천이 필요해지면 언제든 다시 동의할 수 있어요.", "bot");
