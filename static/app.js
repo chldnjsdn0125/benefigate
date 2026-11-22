@@ -191,7 +191,7 @@ const nextSlide = () => (sIdx < SLIDES - 1 ? go(gIdx, sIdx + 1) : go(gIdx + 1, 0
 const prevSlide = () => (sIdx > 0 ? go(gIdx, sIdx - 1) : gIdx > 0 ? go(gIdx - 1, 0) : go(0, 0));
 
 // 자동 넘김: 길게 누름·일시정지·챗봇/상세 열림·탭 숨김·모션 줄이기 설정이면 멈춘다
-function isPaused() { return holding || userPaused || reduceMotion || ended || document.hidden || !$("#sheet").hidden || $("#chatPanel").classList.contains("open"); }
+function isPaused() { return holding || userPaused || reduceMotion || ended || document.hidden || !$("#sheet").hidden || tab !== "home"; }
 function tick(t) {
   const dt = lastTick ? t - lastTick : 0; lastTick = t;
   if (!isPaused() && visible().length) {
@@ -282,24 +282,58 @@ document.addEventListener("keydown", (e) => {
 });
 
 // ================= 챗봇 =================
-function openChat() {
-  $("#chatPanel").classList.add("open"); $("#chatPanel").setAttribute("aria-hidden", "false");
-  $("#launcher").setAttribute("aria-expanded", "true"); document.body.classList.add("chat-open");
-  $("#launcherDot").hidden = true;
-  setTimeout(() => $("#input").focus(), 250);
-}
-async function closeChat() {
-  $("#chatPanel").classList.remove("open"); $("#chatPanel").setAttribute("aria-hidden", "true");
-  $("#launcher").setAttribute("aria-expanded", "false"); document.body.classList.remove("chat-open");
-  if (profileDirty) {
+// ================= 하단 탭: 홈(스토리) · 챗봇 · 내 정보 =================
+let tab = "home";
+async function switchTab(next) {
+  const prev = tab; tab = next;
+  document.body.dataset.tab = next;
+  document.querySelectorAll(".tabbar .tab").forEach((b) => {
+    const on = b.dataset.tab === next;
+    b.classList.toggle("on", on);
+    if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  const chat = next === "chat";
+  $("#chatPanel").classList.toggle("open", chat); $("#chatPanel").setAttribute("aria-hidden", String(!chat));
+  document.body.classList.toggle("chat-open", chat);
+  $("#meView").hidden = next !== "me";
+  if (chat) { $("#launcherDot").hidden = true; setTimeout(() => $("#input").focus(), 200); }
+  if (next === "me") renderMe();
+  if (next === "home") window.scrollTo(0, 0);
+  if (prev !== "home" && next === "home" && profileDirty) {  // 챗봇에서 정보가 바뀌었으면 스토리를 다시 고른다
     profileDirty = false;
     await loadFeed();
     toast("내 정보로 스토리를 다시 골랐어요");
   }
 }
-$("#launcher").onclick = () => ($("#chatPanel").classList.contains("open") ? closeChat() : openChat());
+const openChat = () => switchTab("chat");
+const closeChat = () => switchTab("home");
+document.querySelectorAll(".tabbar .tab").forEach((b) => (b.onclick = () => switchTab(b.dataset.tab)));
 $("#closeChat").onclick = closeChat;
-$("#profileBtn").onclick = () => ($("#profile").hidden = !$("#profile").hidden);
+$("#profileBtn").onclick = () => switchTab("me");
+
+// 내 정보 탭: 계정 · 내가 알려준 정보 · 저장한 혜택
+function renderMe() {
+  const acc = $("#meAccount");
+  if (me?.user) {
+    acc.innerHTML = `<div class="me-row"><img src="/static/brand/compass.png" width="44" height="44" alt="">
+      <div><b>${esc(me.user.name)}님</b><small>${me.user.provider === "kakao" ? "카카오" : "Google"} 계정으로 로그인했어요</small></div></div>
+      <button type="button" class="ghost small" id="meLogout">로그아웃</button>`;
+    $("#meLogout").onclick = async () => { await fetch("/auth/logout", { method: "POST" }); toast("로그아웃했어요"); await loadMe(); renderMe(); };
+  } else {
+    acc.innerHTML = `<div class="me-row"><img src="/static/brand/compass.png" width="44" height="44" alt="">
+      <div><b>로그인하고 내 정보 저장하기</b><small>다음에 다시 와도 이어서 진단할 수 있어요</small></div></div>
+      <a class="primary small" href="/login?next=/">로그인</a>`;
+  }
+  renderProfile();
+  if (!consent) $("#profile").insertAdjacentHTML("beforeend",
+    '<div class="pf-actions"><button type="button" class="primary small" id="meStart">챗봇에서 맞춤 진단 시작하기</button></div>');
+  const start = $("#meStart"); if (start) start.onclick = openChat;
+  const saved = loadSaved().map((id) => stories.find((s) => s.id === id)).filter(Boolean);
+  $("#meSaved").innerHTML = saved.length
+    ? saved.map((s) => `<button type="button" class="me-item" data-open="${esc(s.id)}"><b>${esc(s.name)}</b><small>${esc(s.amount)}</small></button>`).join("")
+    : '<p class="me-empty">스토리에서 ♡를 누르면 여기에 모여요.</p>';
+  $("#meSaved").querySelectorAll("[data-open]").forEach((b) => (b.onclick = () => openSheet(b.dataset.open)));
+}
 
 function addMsg(text, who) {
   const el = document.createElement("div");
@@ -713,6 +747,9 @@ let afterConsent = null;   // 동의 후 이어서 할 일 (예: 스토리에서
 const fmtAt = (iso) => { try { return new Date(iso).toLocaleString("ko-KR", { dateStyle: "medium", timeStyle: "short" }); } catch { return iso; } };
 
 function showConsentCard() {
+  // 아직 답하지 않은 동의 카드가 있으면 새로 만들지 않고 그 카드를 보여준다
+  const pending = [...document.querySelectorAll("#log .consent-card")].find((c) => c.querySelector("[data-c]"));
+  if (pending) { pending.scrollIntoView({ block: "center" }); return; }
   $("#chips").innerHTML = "";
   const el = addRich(`<div class="consent-card">
     <b>🔒 개인정보 수집·이용 안내 <span class="req">필수</span></b>
@@ -751,7 +788,7 @@ async function decideConsent(agree, card) {
 
 // 내 정보: 항목 수정 · 모두 지우기 · 동의 철회
 async function editField(field) {
-  $("#profile").hidden = true;
+  openChat();
   try {
     const data = await api("/api/profile/ask", { session_id: sessionId, field });
     const q = data.questions[0];
@@ -765,7 +802,7 @@ async function clearProfile() {
     const r = await fetch(`/api/profile?session_id=${encodeURIComponent(sessionId)}`, { method: "DELETE" });
     const data = await r.json();
     if (!r.ok) throw new Error(data.detail || "지우지 못했어요.");
-    applyData(data); $("#profile").hidden = true;
+    applyData(data); openChat();
     addMsg(`내 정보를 모두 지웠어요.\n처음부터 다시 여쭤볼게요.\n\n${data.questions[0].question}`, "bot");
     renderChips(data.questions);
   } catch (e) { toast(e.message); }
@@ -774,7 +811,7 @@ async function withdrawConsent() {
   if (!confirm("개인정보 수집·이용 동의를 철회할까요?\n지금까지 알려주신 정보가 모두 삭제되고, 맞춤 추천이 중단돼요.")) return;
   try {
     await api("/api/consent", { session_id: sessionId, agree: false });
-    sessionId = null; consent = null; profileDirty = true; renderProfile([]); $("#profile").hidden = true;
+    sessionId = null; consent = null; profileDirty = true; renderProfile([]); openChat();
     addMsg("동의를 철회하고 정보를 모두 삭제했어요.\n혜택 둘러보기는 그대로 할 수 있어요.", "bot");
     renderChips([], [["다시 동의하기", showConsentCard], ["스토리 둘러보기", closeChat]]);
   } catch (e) { toast(e.message); }
@@ -881,4 +918,4 @@ const meReady = loadMe();
 renderProfile([]);
 greet();
 loadFeed().catch(() => ($("#viewer").innerHTML = `<div class="loading">서버와 연결하지 못했어요.</div>`));
-setTimeout(() => { if (!$("#chatPanel").classList.contains("open")) $("#launcherDot").hidden = false; }, 2500);
+setTimeout(() => { if (tab !== "chat") $("#launcherDot").hidden = false; }, 2500);
