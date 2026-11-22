@@ -46,6 +46,22 @@ function amountLines(a) {  // amountHtml과 같은 규칙으로 줄을 나누되
   }
   return parts.flatMap((part) => { const m = part.match(/^(.*?)\s*(\([^()]*\))$/); return m && m[1] ? [m[1], m[2]] : [part]; });
 }
+// 스토리 판정 문구: 용어 대신 '몇 가지만 하면 되는지'를 말로
+const VERDICT_CHIP = { PASS: "신청 가능", CHECK_REQUIRED: "확인 필요", MISSING: "정보 필요", FAIL: "조건 불충족" };
+const KOR_NUM = ["", "한", "두", "세", "네"];
+const howMany = (n) => (n >= 1 && n <= 4 ? `${KOR_NUM[n]} 가지` : `${n}가지`);
+function verdictTitle(s) {
+  const c = s.counts || {};
+  if (s.overall === "PASS") return "신청할 수 있어요";
+  if (s.overall === "FAIL") return "이번엔 받기 어려워요";
+  if (s.overall === "CHECK_REQUIRED") return c.CHECK_REQUIRED ? `${howMany(c.CHECK_REQUIRED)}만 확인하면 돼요` : "직접 확인할 조건이 남았어요";
+  return c.MISSING ? `${howMany(c.MISSING)}만 더 알려주세요` : "정보를 조금만 더 알려주세요";
+}
+function verdictBody(s) {  // 제목과 같은 말은 반복하지 않고, 해당 조건만
+  if (s.overall === "MISSING") return "챗봇에서 몇 가지만 답하면 바로 판정해 드려요.";
+  const bullets = String(s.overall_reason || "").split("\n").filter((l) => l.trim().startsWith("•"));
+  return bullets.length ? bullets.join("\n") : s.overall_reason;
+}
 // 표지 그림: Figma에 있는 일러스트(돈주머니)는 그림으로, 나머지 분야는 이모지
 const ILLUST = { 자산형성: "illust-money", 현금: "illust-money" };
 const illust = (tag, size) => ILLUST[tag]
@@ -130,13 +146,15 @@ function slideHtml(s) {
   return `
     <div class="slide verdict-slide">
       <p class="eyebrow">지금까지 알려주신 정보로 보면</p>
-      <div class="verdict-big ${s.overall}">${esc(s.overall_text)}</div>
-      <p class="reason pre">${esc(s.overall_reason)}</p>
+      <div class="verdict-head">
+        <span class="spill ${s.overall}">${lineIcon(s.overall)}${VERDICT_CHIP[s.overall] || ""}</span>
+        <h3 class="verdict-title">${esc(verdictTitle(s))}</h3>
+      </div>
+      <p class="reason pre">${esc(verdictBody(s))}</p>
       <div class="slide-actions">
         <button class="primary" data-act="save-diagnose">${loadSaved().includes(s.id) ? "♥" : "♡"} 저장하고 자격 진단하기</button>
         <button class="ghost" data-act="detail">조건별 근거 · 신청 방법 보기</button>
       </div>
-      <p class="notice box">ⓘ 최종 수급 자격은 해당 기관의 심사로 결정돼요.</p>
     </div>`;
 }
 

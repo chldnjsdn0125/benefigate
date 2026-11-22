@@ -252,6 +252,7 @@ def feed(body: FeedIn):
             "reason": _recommend_reason(e, s["interests"], bool(s["profile"])),
             "apply_url": e["apply_url"],
             "overall": e["overall"], "overall_text": e["overall_text"], "score": e["score"],
+            "counts": {v: sum(1 for r in e["results"] if r["verdict"] == v) for v in (CHECK, MISSING, FAIL)},
             "data_status": e["data_status"],
         })
     SESSIONS.put(sid, s)
