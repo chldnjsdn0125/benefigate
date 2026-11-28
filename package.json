@@ -1,7 +1,7 @@
 {
   "name": "benefigate",
   "private": true,
-  "description": "benefigate — Python(FastAPI) 프로젝트. npm은 실행 단축 명령으로만 사용 (설치할 패키지 없음)",
+  "description": "혜택길잡이 AI — Python(FastAPI) 프로젝트. npm은 실행 단축 명령으로만 사용 (설치할 패키지 없음)",
   "scripts": {
     "dev": ".venv/bin/uvicorn app.main:app --reload --port 8000",
     "start": ".venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000",
